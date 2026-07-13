@@ -671,7 +671,7 @@ class WPBean_Accordion_Menu_Admin_Page
 				// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				echo paginate_links(
 					array(
-						'base'         => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
+						'base'         => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999, false), null, 'db')),
 						'total'        => isset($wp_query->max_num_pages) ? $wp_query->max_num_pages : 1,
 						'current'      => max(1, (isset($paged) ? $paged : 1)),
 						'format'       => '?paged=%#%',

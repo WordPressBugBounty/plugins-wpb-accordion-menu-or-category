@@ -3,7 +3,7 @@ Contributors: wpbean, imranwpb
 Tags: accordion menu, vertical menu, menu, woocommerce menu, sidebar menu
 Requires at least: 5.0
 Tested up to: 7.0
-Stable tag: 1.8.6
+Stable tag: 1.8.7
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -441,5 +441,8 @@ Our accordion menu can have as many levels as you'd like.
 
 = version 1.8.6 =
 * Block title updated.
+
+= version 1.8.7 =
+* Fixed shortcodes pagination issue with caching plugins.
 
 == Upgrade notice ==
