@@ -1,0 +1,166 @@
+/* Icon Picker by QueryLoop (structural layer)
+ * Author: @eliorivero — URL: http://queryloop.com/ — License: GPLv2
+ *
+ * Rewritten by WPBean to fix a real performance problem: the original
+ * theme kept every .wpb-icon-set (~1,600 Font Awesome + ~350 Themify <li>
+ * nodes) in the layout tree at all times via opacity/visibility, even
+ * while the picker was closed. This version uses display:none for the
+ * closed state (removes the grid from layout entirely) and an
+ * animation (not a transition) for the open state, since a transition
+ * cannot animate a display:none -> visible change in the same frame.
+ *
+ * Class names carry a "wpb-" prefix (diverging from the unprefixed
+ * vendor originals) because names like .icon-picker-overlay collided
+ * with other plugins' CSS on the same admin screen.
+ */
+
+.wpb-icon-set {
+	display: none;
+}
+
+.wpb-icon-set.dialog-open {
+	display: flex;
+}
+
+@keyframes wpbIconPickerDialogIn {
+	from {
+		opacity: 0;
+		transform: translate(-50%, -50%) scale(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translate(-50%, -50%) scale(1);
+	}
+}
+
+@keyframes wpbIconPickerFadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.wpb-icon-set.dialog {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 640px;
+	max-width: 94vw;
+	height: 560px;
+	max-height: 88vh;
+	flex-direction: column;
+	overflow: hidden;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(0, 0, 0, 0.08);
+	animation: wpbIconPickerDialogIn 0.18s cubic-bezier(0.28, 0.12, 0.22, 1) both;
+	z-index: 199999;
+}
+
+.wpb-icon-set ul {
+	list-style: none;
+	margin: 0;
+	padding: 14px 18px 18px;
+	flex: 1 1 auto;
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+	gap: 6px;
+	align-content: start;
+}
+
+.wpb-icon-set li {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	aspect-ratio: 1 / 1;
+	width: 100%;
+	min-width: 40px;
+	max-width: none;
+	min-height: 40px;
+	margin: 0;
+	padding: 0;
+	font-size: 18px;
+	line-height: 1;
+	color: #4b5563;
+	background: transparent;
+	border: 1px solid transparent;
+	border-radius: 9px;
+	cursor: pointer;
+	box-sizing: border-box;
+	transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+/* Font Awesome 5 Free's glyphs (especially the "fab" brand logos) aren't
+ * drawn on a consistent grid the way Themify Icons is — several brand
+ * marks (app-store, google-play, etc.) render 2-3x larger than a
+ * typical glyph at the same font-size. Sizing the Font Awesome grid
+ * down brings its icons in line with Themify's visual scale. */
+.wpb-fa-set li {
+	font-size: 18px;
+}
+
+.wpb-icon-set li.wpb-icon-highlight {
+	background: #f3f4f6;
+	color: #111827;
+	transform: translateY(-1px);
+}
+
+.wpb-icon-set li.wpb-icon-selected {
+	background: #eff6ff;
+	color: #2563eb;
+	border-color: #3b82f6;
+}
+
+.wpb-icon-set li.wpb-wmca-icon-hidden {
+	display: none;
+}
+
+.wpb-icon-set li.wpb-wmca-icon-empty {
+	display: none;
+	grid-column: 1 / -1;
+	aspect-ratio: auto;
+	min-height: 0;
+	padding: 32px 0;
+	font-size: 13px;
+	color: #9ca3af;
+	cursor: default;
+}
+
+.wpb-icon-set li.wpb-wmca-icon-empty.wpb-wmca-icon-empty-visible {
+	display: flex;
+}
+
+.wpb-icon-picker-overlay {
+	display: none;
+	position: fixed;
+	inset: 0;
+	z-index: 199998;
+	background: rgba(15, 15, 16, 0.45);
+}
+
+.wpb-icon-picker-overlay.make-visible {
+	display: block;
+	animation: wpbIconPickerFadeIn 0.18s ease both;
+}
+
+.wpb-icon-picker-close {
+	display: none;
+}
+
+.wpb-icon-set.dialog .wpb-icon-picker-close {
+	display: flex;
+}
+
+.wpb-icon-preview {
+	display: none;
+	position: relative;
+}
+
+.wpb-icon-preview-on {
+	display: inline-flex;
+}
+
+.wpb-launch-icons {
+	cursor: pointer;
+	display: inline-block;
+}

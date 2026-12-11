@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wpbean-menu-extender/hamburger-button",
+  "title": "WPB Hamburger Button",
+  "category": "wpbean-menu-extender",
+  "icon": "menu",
+  "description": "Toggle button that shows and hides an accordion menu whose Hamburger Button Placement is set to Custom Location.",
+  "keywords": [
+    "hamburger",
+    "toggle",
+    "button",
+    "menu",
+    "mobile",
+    "accordion",
+    "wpbean",
+    "wpb",
+    "menu extender"
+  ],
+  "textdomain": "wpbean-menu-extender",
+  "attributes": {
+    "accordionId": {
+      "type": "number",
+      "default": 0
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

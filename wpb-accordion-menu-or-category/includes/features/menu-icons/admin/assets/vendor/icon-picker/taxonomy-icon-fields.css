@@ -1,0 +1,360 @@
+/**
+ * Taxonomy icon field theming — matches the plugin's React admin UI
+ * (accordion editor / global settings): blue-500/600 accent, 8-12px
+ * radii, soft layered shadows, -apple-system font stack.
+ */
+
+:root {
+	--wpb-icf-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--wpb-icf-accent: #3b82f6;
+	--wpb-icf-accent-dark: #2563eb;
+	--wpb-icf-accent-bg: #eff6ff;
+	--wpb-icf-border: #e5e7eb;
+	--wpb-icf-border-hover: #d1d5db;
+	--wpb-icf-text: #111827;
+	--wpb-icf-text-muted: #6b7280;
+}
+
+/* --- Field row: preview swatch + raw class input + set tabs --- */
+
+.wpb-icon-picker {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+	font-family: var(--wpb-icf-font);
+}
+
+.wpb-icon-picker input[type="text"] {
+	flex: 0 1 220px;
+	max-width: 220px;
+	min-width: 160px;
+	height: 36px;
+	border: 1px solid var(--wpb-icf-border);
+	border-radius: 8px;
+	padding: 0 12px;
+	font-size: 13px;
+	color: var(--wpb-icf-text);
+	box-shadow: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.wpb-icon-picker input[type="text"]:hover {
+	border-color: var(--wpb-icf-border-hover);
+}
+
+.wpb-icon-picker input[type="text"]:focus {
+	border-color: var(--wpb-icf-accent);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+	outline: none;
+}
+
+/* Menu item icon field: the raw class name text input takes up too much
+   space in the (narrow) nav-menus.php item box, and the preview + Font
+   Awesome/Themify Icons launchers are enough to pick an icon there. */
+.wpb-icon-picker--no-class-field input[type="text"] {
+	display: none;
+}
+
+.wpb-icon-picker a.wpb-launch-icons {
+	margin-right: 0;
+	display: inline-flex;
+	align-items: center;
+	padding: 7px 14px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--wpb-icf-text-muted);
+	background: #fff;
+	border: 1px solid var(--wpb-icf-border);
+	border-radius: 999px;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.wpb-icon-picker a.wpb-launch-icons:hover {
+	color: var(--wpb-icf-text);
+	border-color: var(--wpb-icf-border-hover);
+	background: #f9fafb;
+}
+
+.wpb-icon-picker a.wpb-launch-icons.wpb-icon-tab-active {
+	color: var(--wpb-icf-accent-dark);
+	background: var(--wpb-icf-accent-bg);
+	border-color: #bfdbfe;
+}
+
+.rtl .wpb-icon-picker a.wpb-launch-icons {
+	margin-right: 0;
+	margin-left: 0;
+}
+
+/* --- Preview swatch --- */
+
+.wpb-icon-preview {
+	width: 40px;
+	height: 40px;
+	border: 1px solid var(--wpb-icf-border);
+	border-radius: 10px;
+	background: #fff;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+}
+
+.wpb-icon-preview i {
+	font-size: 18px;
+	color: var(--wpb-icf-text);
+}
+
+.wpb-remove-icon {
+	position: absolute;
+	top: -7px;
+	right: -7px;
+	left: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	background: #ef4444;
+	color: #fff;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+	transition: background-color 0.15s ease;
+	cursor: pointer;
+}
+
+.rtl .wpb-remove-icon {
+	right: auto;
+	left: -7px;
+}
+
+.wpb-remove-icon:hover {
+	background: #dc2626;
+	color: #fff;
+}
+
+.wpb-remove-times {
+	width: 18px;
+	height: 18px;
+	font-size: 12px;
+	line-height: 1;
+}
+
+.wpb-remove-times:after {
+	content: "\00D7";
+}
+
+/* --- Dialog header (injected by icon-picker-init.js) --- */
+
+.wpb-icon-picker-header {
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	padding: 16px 52px 16px 20px;
+	border-bottom: 1px solid #f1f5f9;
+	font-family: var(--wpb-icf-font);
+}
+
+.wpb-icon-picker-title {
+	font-size: 13px;
+	font-weight: 600;
+	color: #374151;
+}
+
+.wpb-icon-set .wpb-icon-picker-close {
+	position: absolute;
+	top: 14px;
+	right: 14px;
+	left: auto;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	border-radius: 8px;
+	color: #9ca3af;
+	background: transparent;
+	box-shadow: none;
+	transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.rtl .wpb-icon-set .wpb-icon-picker-close {
+	right: auto;
+	left: 14px;
+}
+
+.wpb-icon-set .wpb-icon-picker-close:hover {
+	background: #f3f4f6;
+	color: #374151;
+}
+
+.wpb-icon-set .wpb-icon-picker-close:after {
+	content: "";
+	display: block;
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	-webkit-mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'/%3E%3Cline x1='6' y1='6' x2='18' y2='18'/%3E%3C/svg%3E");
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	-webkit-mask-size: 16px 16px;
+	mask-size: 16px 16px;
+	position: static;
+}
+
+/* --- Search toolbar --- */
+
+.wpb_wmca_icon_search_box {
+	flex: 0 0 auto;
+	display: block;
+	margin: 0;
+	padding: 12px 20px;
+	border-bottom: 1px solid #f1f5f9;
+	font-family: var(--wpb-icf-font);
+}
+
+.wpb_wmca_icon_search_box label {
+	font-weight: 400;
+	font-size: 13px;
+}
+
+.wpb_wmca_icon_search_box input[type="text"] {
+	width: 100%;
+	height: 36px;
+	padding: 0 12px 0 34px;
+	font-size: 13px;
+	border: 1px solid var(--wpb-icf-border);
+	border-radius: 8px;
+	background-color: #fff;
+	background-repeat: no-repeat;
+	background-position: 11px center;
+	background-size: 14px 14px;
+	background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E");
+	box-shadow: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.rtl .wpb_wmca_icon_search_box input[type="text"] {
+	padding: 0 34px 0 12px;
+	background-position: right 11px center;
+}
+
+.wpb_wmca_icon_search_box input[type="text"]:focus {
+	border-color: var(--wpb-icf-accent);
+	box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+	outline: none;
+}
+
+/* --- PNG/SVG icon upload controls --- */
+
+.png-icon-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.png-icon-preview {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 64px;
+	height: 64px;
+	border-radius: 10px;
+	border: 1px solid var(--wpb-icf-border);
+	background-color: #f1f5f9;
+	background-image:
+		linear-gradient(45deg, rgba(15, 23, 42, 0.045) 25%, transparent 25%),
+		linear-gradient(-45deg, rgba(15, 23, 42, 0.045) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.045) 75%),
+		linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.045) 75%);
+	background-size: 12px 12px;
+	background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+}
+
+.png-icon-preview img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 44px;
+	max-height: 44px;
+	object-fit: contain;
+	border-radius: 4px;
+}
+
+/* Smaller variant used inline in the term list table column. */
+.png-icon-preview-sm {
+	width: 44px;
+	height: 44px;
+	border-radius: 8px;
+}
+
+.png-icon-preview-sm img {
+	max-width: 30px;
+	max-height: 30px;
+}
+
+.upload_png_buttons_wrapper {
+	display: flex;
+	gap: 8px;
+}
+
+.upload_png_button,
+.edit_svg_icon_button,
+.remove_png_button {
+	border-radius: 8px;
+	padding: 6px 10px;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	font-size: 13px;
+}
+
+.upload_png_button span,
+.edit_svg_icon_button span,
+.remove_png_button span {
+	font-size: 14px;
+	line-height: 0;
+	vertical-align: unset;
+	width: auto;
+	height: auto;
+	display: flex;
+}
+
+.upload_png_button,
+.edit_svg_icon_button {
+	background: #fff;
+	border: 1px solid var(--wpb-icf-border);
+	color: var(--wpb-icf-text);
+}
+
+.upload_png_button:hover,
+.upload_png_button:focus,
+.edit_svg_icon_button:hover,
+.edit_svg_icon_button:focus {
+	background: #f9fafb;
+	border-color: var(--wpb-icf-border-hover);
+	color: var(--wpb-icf-text);
+}
+
+.remove_png_button {
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	color: #b91c1c;
+}
+
+.remove_png_button:hover,
+.remove_png_button:focus {
+	background: #fee2e2;
+	border-color: #fca5a5;
+	color: #b91c1c;
+}

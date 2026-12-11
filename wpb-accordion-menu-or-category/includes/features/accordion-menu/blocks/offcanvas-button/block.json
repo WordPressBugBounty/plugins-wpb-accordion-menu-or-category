@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wpbean-menu-extender/offcanvas-button",
+  "title": "WPB Off-Canvas Button",
+  "category": "wpbean-menu-extender",
+  "icon": "menu",
+  "description": "Trigger button that opens an accordion menu in an off-canvas (slide-in) panel.",
+  "keywords": [
+    "off-canvas",
+    "offcanvas",
+    "drawer",
+    "slide",
+    "panel",
+    "trigger",
+    "button",
+    "menu",
+    "mobile",
+    "accordion",
+    "wpbean",
+    "wpb",
+    "menu extender"
+  ],
+  "textdomain": "wpbean-menu-extender",
+  "attributes": {
+    "accordionId": {
+      "type": "number",
+      "default": 0
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

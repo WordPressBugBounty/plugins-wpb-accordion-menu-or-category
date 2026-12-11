@@ -1,0 +1,45 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wpbean-menu-extender/accordion-menu",
+  "title": "WPB Accordion Menu",
+  "category": "wpbean-menu-extender",
+  "icon": "menu-alt",
+  "description": "Collapsible menu, category tree or post list built with WPBean Menu Extender.",
+  "keywords": [
+    "accordion",
+    "menu",
+    "category",
+    "navigation",
+    "collapsible",
+    "tree",
+    "wpbean",
+    "wpb",
+    "menu extender"
+  ],
+  "textdomain": "wpbean-menu-extender",
+  "attributes": {
+    "accordionId": {
+      "type": "number",
+      "default": 0
+    },
+    "skin": {
+      "type": "string",
+      "default": ""
+    },
+    "isPreview": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "example": {
+    "attributes": {
+      "isPreview": true
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}

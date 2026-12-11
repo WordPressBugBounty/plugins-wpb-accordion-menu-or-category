@@ -1,0 +1,132 @@
+/**
+ * Compact "card" styling for WPBean Menu Extender's admin notices, matching the
+ * accent/ink palette and rounded-card look used across the React admin UI
+ * (see tailwind.config.js `accent`/`ink` tokens and FeatureCard.jsx) instead
+ * of a plain full-width WordPress notice banner.
+ */
+
+.wpbean-me-notice.notice {
+    box-sizing: border-box;
+    margin: 16px 0 !important;
+    padding: 0 !important;
+    border-width: 1px !important;
+    border-color: #e5e5ea !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+}
+
+.wpbean-me-notice.notice.is-dismissible {
+    padding-right: 34px !important;
+}
+
+.wpbean-me-notice .notice-dismiss {
+    top: 8px;
+    right: 6px;
+    padding: 6px;
+}
+
+.wpbean-me-notice .notice-dismiss:before {
+    color: #aeaeb2;
+    font-size: 15px;
+}
+
+.wpbean-me-notice .notice-dismiss:hover:before {
+    color: #636366;
+}
+
+.wpbean-me-notice__body {
+    padding: 14px 16px;
+}
+
+.wpbean-me-notice__title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0f0f10;
+    margin: 0 0 2px;
+    line-height: 1.4;
+}
+
+.wpbean-me-notice__body p {
+    font-size: 12px;
+    color: #636366;
+    line-height: 1.5;
+    margin: 0 0 8px;
+}
+
+.wpbean-me-notice__body p:last-child {
+    margin-bottom: 0;
+}
+
+.wpbean-me-notice__coupon {
+    font-size: 12px;
+    color: #3a3a3c;
+}
+
+.wpbean-me-notice__coupon code {
+    background: #f2f2f7;
+    color: #3d4de0;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+}
+
+.wpbean-me-notice__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 2px;
+}
+
+.wpbean-me-notice__actions .button {
+    height: auto;
+    min-height: 0;
+    line-height: 1.4;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 7px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+.wpbean-me-notice__actions .button-primary {
+    background: #5b6af0;
+    border-color: #5b6af0;
+    color: #fff;
+}
+
+.wpbean-me-notice__actions .button-primary:hover,
+.wpbean-me-notice__actions .button-primary:focus {
+    background: #3d4de0;
+    border-color: #3d4de0;
+    color: #fff;
+}
+
+.wpbean-me-notice__actions .button:not(.button-primary) {
+    background: #fff;
+    border-color: #d1d1d6;
+    color: #3a3a3c;
+}
+
+.wpbean-me-notice__actions .button:not(.button-primary):hover {
+    border-color: #5b6af0;
+    color: #3d4de0;
+}
+
+.wpbean-me-notice__link {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #aeaeb2;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.wpbean-me-notice__link:hover {
+    color: #636366;
+}
