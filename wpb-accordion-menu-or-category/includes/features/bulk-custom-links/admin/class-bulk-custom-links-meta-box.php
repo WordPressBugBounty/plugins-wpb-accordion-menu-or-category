@@ -38,7 +38,7 @@ class WPBean_ME_Bulk_Custom_Links_Meta_Box
     {
         add_meta_box(
             'wpbean-me-bulk-custom-links',
-            __('Bulk Custom Links', 'wpbean-menu-extender'),
+            __('Bulk Custom Links', 'wpb-accordion-menu-or-category'),
             [$this, 'render_meta_box'],
             'nav-menus',
             'side',
@@ -64,14 +64,14 @@ class WPBean_ME_Bulk_Custom_Links_Meta_Box
                     <?php
                     printf(
                         /* translators: 1: example "Label | URL" syntax, 2: example "-" prefix */
-                        esc_html__('One link per line as %1$s. Start a line with %2$s to make it a sub-item of the line above.', 'wpbean-menu-extender'),
+                        esc_html__('One link per line as %1$s. Start a line with %2$s to make it a sub-item of the line above.', 'wpb-accordion-menu-or-category'),
                         '<code>Label | URL</code>', // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static trusted markup.
                         '<code>-</code>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static trusted markup.
                     );
                     ?>
                 </p>
 
-                <label class="screen-reader-text" for="wpbean-me-bcl-input"><?php esc_html_e('Links, one per line', 'wpbean-menu-extender'); ?></label>
+                <label class="screen-reader-text" for="wpbean-me-bcl-input"><?php esc_html_e('Links, one per line', 'wpb-accordion-menu-or-category'); ?></label>
                 <textarea
                     id="wpbean-me-bcl-input"
                     class="wpbean-me-bcl-input code"
@@ -87,13 +87,13 @@ class WPBean_ME_Bulk_Custom_Links_Meta_Box
                 <p class="wpbean-me-bcl-option">
                     <label>
                         <input type="checkbox" id="wpbean-me-bcl-new-tab" <?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> />
-                        <?php esc_html_e('Open links in a new tab', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('Open links in a new tab', 'wpb-accordion-menu-or-category'); ?>
                     </label>
                 </p>
 
                 <p class="button-controls wp-clearfix">
                     <span class="add-to-menu">
-                        <input type="button" <?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpbean-menu-extender'); ?>" name="wpbean-me-bcl-submit" id="wpbean-me-bcl-submit" />
+                        <input type="button" <?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpb-accordion-menu-or-category'); ?>" name="wpbean-me-bcl-submit" id="wpbean-me-bcl-submit" />
                         <span class="spinner"></span>
                     </span>
                 </p>
@@ -142,16 +142,16 @@ class WPBean_ME_Bulk_Custom_Links_Meta_Box
 
         wp_localize_script(self::HANDLE, 'WPBean_ME_Bulk_Custom_Links', [
             'i18n' => [
-                'empty'        => __('Please enter at least one link.', 'wpbean-menu-extender'),
+                'empty'        => __('Please enter at least one link.', 'wpb-accordion-menu-or-category'),
                 /* translators: %s: comma-separated list of line numbers */
-                'invalidLines' => __('These lines don\'t have a valid URL: %s. Use a full URL (https://…), a path (/page/), #anchor, ?query or mailto:/tel: link.', 'wpbean-menu-extender'),
+                'invalidLines' => __('These lines don\'t have a valid URL: %s. Use a full URL (https://…), a path (/page/), #anchor, ?query or mailto:/tel: link.', 'wpb-accordion-menu-or-category'),
                 /* translators: %d: number of links */
-                'countOne'     => __('%d link ready to add', 'wpbean-menu-extender'),
+                'countOne'     => __('%d link ready to add', 'wpb-accordion-menu-or-category'),
                 /* translators: %d: number of links */
-                'countMany'    => __('%d links ready to add', 'wpbean-menu-extender'),
+                'countMany'    => __('%d links ready to add', 'wpb-accordion-menu-or-category'),
                 /* translators: %d: number of links */
-                'added'        => __('%d links added. Click Save Menu to keep them.', 'wpbean-menu-extender'),
-                'failed'       => __('Some links could not be added. Please reload the page and try again.', 'wpbean-menu-extender'),
+                'added'        => __('%d links added. Click Save Menu to keep them.', 'wpb-accordion-menu-or-category'),
+                'failed'       => __('Some links could not be added. Please reload the page and try again.', 'wpb-accordion-menu-or-category'),
             ],
         ]);
 

@@ -61,7 +61,7 @@ class WPBean_ME_REST_Menu_Item_Conditions_Controller extends WP_REST_Controller
         $item = $this->get_menu_item($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Menu item not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Menu item not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response($this->read_conditions($item->ID));
@@ -72,7 +72,7 @@ class WPBean_ME_REST_Menu_Item_Conditions_Controller extends WP_REST_Controller
         $item = $this->get_menu_item($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Menu item not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Menu item not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $body       = $request->get_json_params() ?? [];

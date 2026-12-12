@@ -14,8 +14,8 @@ class WPBean_ME_Taxonomy_Order_Admin_Pages
     {
         add_submenu_page(
             $parent_slug,
-            esc_html__('Taxonomy Order', 'wpbean-menu-extender'),
-            esc_html__('Taxonomy Order', 'wpbean-menu-extender'),
+            esc_html__('Taxonomy Order', 'wpb-accordion-menu-or-category'),
+            esc_html__('Taxonomy Order', 'wpb-accordion-menu-or-category'),
             'manage_options',
             self::PAGE_SLUG,
             function () {

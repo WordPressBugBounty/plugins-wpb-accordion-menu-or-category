@@ -110,7 +110,12 @@ class WPBean_ME_Legacy_Plugins
         $dir     = dirname($basename);
         $edition = '';
 
-        if (self::PRO_MAIN_FILE === $file) {
+        // Our own main file is also main.php — when this plugin is installed
+        // in the legacy free folder (wp.org upgrade path) it must never count
+        // as the legacy plugin.
+        if (defined('WPBean_ME_PREMIUM') && WPBean_ME_PREMIUM === $basename) {
+            // Not legacy.
+        } elseif (self::PRO_MAIN_FILE === $file) {
             $edition = 'pro';
         } elseif (self::FREE_MAIN_FILE === $file && self::FREE_DIR_PREFIX === $dir) {
             $edition = 'free';
@@ -264,15 +269,15 @@ class WPBean_ME_Legacy_Plugins
         ?>
         <div class="notice notice-success is-dismissible">
             <p>
-                <strong><?php esc_html_e('WPBean Menu Extender', 'wpbean-menu-extender'); ?>:</strong>
+                <strong><?php esc_html_e('WPBean Menu Extender', 'wpb-accordion-menu-or-category'); ?>:</strong>
                 <?php
                 printf(
                     /* translators: %s: plugin name(s) */
-                    esc_html__('%s has been deactivated automatically — WPBean Menu Extender replaces it.', 'wpbean-menu-extender'),
+                    esc_html__('%s has been deactivated automatically — WPBean Menu Extender replaces it.', 'wpb-accordion-menu-or-category'),
                     '<strong>' . esc_html(implode(', ', $names)) . '</strong>'
                 );
                 ?>
-                <?php esc_html_e('Your existing accordions, shortcodes, widgets, blocks and Elementor widgets keep working. Nothing was deleted; you can remove the old plugin whenever you like.', 'wpbean-menu-extender'); ?>
+                <?php esc_html_e('Your existing accordions, shortcodes, widgets, blocks and Elementor widgets keep working. Nothing was deleted; you can remove the old plugin whenever you like.', 'wpb-accordion-menu-or-category'); ?>
             </p>
         </div>
         <?php
@@ -290,7 +295,7 @@ class WPBean_ME_Legacy_Plugins
 
         if (isset($actions['activate'])) {
             unset($actions['activate']);
-            $actions['wpbean_me_replaced'] = '<span style="color:#646970">' . esc_html__('Replaced by WPBean Menu Extender', 'wpbean-menu-extender') . '</span>';
+            $actions['wpbean_me_replaced'] = '<span style="color:#646970">' . esc_html__('Replaced by WPBean Menu Extender', 'wpb-accordion-menu-or-category') . '</span>';
         }
 
         return $actions;

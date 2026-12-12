@@ -71,7 +71,7 @@ class WPBean_ME_Elementor_Integration
     public static function register_category($elements_manager)
     {
         $elements_manager->add_category(self::CATEGORY, [
-            'title' => __('Menu Extender', 'wpbean-menu-extender'),
+            'title' => __('Menu Extender', 'wpb-accordion-menu-or-category'),
             'icon'  => 'eicon-nav-menu',
         ]);
     }
@@ -136,7 +136,7 @@ JS;
                     continue;
                 }
                 $title = html_entity_decode((string) $row['title'], ENT_QUOTES, get_bloginfo('charset'));
-                $options[(int) $row['id']] = sprintf('%s (#%d)', '' !== $title ? $title : __('(no title)', 'wpbean-menu-extender'), (int) $row['id']);
+                $options[(int) $row['id']] = sprintf('%s (#%d)', '' !== $title ? $title : __('(no title)', 'wpb-accordion-menu-or-category'), (int) $row['id']);
             }
         }
 

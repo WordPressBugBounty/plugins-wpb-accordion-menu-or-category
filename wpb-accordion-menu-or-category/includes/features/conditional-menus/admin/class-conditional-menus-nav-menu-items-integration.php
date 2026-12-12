@@ -98,7 +98,7 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
             'menuItemConditions' => $this->get_all_item_conditions(),
         ]);
 
-        wp_set_script_translations($handle, 'wpbean-menu-extender', WPBean_ME_PATH . '/languages');
+        wp_set_script_translations($handle, 'wpb-accordion-menu-or-category', WPBean_ME_PATH . '/languages');
 
         $style_handle = $handle . '-style';
 
@@ -147,11 +147,11 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
         ?>
         <div class="notice notice-info is-dismissible wpbean-me-notice wpbean-me-conditional-items-notice">
             <div class="wpbean-me-notice__body">
-                <p class="wpbean-me-notice__title"><?php esc_html_e('Conditional Menus Pro: control every menu item individually', 'wpbean-menu-extender'); ?></p>
-                <p><?php esc_html_e('Go further than whole-menu conditions — Pro lets you set conditions (page, user role, login status, device, or schedule) on each individual menu item, right here on this screen.', 'wpbean-menu-extender'); ?></p>
+                <p class="wpbean-me-notice__title"><?php esc_html_e('Conditional Menus Pro: control every menu item individually', 'wpb-accordion-menu-or-category'); ?></p>
+                <p><?php esc_html_e('Go further than whole-menu conditions — Pro lets you set conditions (page, user role, login status, device, or schedule) on each individual menu item, right here on this screen.', 'wpb-accordion-menu-or-category'); ?></p>
                 <p class="wpbean-me-notice__actions">
                     <a href="<?php echo esc_url($upgrade_url); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('Upgrade to Pro', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('Upgrade to Pro', 'wpb-accordion-menu-or-category'); ?>
                     </a>
                 </p>
             </div>

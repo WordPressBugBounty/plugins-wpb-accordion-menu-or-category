@@ -407,8 +407,8 @@ class WPBean_ME_Accordions_ShortCode
 		echo '<div class="wpbean_me_accordion_inner">';
 
 		if ($expand_all) {
-			$expand_all_text   = $config['expandAllText'] ?? __('Expand All', 'wpbean-menu-extender');
-			$collapse_all_text = $config['collapseAllText'] ?? __('Collapse All', 'wpbean-menu-extender');
+			$expand_all_text   = $config['expandAllText'] ?? __('Expand All', 'wpb-accordion-menu-or-category');
+			$collapse_all_text = $config['collapseAllText'] ?? __('Collapse All', 'wpb-accordion-menu-or-category');
 
 			$plus_icon  = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
 			$minus_icon = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M1.5 6h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
@@ -419,7 +419,7 @@ class WPBean_ME_Accordions_ShortCode
 					. '<span class="wpb-wmca-expand-collapse-sep" aria-hidden="true"></span>'
 					. '<button type="button" class="wpb-wmca-expand-collapse-btn wpb-wmca-expand-all" data-wpbm-action="expand"><span class="wpb-wmca-expand-collapse-icon">%4$s</span><span class="wpb-wmca-expand-collapse-text">%5$s</span></button>'
 				. '</div>',
-				esc_attr__('Expand or collapse all items', 'wpbean-menu-extender'),
+				esc_attr__('Expand or collapse all items', 'wpb-accordion-menu-or-category'),
 				$minus_icon, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				esc_html($collapse_all_text),
 				$plus_icon, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

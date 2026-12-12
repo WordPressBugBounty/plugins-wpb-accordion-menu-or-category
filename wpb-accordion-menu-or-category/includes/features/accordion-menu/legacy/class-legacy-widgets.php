@@ -93,14 +93,14 @@ class WPBean_ME_Legacy_Widgets
     {
         ?>
         <p>
-            <label for="<?php echo esc_attr($widget->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpbean-menu-extender'); ?></label>
+            <label for="<?php echo esc_attr($widget->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpb-accordion-menu-or-category'); ?></label>
             <input class="widefat" type="text"
                 id="<?php echo esc_attr($widget->get_field_id('title')); ?>"
                 name="<?php echo esc_attr($widget->get_field_name('title')); ?>"
                 value="<?php echo esc_attr($instance['title'] ?? ''); ?>" />
         </p>
         <p class="description">
-            <?php esc_html_e('This widget comes from the old WPB Accordion Menu or Category plugin. It keeps working with its saved settings. To change them, build an accordion under Menu Extender → Accordions and use the "Accordion Menu" widget instead.', 'wpbean-menu-extender'); ?>
+            <?php esc_html_e('This widget comes from the old WPB Accordion Menu or Category plugin. It keeps working with its saved settings. To change them, build an accordion under Menu Extender → Accordions and use the "Accordion Menu" widget instead.', 'wpb-accordion-menu-or-category'); ?>
         </p>
         <?php
     }
@@ -115,10 +115,10 @@ class WPBean_ME_Legacy_Accordion_Widget extends WP_Widget
     {
         parent::__construct(
             'wpb_wmca_accordion_widget',
-            esc_html__('WPB Accordion (Legacy)', 'wpbean-menu-extender'),
+            esc_html__('WPB Accordion (Legacy)', 'wpb-accordion-menu-or-category'),
             [
                 'classname'                   => 'wpbean_me_accordion_widget',
-                'description'                 => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin. Use "Accordion Menu" for new ones.', 'wpbean-menu-extender'),
+                'description'                 => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin. Use "Accordion Menu" for new ones.', 'wpb-accordion-menu-or-category'),
                 'customize_selective_refresh' => true,
             ]
         );
@@ -145,18 +145,18 @@ class WPBean_ME_Legacy_Accordion_Widget extends WP_Widget
         $id    = absint($instance['id'] ?? 0);
         ?>
         <p>
-            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpbean-menu-extender'); ?></label>
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpb-accordion-menu-or-category'); ?></label>
             <input class="widefat" type="text"
                 id="<?php echo esc_attr($this->get_field_id('title')); ?>"
                 name="<?php echo esc_attr($this->get_field_name('title')); ?>"
                 value="<?php echo esc_attr($title); ?>" />
         </p>
         <p>
-            <label for="<?php echo esc_attr($this->get_field_id('id')); ?>"><?php esc_html_e('Accordion:', 'wpbean-menu-extender'); ?></label>
+            <label for="<?php echo esc_attr($this->get_field_id('id')); ?>"><?php esc_html_e('Accordion:', 'wpb-accordion-menu-or-category'); ?></label>
             <select class="widefat"
                 id="<?php echo esc_attr($this->get_field_id('id')); ?>"
                 name="<?php echo esc_attr($this->get_field_name('id')); ?>">
-                <option value="0"><?php esc_html_e('— Select an accordion —', 'wpbean-menu-extender'); ?></option>
+                <option value="0"><?php esc_html_e('— Select an accordion —', 'wpb-accordion-menu-or-category'); ?></option>
                 <?php foreach (WPBean_ME_Elementor_Integration::get_accordion_options() as $option_id => $label) : ?>
                     <option value="<?php echo esc_attr($option_id); ?>" <?php selected($id, $option_id); ?>><?php echo esc_html($label); ?></option>
                 <?php endforeach; ?>
@@ -183,8 +183,8 @@ class WPBean_ME_Legacy_Menu_Accordion_Widget extends WP_Widget
     {
         parent::__construct(
             'wpb_wmca_menu_accordion_widget',
-            esc_html__('WPB Menu Accordion (Legacy)', 'wpbean-menu-extender'),
-            ['description' => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin.', 'wpbean-menu-extender')]
+            esc_html__('WPB Menu Accordion (Legacy)', 'wpb-accordion-menu-or-category'),
+            ['description' => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin.', 'wpb-accordion-menu-or-category')]
         );
     }
 
@@ -230,8 +230,8 @@ class WPBean_ME_Legacy_Category_Accordion_Widget extends WP_Widget
     {
         parent::__construct(
             'wpb_wmca_category_accordion_widget',
-            esc_html__('WPB Category Accordion (Legacy)', 'wpbean-menu-extender'),
-            ['description' => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin.', 'wpbean-menu-extender')]
+            esc_html__('WPB Category Accordion (Legacy)', 'wpb-accordion-menu-or-category'),
+            ['description' => esc_html__('Kept for widgets added with the old WPB Accordion Menu or Category plugin.', 'wpb-accordion-menu-or-category')]
         );
     }
 

@@ -58,7 +58,7 @@ class WPBean_ME_REST_Plugin_Settings_Controller extends WP_REST_Controller
         if (empty($body) || ! is_array($body)) {
             return new WP_Error(
                 'invalid_data',
-                __('Invalid settings data.', 'wpbean-menu-extender'),
+                __('Invalid settings data.', 'wpb-accordion-menu-or-category'),
                 ['status' => 400]
             );
         }

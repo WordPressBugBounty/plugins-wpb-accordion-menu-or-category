@@ -226,7 +226,7 @@ class WPBean_ME_REST_Floating_Menus_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Floating menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Floating menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response($item);
@@ -252,7 +252,7 @@ class WPBean_ME_REST_Floating_Menus_Controller extends WP_REST_Controller
         if (isset($request['config'])) $fields['config'] = $this->sanitize_config((array) $request['config']);
 
         if (empty($fields)) {
-            return new WP_Error('no_fields', __('No fields to update.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_fields', __('No fields to update.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], $fields);
@@ -265,7 +265,7 @@ class WPBean_ME_REST_Floating_Menus_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Floating menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Floating menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $this->repository->update($request['id'], ['status' => 'trash']);
@@ -278,7 +278,7 @@ class WPBean_ME_REST_Floating_Menus_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Floating menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Floating menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $this->repository->update($request['id'], ['status' => 'draft']);
@@ -304,7 +304,7 @@ class WPBean_ME_REST_Floating_Menus_Controller extends WP_REST_Controller
         $config = $request->get_param('config');
 
         if (! is_array($config)) {
-            return new WP_Error('invalid_config', __('Invalid config.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('invalid_config', __('Invalid config.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $id       = absint($request->get_param('id'));

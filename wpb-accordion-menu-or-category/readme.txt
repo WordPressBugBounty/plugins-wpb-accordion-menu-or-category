@@ -1,34 +1,44 @@
-=== WPBean Menu Extender - Accordion Menu, Conditional Menus, Sticky Menu, Menu Cart for WooCommerce, Menu Icons, Taxonomy Order ===
+=== WPBean Menu Extender - Accordion Menu, Mobile Menu, Conditional Menus, Sticky Menu, Menu Cart for WooCommerce, Menu Icons, Taxonomy Order ===
 Contributors: wpbean, imranwpb
-Tags: accordion menu, sticky menu, conditional menus, menu icons, woocommerce
+Tags: accordion menu, sticky menu, conditional menus, menu icons, mobile-menu
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.0.0
+Stable tag: 5.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Accordion, sticky, floating and conditional menus, WooCommerce cart, menu icons, login/logout links and tools to manage WordPress menus.
+Accordion, sticky, floating, conditional, and mobile menus, WooCommerce cart, menu icons, login/logout links, and tools to manage WordPress menus.
 
 == Description ==
 
-**WPBean Menu Extender** extends the WordPress navigation menus you already use. Build collapsible accordion menus, show different menus with conditional rules, keep navigation sticky, create floating menus, add a WooCommerce cart and manage menus with bulk links, duplication, import/export and taxonomy ordering.
+**WPBean Menu Extender** extends the WordPress navigation menus you already use. Build collapsible accordion menus, responsive mobile menus and off-canvas side menus, show different menus with conditional rules, keep navigation sticky, add a floating menu, display a WooCommerce menu cart, add login/logout links and manage menus with bulk links, duplication, menu import/export and taxonomy ordering.
 
 Previously known as **WPB Accordion Menu**, this plugin retains its established **WordPress accordion menu** and **WooCommerce category accordion** functionality while adding a wider set of WordPress menu tools.
 
-Create a **collapsible sidebar menu**, **vertical menu**, **responsive mobile menu**, **off-canvas menu** or WooCommerce product category menu. Most features work with menus from **Appearance → Menus**. Accordions can also be placed with a Gutenberg block, classic widget or shortcode.
+Create a **responsive mobile menu** with a hamburger button, an **off-canvas menu** that slides in from the side of the screen, a **collapsible sidebar menu**, a **vertical menu** or a **WooCommerce mobile menu** of product categories. Most features work with menus from **Appearance → Menus**. Accordions can also be placed with a Gutenberg block, classic widget or shortcode.
 
 Enable the tools you need from **Menu Extender → Features**. Disabled features do not load their related frontend scripts, styles or shortcodes. Accordion assets load only on pages where an accordion is displayed.
 
+== Quick Links ==
+[__Live Demo__](https://menu-extender.wpbean.com/accordion-menu-demo/) | [__Documentation__](https://docs.wpbean.com/docs/wpbean-menu-extender/) | [__Upgrade to Pro!__](https://wpbean.com/wpbean-menu-extender/?utm_content=WPBean+Menu+Extender&utm_campaign=repository&utm_medium=desc-link&utm_source=WordPress)
+
+### 🚀 Trusted by 10,000+ WordPress Websites
+
+WPBean Menu Extender powers 10,000+ active WordPress installations and has earned **46 five-star ratings** from happy users. Build fast, lightweight, and flexible menu toolkit with a solution trusted by the WordPress community.
+
+https://www.youtube.com/watch?v=kVOP5zLDi-4
+
 = Features =
 
-**Accordion Menu**
+**Accordion Menu, Mobile Menu and Off-Canvas Menu**
 
-Build multi-level collapsible navigation from a WordPress menu, taxonomy (including WooCommerce product categories) or hierarchical posts of any post type.
+Build multi-level collapsible navigation from a WordPress menu, taxonomy (including WooCommerce product categories) or hierarchical posts of any post type. Use it as a sidebar menu on desktop and as a mobile responsive menu on phones and tablets.
 
 * Accordion mode, saved open/closed state and automatically open the current page's branch.
 * Skins for quick styling.
-* Hamburger button at the top or a custom location; off-canvas drawer with a trigger for pages or navigation menus.
+* Responsive mobile menu with a hamburger button at the top or in a custom location.
+* Off-canvas side menu drawer, opened by a trigger button placed on a page or inside a navigation menu.
 * Keyboard navigation, ARIA attributes and live admin preview for desktop, tablet and mobile.
 * Gutenberg blocks for Accordion Menu, Hamburger Button and Off-Canvas Button, plus a classic widget and shortcodes.
 * Pro adds taxonomy filtering, animation speed and open on hover, indicator icons, custom colors, typography and spacing, hamburger button styling, off-canvas header, close icon, custom content and trigger button styling, Show More / Less height limit, content before/after the accordion and global accordion settings.
@@ -37,11 +47,11 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 
 **Sticky Menu:** Keep a menu, header, sidebar, accordion or other element visible while scrolling. Target it with a CSS selector. Pro adds device targeting, opacity, scroll range, screen-width limits, push-up and reveal effects, styles, custom classes and include/exclude conditions.
 
-**Floating Menu:** Create floating action menus from an existing menu or custom buttons with icons, links and colors. Pro adds device visibility, test mode, triggers, animations, scroll/display conditions, scheduling and the Sidebar skin.
+**Floating Menu:** Add a floating menu (float menu) of action buttons that stays on screen while visitors scroll. Build it from an existing menu or custom buttons with icons, links and colors. Pro adds device visibility, test mode, triggers, animations, scroll/display conditions, scheduling and the Sidebar skin.
 
-**Login Logout Menu:** Add Log In, Log Out, Log In | Log Out, Register and Profile links that adapt to visitor login status. Pro adds redirects, a custom account page and CSS classes per link.
+**Login Logout Menu:** Add a Login Logout Menu to any WordPress menu with Log In, Log Out, Log In | Log Out, Register and Profile links that adapt to visitor login status. Pro adds redirects, a custom account page and CSS classes per link.
 
-**Menu Cart for WooCommerce:** Display a cart icon with a live item count in a menu. Requires WooCommerce. Pro adds extra skins, styling, dropdown cart preview, live updates, custom icon and text.
+**Menu Cart for WooCommerce:** Add a WooCommerce menu cart to your header or mobile menu, with a cart icon and live item count. Requires WooCommerce. Pro adds extra skins, styling, dropdown cart preview, live updates, custom icon and text.
 
 **Menu Icons and Categories Icon (Pro):** Add font icons, SVGs or images to menu items and icons or images to taxonomy terms, including WooCommerce product categories.
 
@@ -49,7 +59,7 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 
 **Bulk Custom Links:** Add multiple links at once, one per line in `Label | URL` format. Start a line with `-` to make it a sub-item.
 
-**Import Export Menu:** Export menus, import them on another site, preview changes, create manual backups, restore backups and undo imports. Pro adds automatic backups before menu deletion, image-icon transfer, other plugins' menu item data, Conditional Menus rule transfer and old-domain URL replacement.
+**Import Export Menu:** Move menus between sites with menu import and export. Export menus, import them on another site, preview changes, create manual backups, restore backups and undo imports. Pro adds automatic backups before menu deletion, image-icon transfer, other plugins' menu item data, Conditional Menus rule transfer and old-domain URL replacement.
 
 **Taxonomy Order:** Reorder and re-nest categories, tags, WooCommerce product categories and custom taxonomy terms with drag and drop. Product category ordering stays in sync with WooCommerce.
 
@@ -105,8 +115,11 @@ Yes. Free features are included; Pro is optional and adds menu/category icons an
 = Can I create a WooCommerce category accordion or collapsible sidebar? =
 Yes. Accordion Menu displays WooCommerce product categories, custom taxonomies, WordPress menus or hierarchical posts in a collapsible, multi-level layout. Place it in a sidebar or use it as a vertical menu.
 
-= Can I create a responsive mobile, hamburger or off-canvas menu? =
-Yes. Accordion Menu includes hamburger and off-canvas options, Gutenberg blocks, a classic widget and shortcodes.
+= Can I create a responsive mobile menu, hamburger menu or off-canvas side menu? =
+Yes. Accordion Menu includes a hamburger button and an off-canvas drawer that slides in from the side, plus Gutenberg blocks, a classic widget and shortcodes. The preview lets you check the mobile menu at desktop, tablet and mobile widths.
+
+= Can I build a mobile menu for my WooCommerce store? =
+Yes. Show WooCommerce product categories in a collapsible accordion, open it with a hamburger button or off-canvas trigger on small screens, and add a WooCommerce menu cart with a live item count.
 
 = Can I use it with Gutenberg, Elementor or Divi? =
 Gutenberg blocks are included. Shortcodes can be used in compatible page builders, including Elementor and Divi.
@@ -115,7 +128,10 @@ Gutenberg blocks are included. Shortcodes can be used in compatible page builder
 Yes. Conditional Menus supports conditions such as page, user role, login status, device and schedule. Configure rules under **Appearance → Menus → Manage Locations**.
 
 = Can I make a menu or header sticky, or create a floating menu? =
-Yes. Sticky Menu targets an element with a CSS selector. Floating Menu uses an existing WordPress menu or custom buttons with icons, links and colors.
+Yes. Sticky Menu targets an element with a CSS selector. Floating Menu adds a float menu of buttons from an existing WordPress menu or custom buttons with icons, links and colors.
+
+= Can I add login and logout links to my menu? =
+Yes. Login Logout Menu adds Log In, Log Out, Register and Profile links in **Appearance → Menus**. Each link shows or hides based on whether the visitor is logged in.
 
 = Can I add icons to menu items or product categories? =
 Yes, with Pro. Menu Icons adds icons to menu items; Categories Icon adds icons or images to taxonomy terms, including product categories.
@@ -124,7 +140,7 @@ Yes, with Pro. Menu Icons adds icons to menu items; Categories Icon adds icons o
 Yes. It displays a cart icon with a live item count in a menu.
 
 = Can I duplicate, import, export or bulk-add menu links? =
-Yes. Use Menu Duplicator to copy menus or items, Import Export Menu to transfer and back up menus, and Bulk Custom Links to add links in `Label | URL` format. Prefix a line with `-` to create a sub-item.
+Yes. Use Menu Duplicator to copy menus or items, Import Export Menu to transfer menus between sites and back them up, and Bulk Custom Links to add links in `Label | URL` format. Prefix a line with `-` to create a sub-item.
 
 = Can I reorder categories and custom taxonomy terms? =
 Yes. Taxonomy Order provides drag-and-drop ordering for categories, tags, WooCommerce product categories and custom taxonomy terms.
@@ -166,6 +182,9 @@ The plugin makes no other external requests.
 
 == Changelog ==
 
+= 5.0.1 =
+* Fixed: Plugin deactivated after upgrading because the main plugin file was renamed. The main file is main.php again.
+
 = 5.0.0 =
 * New: Modular features managed from Menu Extender → Features.
 * New: Conditional Menus, Sticky Menu, Floating Menu, Menu Icons, Categories Icon, Login Logout Menu, Menu Cart, Menu Duplicator, Bulk Custom Links, Import Export Menu and Taxonomy Order.
@@ -176,6 +195,9 @@ The plugin makes no other external requests.
 * Improved: Icon fonts load only when used.
 
 == Upgrade Notice ==
+
+= 5.0.1 =
+Fixes the plugin being deactivated after updating. Update recommended.
 
 = 5.0.0 =
 Major update with modular features and expanded WordPress menu tools. Existing accordion settings migrate automatically, and old shortcodes continue to work. Back up your site before updating.

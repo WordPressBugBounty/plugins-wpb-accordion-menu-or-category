@@ -57,8 +57,8 @@ class WPBean_ME_AdminPages
     public function admin_pages_menu()
     {
         add_menu_page(
-            esc_html__('Menu Extender Features', 'wpbean-menu-extender'),
-            esc_html__('WPBean Menu Extender', 'wpbean-menu-extender'),
+            esc_html__('Menu Extender Features', 'wpb-accordion-menu-or-category'),
+            esc_html__('WPBean Menu Extender', 'wpb-accordion-menu-or-category'),
             'manage_options',
             'wpbean_menu_extender',
             function () {
@@ -80,8 +80,8 @@ class WPBean_ME_AdminPages
         // repeat "WPBean Menu Extender") to match the page's own "Features" heading.
         add_submenu_page(
             'wpbean_menu_extender',
-            esc_html__('Menu Extender Features', 'wpbean-menu-extender'),
-            esc_html__('Features', 'wpbean-menu-extender'),
+            esc_html__('Menu Extender Features', 'wpb-accordion-menu-or-category'),
+            esc_html__('Features', 'wpb-accordion-menu-or-category'),
             'manage_options',
             'wpbean_menu_extender',
         );
@@ -428,7 +428,7 @@ class WPBean_ME_AdminPages
 
         wp_set_script_translations(
             $handle,
-            'wpbean-menu-extender',
+            'wpb-accordion-menu-or-category',
             plugin_dir_path(__FILE__) . 'languages'
         );
 

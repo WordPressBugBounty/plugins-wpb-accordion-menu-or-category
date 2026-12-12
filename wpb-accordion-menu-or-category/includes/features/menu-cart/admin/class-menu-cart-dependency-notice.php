@@ -38,7 +38,7 @@ class WPBean_ME_Menu_Cart_Dependency_Notice
 
         printf(
             '<div class="notice notice-warning"><p>%s</p></div>',
-            esc_html__('Menu Cart is enabled but requires WooCommerce to be installed and active — it will not appear on the frontend until then.', 'wpbean-menu-extender')
+            esc_html__('Menu Cart is enabled but requires WooCommerce to be installed and active — it will not appear on the frontend until then.', 'wpb-accordion-menu-or-category')
         );
     }
 }

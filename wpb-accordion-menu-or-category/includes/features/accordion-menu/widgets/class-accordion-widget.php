@@ -43,10 +43,10 @@ class WPBean_ME_Accordion_Widget extends WP_Widget
     {
         parent::__construct(
             self::ID_BASE,
-            esc_html__('Accordion Menu (Classic)', 'wpbean-menu-extender'),
+            esc_html__('Accordion Menu (Classic)', 'wpb-accordion-menu-or-category'),
             array(
                 'classname'                   => 'wpbean_me_accordion_widget',
-                'description'                 => esc_html__('Display one of your WPBean Menu Extender accordion menus.', 'wpbean-menu-extender'),
+                'description'                 => esc_html__('Display one of your WPBean Menu Extender accordion menus.', 'wpb-accordion-menu-or-category'),
                 'customize_selective_refresh' => true,
                 'show_instance_in_rest'       => true,
             )
@@ -86,7 +86,7 @@ class WPBean_ME_Accordion_Widget extends WP_Widget
         $list_url     = admin_url('admin.php?page=wpb-accordions');
         ?>
         <p>
-            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpbean-menu-extender'); ?></label>
+            <label for="<?php echo esc_attr($this->get_field_id('title')); ?>"><?php esc_html_e('Title:', 'wpb-accordion-menu-or-category'); ?></label>
             <input class="widefat" type="text"
                 id="<?php echo esc_attr($this->get_field_id('title')); ?>"
                 name="<?php echo esc_attr($this->get_field_name('title')); ?>"
@@ -98,30 +98,30 @@ class WPBean_ME_Accordion_Widget extends WP_Widget
                 <?php
                 printf(
                     /* translators: %s: link to the accordion list screen */
-                    esc_html__('No published accordions yet. %s', 'wpbean-menu-extender'),
-                    '<a href="' . esc_url($list_url) . '">' . esc_html__('Create one', 'wpbean-menu-extender') . '</a>'
+                    esc_html__('No published accordions yet. %s', 'wpb-accordion-menu-or-category'),
+                    '<a href="' . esc_url($list_url) . '">' . esc_html__('Create one', 'wpb-accordion-menu-or-category') . '</a>'
                 );
                 ?>
             </p>
         <?php else : ?>
             <p>
-                <label for="<?php echo esc_attr($this->get_field_id('accordion_id')); ?>"><?php esc_html_e('Accordion:', 'wpbean-menu-extender'); ?></label>
+                <label for="<?php echo esc_attr($this->get_field_id('accordion_id')); ?>"><?php esc_html_e('Accordion:', 'wpb-accordion-menu-or-category'); ?></label>
                 <select class="widefat"
                     id="<?php echo esc_attr($this->get_field_id('accordion_id')); ?>"
                     name="<?php echo esc_attr($this->get_field_name('accordion_id')); ?>">
-                    <option value="0"><?php esc_html_e('— Select an accordion —', 'wpbean-menu-extender'); ?></option>
+                    <option value="0"><?php esc_html_e('— Select an accordion —', 'wpb-accordion-menu-or-category'); ?></option>
                     <?php foreach ($accordions as $accordion) : ?>
                         <option value="<?php echo esc_attr($accordion['id']); ?>" <?php selected($accordion_id, $accordion['id']); ?>>
-                            <?php echo esc_html(sprintf('%s (#%d)', $accordion['title'] !== '' ? $accordion['title'] : __('(no title)', 'wpbean-menu-extender'), $accordion['id'])); ?>
+                            <?php echo esc_html(sprintf('%s (#%d)', $accordion['title'] !== '' ? $accordion['title'] : __('(no title)', 'wpb-accordion-menu-or-category'), $accordion['id'])); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
             </p>
             <p>
                 <?php if ($accordion_id) : ?>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordion&id=' . $accordion_id)); ?>" target="_blank"><?php esc_html_e('Edit this accordion', 'wpbean-menu-extender'); ?></a> |
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordion&id=' . $accordion_id)); ?>" target="_blank"><?php esc_html_e('Edit this accordion', 'wpb-accordion-menu-or-category'); ?></a> |
                 <?php endif; ?>
-                <a href="<?php echo esc_url($list_url); ?>" target="_blank"><?php esc_html_e('Manage accordions', 'wpbean-menu-extender'); ?></a>
+                <a href="<?php echo esc_url($list_url); ?>" target="_blank"><?php esc_html_e('Manage accordions', 'wpb-accordion-menu-or-category'); ?></a>
             </p>
         <?php endif; ?>
         <?php

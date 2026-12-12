@@ -171,7 +171,7 @@ class WPBean_ME_CPT_Migration
             $title = '' !== trim((string) $post['post_title'])
                 ? $post['post_title']
                 /* translators: %d: legacy accordion ID */
-                : sprintf(__('Accordion #%d', 'wpbean-menu-extender'), $legacy_id);
+                : sprintf(__('Accordion #%d', 'wpb-accordion-menu-or-category'), $legacy_id);
 
             $data = [
                 'title'          => $title,
@@ -376,8 +376,8 @@ class WPBean_ME_CPT_Migration
 ?>
             <div class="notice notice-info">
                 <p>
-                    <strong><?php esc_html_e('WPBean Menu Extender', 'wpbean-menu-extender'); ?>:</strong>
-                    <?php esc_html_e('Moving your accordions from WPB Accordion Menu or Category to the new system in the background. They keep working on your site meanwhile — no action needed.', 'wpbean-menu-extender'); ?>
+                    <strong><?php esc_html_e('WPBean Menu Extender', 'wpb-accordion-menu-or-category'); ?>:</strong>
+                    <?php esc_html_e('Moving your accordions from WPB Accordion Menu or Category to the new system in the background. They keep working on your site meanwhile — no action needed.', 'wpb-accordion-menu-or-category'); ?>
                 </p>
             </div>
         <?php
@@ -393,16 +393,16 @@ class WPBean_ME_CPT_Migration
         ?>
         <div class="notice notice-success is-dismissible">
             <p>
-                <strong><?php esc_html_e('WPBean Menu Extender', 'wpbean-menu-extender'); ?>:</strong>
+                <strong><?php esc_html_e('WPBean Menu Extender', 'wpb-accordion-menu-or-category'); ?>:</strong>
                 <?php
                 printf(
                     /* translators: %d: number of accordions */
-                    esc_html(_n('%d accordion was moved to the new system.', '%d accordions were moved to the new system.', $result['count'], 'wpbean-menu-extender')),
+                    esc_html(_n('%d accordion was moved to the new system.', '%d accordions were moved to the new system.', $result['count'], 'wpb-accordion-menu-or-category')),
                     (int) $result['count']
                 );
                 ?>
-                <?php esc_html_e('They keep their IDs, so existing shortcodes, widgets, blocks and Elementor widgets work unchanged.', 'wpbean-menu-extender'); ?>
-                <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordions')); ?>"><?php esc_html_e('View accordions', 'wpbean-menu-extender'); ?></a>
+                <?php esc_html_e('They keep their IDs, so existing shortcodes, widgets, blocks and Elementor widgets work unchanged.', 'wpb-accordion-menu-or-category'); ?>
+                <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordions')); ?>"><?php esc_html_e('View accordions', 'wpb-accordion-menu-or-category'); ?></a>
             </p>
         </div>
 <?php

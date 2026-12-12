@@ -323,7 +323,7 @@ class WPBean_ME_Menu_Cart_Auto_Render
 
         $cart_page_url = ($is_pro && $settings['cart_page_id']) ? get_permalink($settings['cart_page_id']) : false;
         $cart_url = $cart_page_url ?: wc_get_cart_url();
-        $view_cart_text = ($is_pro && $settings['view_cart_text']) ? $settings['view_cart_text'] : __('View your cart', 'wpbean-menu-extender');
+        $view_cart_text = ($is_pro && $settings['view_cart_text']) ? $settings['view_cart_text'] : __('View your cart', 'wpb-accordion-menu-or-category');
 
         // Overrides the flyout's default --wpbm-cart-accent (set in
         // menu-cart.scss) for this menu item only. --wpbm-cart-accent-dark is
@@ -442,7 +442,7 @@ class WPBean_ME_Menu_Cart_Auto_Render
                 'object'                => 'custom',
                 'type'                  => 'custom',
                 'type_label'            => '',
-                'title'                 => __('Cart', 'wpbean-menu-extender'),
+                'title'                 => __('Cart', 'wpb-accordion-menu-or-category'),
                 'url'                   => '#',
                 'target'                => '',
                 'attr_title'            => '',
@@ -503,8 +503,8 @@ class WPBean_ME_Menu_Cart_Auto_Render
 
         if ($is_pro && $settings['content_template']) {
             $items_label = $count === 1
-                ? ($settings['item_singular'] ?: __('item', 'wpbean-menu-extender'))
-                : ($settings['item_plural'] ?: __('items', 'wpbean-menu-extender'));
+                ? ($settings['item_singular'] ?: __('item', 'wpb-accordion-menu-or-category'))
+                : ($settings['item_plural'] ?: __('items', 'wpb-accordion-menu-or-category'));
 
             $content = strtr($settings['content_template'], array(
                 '{{icon}}'  => $icon_html,
@@ -517,8 +517,8 @@ class WPBean_ME_Menu_Cart_Auto_Render
         }
 
         $items_label = $count === 1
-            ? ($settings['item_singular'] ?: __('item', 'wpbean-menu-extender'))
-            : ($settings['item_plural'] ?: __('items', 'wpbean-menu-extender'));
+            ? ($settings['item_singular'] ?: __('item', 'wpb-accordion-menu-or-category'))
+            : ($settings['item_plural'] ?: __('items', 'wpb-accordion-menu-or-category'));
 
         $skin = $this->effective_skin($settings);
         $badge_class = 'wpbean-me-cart-badge' . (0 === $count ? ' is-empty' : '');
@@ -573,7 +573,7 @@ class WPBean_ME_Menu_Cart_Auto_Render
         $html = '<div class="' . esc_attr(implode(' ', $list_classes)) . '">';
 
         if (! $cart || $cart->is_empty()) {
-            $empty_text = $settings['empty_cart_text'] ?: __('Your cart is currently empty', 'wpbean-menu-extender');
+            $empty_text = $settings['empty_cart_text'] ?: __('Your cart is currently empty', 'wpb-accordion-menu-or-category');
             $html .= '<p class="wpbean-me-cart-flyout-empty">' . esc_html($empty_text) . '</p>';
             $html .= '</div>';
             return $html;
@@ -622,7 +622,7 @@ class WPBean_ME_Menu_Cart_Auto_Render
             // alone is all the core JS click handler actually binds to.
             $remove_label = sprintf(
                 /* translators: %s is the product name */
-                __('Remove %s from cart', 'wpbean-menu-extender'),
+                __('Remove %s from cart', 'wpb-accordion-menu-or-category'),
                 wp_strip_all_tags($name)
             );
             $remove_icon = '<svg class="wpbean-me-cart-flyout-item-remove-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -652,12 +652,12 @@ class WPBean_ME_Menu_Cart_Auto_Render
 
         $shop_page_url = $settings['shop_page_id'] ? get_permalink($settings['shop_page_id']) : false;
         $shop_url = $shop_page_url ?: wc_get_page_permalink('shop');
-        $view_cart_text = $settings['view_cart_text'] ?: __('View your cart', 'wpbean-menu-extender');
+        $view_cart_text = $settings['view_cart_text'] ?: __('View your cart', 'wpb-accordion-menu-or-category');
 
         $html .= '<div class="wpbean-me-cart-flyout-footer">';
         $html .= '<a href="' . esc_url(wc_get_cart_url()) . '" class="wpbean-me-cart-flyout-view-cart">' . esc_html($view_cart_text) . '</a>';
         if ($shop_url) {
-            $html .= '<a href="' . esc_url($shop_url) . '" class="wpbean-me-cart-flyout-shop">' . esc_html__('Continue shopping', 'wpbean-menu-extender') . '</a>';
+            $html .= '<a href="' . esc_url($shop_url) . '" class="wpbean-me-cart-flyout-shop">' . esc_html__('Continue shopping', 'wpb-accordion-menu-or-category') . '</a>';
         }
         $html .= '</div>';
 

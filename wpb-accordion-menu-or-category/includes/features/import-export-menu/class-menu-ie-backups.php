@@ -142,7 +142,7 @@ class WPBean_ME_Menu_IE_Backups
     {
         $backup = (new WPBean_ME_Menu_Backups_Repository())->get($backup_id);
         if (! $backup) {
-            return new WP_Error('not_found', __('That backup no longer exists.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('That backup no longer exists.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $doc = WPBean_ME_Menu_IE_Importer::normalize($backup['data']);
@@ -169,11 +169,11 @@ class WPBean_ME_Menu_IE_Backups
         }
 
         if (! $plan) {
-            return new WP_Error('nothing_selected', __('Select at least one menu to restore.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('nothing_selected', __('Select at least one menu to restore.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         /* translators: %s: backup date */
-        $label = sprintf(__('Before restoring the backup from %s', 'wpbean-menu-extender'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($backup['created_at'])));
+        $label = sprintf(__('Before restoring the backup from %s', 'wpb-accordion-menu-or-category'), wp_date(get_option('date_format') . ' ' . get_option('time_format'), strtotime($backup['created_at'])));
 
         return self::run_import($doc, $plan, self::same_site_options(), $label);
     }
@@ -204,13 +204,13 @@ class WPBean_ME_Menu_IE_Backups
     {
         $last = get_option(self::LAST_IMPORT_OPTION);
         if (! is_array($last) || empty($last['backup_id'])) {
-            return new WP_Error('nothing_to_undo', __('There is no import to undo.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('nothing_to_undo', __('There is no import to undo.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $backup = (new WPBean_ME_Menu_Backups_Repository())->get((int) $last['backup_id']);
         if (! $backup) {
             delete_option(self::LAST_IMPORT_OPTION);
-            return new WP_Error('not_found', __('The backup needed to undo the last import no longer exists.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('The backup needed to undo the last import no longer exists.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $doc = WPBean_ME_Menu_IE_Importer::normalize($backup['data']);
@@ -340,6 +340,6 @@ class WPBean_ME_Menu_IE_Backups
         self::$snapshotted[$menu_id] = true;
 
         /* translators: %s: menu name */
-        self::snapshot([$menu_id], 'pre_delete', sprintf(__('Before "%s" was deleted', 'wpbean-menu-extender'), $menu->name));
+        self::snapshot([$menu_id], 'pre_delete', sprintf(__('Before "%s" was deleted', 'wpb-accordion-menu-or-category'), $menu->name));
     }
 }

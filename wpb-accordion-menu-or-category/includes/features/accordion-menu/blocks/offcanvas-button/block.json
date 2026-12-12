@@ -21,7 +21,7 @@
     "wpb",
     "menu extender"
   ],
-  "textdomain": "wpbean-menu-extender",
+  "textdomain": "wpb-accordion-menu-or-category",
   "attributes": {
     "accordionId": {
       "type": "number",

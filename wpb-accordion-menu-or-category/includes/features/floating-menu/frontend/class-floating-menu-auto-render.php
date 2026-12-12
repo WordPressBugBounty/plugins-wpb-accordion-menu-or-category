@@ -608,7 +608,7 @@ class WPBean_ME_Floating_Menu_Auto_Render
             echo '<button type="button" class="wpbean_me_floating_menu_btn wpbean_me_floating_menu_toggle" aria-expanded="false"' . $this->item_style_attr($item) . '>' . $inner . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $inner is pre-escaped
         } else {
             echo '<a href="' . esc_url($item['url']) . '" class="wpbean_me_floating_menu_btn"' . $target_attr . $aria_current . $this->item_style_attr($item) . '>' . $inner . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $inner is pre-escaped
-            echo '<button type="button" class="wpbean_me_floating_menu_caret_toggle" aria-expanded="false" aria-label="' . esc_attr__('Toggle submenu', 'wpbean-menu-extender') . '"' . $this->item_style_attr($item) . '>' . $this->icon_html(['type' => 'fa', 'value' => 'fas fa-chevron-down']) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon_html() returns pre-escaped safe markup
+            echo '<button type="button" class="wpbean_me_floating_menu_caret_toggle" aria-expanded="false" aria-label="' . esc_attr__('Toggle submenu', 'wpb-accordion-menu-or-category') . '"' . $this->item_style_attr($item) . '>' . $this->icon_html(['type' => 'fa', 'value' => 'fas fa-chevron-down']) . '</button>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- icon_html() returns pre-escaped safe markup
         }
 
         echo '</span>';
@@ -637,7 +637,7 @@ class WPBean_ME_Floating_Menu_Auto_Render
 
         $out = '<li class="' . esc_attr(implode(' ', $item_classes)) . '"' . $li_style . '>';
         if ('' === $share['href']) {
-            $data .= ' data-wpbm-fm-copied="' . esc_attr__('Link copied!', 'wpbean-menu-extender') . '"';
+            $data .= ' data-wpbm-fm-copied="' . esc_attr__('Link copied!', 'wpb-accordion-menu-or-category') . '"';
             $out  .= '<button type="button" class="wpbean_me_floating_menu_btn wpbean_me_floating_menu_btn_share"' . $data . $this->item_style_attr($item) . '>' . $inner . '</button>';
         } else {
             $target = 'email' === $share['network'] ? '' : ' target="_blank" rel="noopener noreferrer nofollow"';
@@ -1079,7 +1079,7 @@ class WPBean_ME_Floating_Menu_Auto_Render
         return '<button type="button" class="' . esc_attr(implode(' ', $classes)) . '"'
             . ' aria-expanded="' . ($expanded ? 'true' : 'false') . '"'
             . ' aria-controls="wpbean_me_floating_menu_list_' . (int) $id . '"'
-            . ' aria-label="' . esc_attr('' !== $tooltip ? $tooltip : __('Toggle menu', 'wpbean-menu-extender')) . '"'
+            . ' aria-label="' . esc_attr('' !== $tooltip ? $tooltip : __('Toggle menu', 'wpb-accordion-menu-or-category')) . '"'
             . ' style="' . esc_attr(implode(';', $style)) . '">'
             . $icons
             . '</button>';

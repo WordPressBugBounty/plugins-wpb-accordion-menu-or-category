@@ -213,30 +213,30 @@ class WPBean_ME_Taxonomy_Icon_Fields
         wp_nonce_field('wpbean_me_taxonomy_icon_create', '_wpbean_me_taxonomy_icon_create_nonce');
 ?>
         <div class="form-field">
-            <label for="wpb_wcma_cat_icon_type"><?php esc_html_e('Icon Type', 'wpbean-menu-extender'); ?></label>
+            <label for="wpb_wcma_cat_icon_type"><?php esc_html_e('Icon Type', 'wpb-accordion-menu-or-category'); ?></label>
             <select class="wpb-icon-type-select" name="wpb_wcma_cat_icon_type" id="wpb_wcma_cat_icon_type">
-                <option value="font" <?php selected($default_type, 'font'); ?>><?php esc_html_e('Icon Font', 'wpbean-menu-extender'); ?></option>
-                <option value="png" <?php selected($default_type, 'png'); ?>><?php esc_html_e('SVG / Image', 'wpbean-menu-extender'); ?></option>
+                <option value="font" <?php selected($default_type, 'font'); ?>><?php esc_html_e('Icon Font', 'wpb-accordion-menu-or-category'); ?></option>
+                <option value="png" <?php selected($default_type, 'png'); ?>><?php esc_html_e('SVG / Image', 'wpb-accordion-menu-or-category'); ?></option>
             </select>
         </div>
         <div class="form-field wpb-icon-type-panel" data-type="font" <?php echo 'font' !== $default_type ? 'style="display:none;"' : ''; ?>>
-            <label for="wpb_wcma_cat_icons"><?php esc_html_e('Icon', 'wpbean-menu-extender'); ?></label>
+            <label for="wpb_wcma_cat_icons"><?php esc_html_e('Icon', 'wpb-accordion-menu-or-category'); ?></label>
             <div class="wpb-icon-picker">
                 <input type="text" name="wpb_wcma_cat_icons" id="wpb_wcma_cat_icons" value="">
             </div>
-            <p class="description"><?php esc_html_e('Choose an icon for this term.', 'wpbean-menu-extender'); ?></p>
+            <p class="description"><?php esc_html_e('Choose an icon for this term.', 'wpb-accordion-menu-or-category'); ?></p>
         </div>
         <div class="form-field term-png-icon-upload-wrap wpb-icon-type-panel" data-type="png" <?php echo 'png' !== $default_type ? 'style="display:none;"' : ''; ?>>
-            <label><?php esc_html_e('PNG/SVG Icon', 'wpbean-menu-extender'); ?></label>
+            <label><?php esc_html_e('PNG/SVG Icon', 'wpb-accordion-menu-or-category'); ?></label>
             <div class="png-icon-controls">
                 <div class="png-icon-preview">
                     <img src="<?php echo esc_url(WPBean_ME_URL . '/includes/features/menu-icons/admin/assets/images/placeholder.png'); ?>" width="60" height="60" />
                 </div>
                 <div class="upload_png_buttons_wrapper">
                     <input type="hidden" class="png_icon_id_input" name="product_cat_png_icon_id" />
-                    <button type="button" class="upload_png_button"><span class="dashicons dashicons-plus"></span> <?php esc_html_e('Add', 'wpbean-menu-extender'); ?></button>
-                    <button type="button" class="edit_svg_icon_button" style="display:none;"><span class="dashicons dashicons-edit"></span> <?php esc_html_e('Edit Icon', 'wpbean-menu-extender'); ?></button>
-                    <button type="button" class="remove_png_button"><span class="dashicons dashicons-no"></span> <?php esc_html_e('Remove', 'wpbean-menu-extender'); ?></button>
+                    <button type="button" class="upload_png_button"><span class="dashicons dashicons-plus"></span> <?php esc_html_e('Add', 'wpb-accordion-menu-or-category'); ?></button>
+                    <button type="button" class="edit_svg_icon_button" style="display:none;"><span class="dashicons dashicons-edit"></span> <?php esc_html_e('Edit Icon', 'wpb-accordion-menu-or-category'); ?></button>
+                    <button type="button" class="remove_png_button"><span class="dashicons dashicons-no"></span> <?php esc_html_e('Remove', 'wpb-accordion-menu-or-category'); ?></button>
                 </div>
             </div>
         </div>
@@ -261,25 +261,25 @@ class WPBean_ME_Taxonomy_Icon_Fields
         wp_nonce_field('wpbean_me_taxonomy_icon_edit_' . $t_id, '_wpbean_me_taxonomy_icon_edit_nonce');
 ?>
         <tr class="form-field">
-            <th scope="row" valign="top"><label for="wpb_wcma_cat_icon_type"><?php esc_html_e('Icon Type', 'wpbean-menu-extender'); ?></label></th>
+            <th scope="row" valign="top"><label for="wpb_wcma_cat_icon_type"><?php esc_html_e('Icon Type', 'wpb-accordion-menu-or-category'); ?></label></th>
             <td>
                 <select class="wpb-icon-type-select" name="wpb_wcma_cat_icon_type" id="wpb_wcma_cat_icon_type">
-                    <option value="font" <?php selected($item_type, 'font'); ?>><?php esc_html_e('Icon Font', 'wpbean-menu-extender'); ?></option>
-                    <option value="png" <?php selected($item_type, 'png'); ?>><?php esc_html_e('SVG / Image', 'wpbean-menu-extender'); ?></option>
+                    <option value="font" <?php selected($item_type, 'font'); ?>><?php esc_html_e('Icon Font', 'wpb-accordion-menu-or-category'); ?></option>
+                    <option value="png" <?php selected($item_type, 'png'); ?>><?php esc_html_e('SVG / Image', 'wpb-accordion-menu-or-category'); ?></option>
                 </select>
             </td>
         </tr>
         <tr class="form-field wpb-icon-type-panel" data-type="font" <?php echo 'font' !== $item_type ? 'style="display:none;"' : ''; ?>>
-            <th scope="row" valign="top"><label for="wpb_wcma_cat_icons"><?php esc_html_e('Icon', 'wpbean-menu-extender'); ?></label></th>
+            <th scope="row" valign="top"><label for="wpb_wcma_cat_icons"><?php esc_html_e('Icon', 'wpb-accordion-menu-or-category'); ?></label></th>
             <td>
                 <div class="wpb-icon-picker">
                     <input type="text" name="wpb_wcma_cat_icons" id="wpb_wcma_cat_icons" value="<?php echo esc_attr(get_term_meta($t_id, 'wpb_wcma_cat_icons', true)); ?>">
                 </div>
-                <p class="description"><?php esc_html_e('Choose an icon for this term.', 'wpbean-menu-extender'); ?></p>
+                <p class="description"><?php esc_html_e('Choose an icon for this term.', 'wpb-accordion-menu-or-category'); ?></p>
             </td>
         </tr>
         <tr class="form-field term-png-icon-upload-wrap wpb-icon-type-panel" data-type="png" <?php echo 'png' !== $item_type ? 'style="display:none;"' : ''; ?>>
-            <th scope="row" valign="top"><label><?php esc_html_e('PNG/SVG Icon', 'wpbean-menu-extender'); ?></label></th>
+            <th scope="row" valign="top"><label><?php esc_html_e('PNG/SVG Icon', 'wpb-accordion-menu-or-category'); ?></label></th>
             <td>
                 <div class="png-icon-controls">
                     <div class="png-icon-preview">
@@ -287,9 +287,9 @@ class WPBean_ME_Taxonomy_Icon_Fields
                     </div>
                     <div class="upload_png_buttons_wrapper">
                         <input type="hidden" class="png_icon_id_input" name="product_cat_png_icon_id" value="<?php echo esc_attr($product_cat_png_icon_id); ?>" />
-                        <button type="button" class="upload_png_button"><span class="dashicons dashicons-plus"></span> <?php esc_html_e('Add', 'wpbean-menu-extender'); ?></button>
-                        <button type="button" class="edit_svg_icon_button" style="<?php echo $is_svg_icon ? '' : 'display:none;'; ?>"><span class="dashicons dashicons-edit"></span> <?php esc_html_e('Edit Icon', 'wpbean-menu-extender'); ?></button>
-                        <button type="button" class="remove_png_button"><span class="dashicons dashicons-no"></span> <?php esc_html_e('Remove', 'wpbean-menu-extender'); ?></button>
+                        <button type="button" class="upload_png_button"><span class="dashicons dashicons-plus"></span> <?php esc_html_e('Add', 'wpb-accordion-menu-or-category'); ?></button>
+                        <button type="button" class="edit_svg_icon_button" style="<?php echo $is_svg_icon ? '' : 'display:none;'; ?>"><span class="dashicons dashicons-edit"></span> <?php esc_html_e('Edit Icon', 'wpb-accordion-menu-or-category'); ?></button>
+                        <button type="button" class="remove_png_button"><span class="dashicons dashicons-no"></span> <?php esc_html_e('Remove', 'wpb-accordion-menu-or-category'); ?></button>
                     </div>
                 </div>
             </td>
@@ -394,8 +394,8 @@ class WPBean_ME_Taxonomy_Icon_Fields
      */
     public function taxonomy_column_head($columns)
     {
-        $columns['wpb_wcma_cat_icons']     = esc_html__('Icon', 'wpbean-menu-extender');
-        $columns['wpb_wcma_cat_png_icons'] = esc_html__('PNG/SVG Icon', 'wpbean-menu-extender');
+        $columns['wpb_wcma_cat_icons']     = esc_html__('Icon', 'wpb-accordion-menu-or-category');
+        $columns['wpb_wcma_cat_png_icons'] = esc_html__('PNG/SVG Icon', 'wpb-accordion-menu-or-category');
 
         return $columns;
     }
@@ -434,7 +434,7 @@ class WPBean_ME_Taxonomy_Icon_Fields
 ?>
         <div class="wpb-fa-set wpb-icon-set">
             <div class="wpb_wmca_icon_search_box">
-                <label for="wpb-wmca-icon-search"><?php esc_html_e('Search Icon:', 'wpbean-menu-extender'); ?></label>
+                <label for="wpb-wmca-icon-search"><?php esc_html_e('Search Icon:', 'wpb-accordion-menu-or-category'); ?></label>
                 <input type="text" name="wpb-wmca-icon-search" value="">
             </div>
             <ul class="wpb_wmca_icons_list">
@@ -469,7 +469,7 @@ class WPBean_ME_Taxonomy_Icon_Fields
 ?>
         <div class="wpb-ti-set wpb-icon-set">
             <div class="wpb_wmca_icon_search_box">
-                <label for="wpb-wmca-icon-search"><?php esc_html_e('Search Icon:', 'wpbean-menu-extender'); ?></label>
+                <label for="wpb-wmca-icon-search"><?php esc_html_e('Search Icon:', 'wpb-accordion-menu-or-category'); ?></label>
                 <input type="text" name="wpb-wmca-icon-search" value="">
             </div>
             <ul class="wpb_wmca_icons_list">

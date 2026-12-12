@@ -43,9 +43,9 @@ class WPBean_ME_Categories_Icon_Dependency_Notice
 
         printf(
             '<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
-            esc_html__('Categories Icon requires the Menu Icons feature to be enabled in order to edit category icons.', 'wpbean-menu-extender'),
+            esc_html__('Categories Icon requires the Menu Icons feature to be enabled in order to edit category icons.', 'wpb-accordion-menu-or-category'),
             esc_url(admin_url('admin.php?page=wpbean_menu_extender')),
-            esc_html__('Enable Menu Icons in WPBean Menu Extender → Features', 'wpbean-menu-extender')
+            esc_html__('Enable Menu Icons in WPBean Menu Extender → Features', 'wpb-accordion-menu-or-category')
         );
     }
 }

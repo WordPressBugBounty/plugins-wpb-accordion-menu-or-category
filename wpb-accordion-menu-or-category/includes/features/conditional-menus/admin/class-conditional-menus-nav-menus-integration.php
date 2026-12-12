@@ -66,7 +66,7 @@ class WPBean_ME_Conditional_Menus_Nav_Integration
             'conditionalMenuRules' => $this->get_all_rules(),
         ]);
 
-        wp_set_script_translations($handle, 'wpbean-menu-extender', WPBean_ME_PATH . '/languages');
+        wp_set_script_translations($handle, 'wpb-accordion-menu-or-category', WPBean_ME_PATH . '/languages');
 
         $style_handle = $handle . '-style';
 

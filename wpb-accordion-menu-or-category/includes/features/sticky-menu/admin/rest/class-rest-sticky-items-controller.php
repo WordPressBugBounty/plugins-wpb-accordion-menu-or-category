@@ -140,7 +140,7 @@ class WPBean_ME_REST_Sticky_Items_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Sticky item not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Sticky item not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response($item);
@@ -166,7 +166,7 @@ class WPBean_ME_REST_Sticky_Items_Controller extends WP_REST_Controller
         if (isset($request['config'])) $fields['config'] = $this->sanitize_config((array) $request['config']);
 
         if (empty($fields)) {
-            return new WP_Error('no_fields', __('No fields to update.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_fields', __('No fields to update.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], $fields);
@@ -179,7 +179,7 @@ class WPBean_ME_REST_Sticky_Items_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Sticky item not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Sticky item not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $this->repository->update($request['id'], ['status' => 'trash']);
@@ -192,7 +192,7 @@ class WPBean_ME_REST_Sticky_Items_Controller extends WP_REST_Controller
         $item = $this->repository->get($request['id']);
 
         if (! $item) {
-            return new WP_Error('not_found', __('Sticky item not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Sticky item not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $this->repository->update($request['id'], ['status' => 'draft']);

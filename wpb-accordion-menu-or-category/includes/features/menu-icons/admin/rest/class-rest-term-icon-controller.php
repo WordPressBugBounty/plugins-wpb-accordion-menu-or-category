@@ -58,7 +58,7 @@ class WPBean_ME_REST_Term_Icon_Controller extends WP_REST_Controller
         }
 
         if (strlen($clean_svg) > 5 * MB_IN_BYTES) {
-            return new WP_Error('wpbean_me_svg_too_large', __('The edited SVG is too large to save.', 'wpbean-menu-extender'), array('status' => 400));
+            return new WP_Error('wpbean_me_svg_too_large', __('The edited SVG is too large to save.', 'wpb-accordion-menu-or-category'), array('status' => 400));
         }
 
         require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -79,7 +79,7 @@ class WPBean_ME_REST_Term_Icon_Controller extends WP_REST_Controller
         ), $upload['file']);
 
         if (! $attachment_id || is_wp_error($attachment_id)) {
-            return new WP_Error('wpbean_me_svg_attachment_failed', __('Could not save the edited icon to the media library.', 'wpbean-menu-extender'), array('status' => 500));
+            return new WP_Error('wpbean_me_svg_attachment_failed', __('Could not save the edited icon to the media library.', 'wpb-accordion-menu-or-category'), array('status' => 500));
         }
 
         // Core doesn't generate real metadata/sizes for SVGs; this just

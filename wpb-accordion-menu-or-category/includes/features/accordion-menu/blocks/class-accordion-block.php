@@ -76,7 +76,7 @@ class WPBean_ME_Accordion_Block
 
         $categories[] = array(
             'slug'  => self::CATEGORY,
-            'title' => __('Menu Extender', 'wpbean-menu-extender'),
+            'title' => __('Menu Extender', 'wpb-accordion-menu-or-category'),
             'icon'  => 'menu-alt',
         );
 
@@ -94,14 +94,14 @@ class WPBean_ME_Accordion_Block
     public static function get_skins()
     {
         return array(
-            'dark'            => __('Dark', 'wpbean-menu-extender'),
-            'new_one'         => __('New One', 'wpbean-menu-extender'),
-            'transparent'     => __('Transparent', 'wpbean-menu-extender'),
-            'minimal'         => __('Minimal', 'wpbean-menu-extender'),
-            'material_design' => __('Material Design', 'wpbean-menu-extender'),
-            'flat_design'     => __('Flat Design', 'wpbean-menu-extender'),
-            'simple'          => __('Simple', 'wpbean-menu-extender'),
-            'documentation'   => __('Documentation', 'wpbean-menu-extender'),
+            'dark'            => __('Dark', 'wpb-accordion-menu-or-category'),
+            'new_one'         => __('New One', 'wpb-accordion-menu-or-category'),
+            'transparent'     => __('Transparent', 'wpb-accordion-menu-or-category'),
+            'minimal'         => __('Minimal', 'wpb-accordion-menu-or-category'),
+            'material_design' => __('Material Design', 'wpb-accordion-menu-or-category'),
+            'flat_design'     => __('Flat Design', 'wpb-accordion-menu-or-category'),
+            'simple'          => __('Simple', 'wpb-accordion-menu-or-category'),
+            'documentation'   => __('Documentation', 'wpb-accordion-menu-or-category'),
         );
     }
 

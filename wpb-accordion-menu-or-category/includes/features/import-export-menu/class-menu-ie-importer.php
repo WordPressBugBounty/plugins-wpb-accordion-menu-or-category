@@ -59,20 +59,20 @@ class WPBean_ME_Menu_IE_Importer
     public static function normalize($raw)
     {
         if (! is_array($raw) || WPBean_ME_Menu_IE_Exporter::FORMAT !== ($raw['format'] ?? '')) {
-            return new WP_Error('invalid_format', __('This file is not a Menu Extender menu export.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('invalid_format', __('This file is not a Menu Extender menu export.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $version = absint($raw['version'] ?? 0);
         if ($version < 1 || $version > WPBean_ME_Menu_IE_Exporter::VERSION) {
-            return new WP_Error('unsupported_version', __('This export was made with a newer version of Menu Extender. Please update the plugin and try again.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('unsupported_version', __('This export was made with a newer version of Menu Extender. Please update the plugin and try again.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $raw_menus = is_array($raw['menus'] ?? null) ? array_values($raw['menus']) : [];
         if (! $raw_menus) {
-            return new WP_Error('no_menus', __('The file does not contain any menus.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_menus', __('The file does not contain any menus.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
         if (count($raw_menus) > self::MAX_MENUS) {
-            return new WP_Error('too_many_menus', __('The file contains too many menus.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('too_many_menus', __('The file contains too many menus.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $menus    = [];
@@ -83,7 +83,7 @@ class WPBean_ME_Menu_IE_Importer
                 return $menu;
             }
             if (isset($seen_ids[$menu['id']])) {
-                return new WP_Error('invalid_menu', __('The file contains duplicate menus.', 'wpbean-menu-extender'), ['status' => 400]);
+                return new WP_Error('invalid_menu', __('The file contains duplicate menus.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
             }
             $seen_ids[$menu['id']] = true;
             $menus[] = $menu;
@@ -180,7 +180,7 @@ class WPBean_ME_Menu_IE_Importer
      */
     private static function normalize_menu($raw)
     {
-        $invalid = new WP_Error('invalid_menu', __('The file contains a malformed menu.', 'wpbean-menu-extender'), ['status' => 400]);
+        $invalid = new WP_Error('invalid_menu', __('The file contains a malformed menu.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
 
         if (! is_array($raw) || ! absint($raw['id'] ?? 0)) {
             return $invalid;
@@ -193,7 +193,7 @@ class WPBean_ME_Menu_IE_Importer
 
         $raw_items = is_array($raw['items'] ?? null) ? array_values($raw['items']) : [];
         if (count($raw_items) > self::MAX_ITEMS) {
-            return new WP_Error('too_many_items', __('A menu in the file contains too many items.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('too_many_items', __('A menu in the file contains too many items.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $items = [];
@@ -494,7 +494,7 @@ class WPBean_ME_Menu_IE_Importer
 
                 if (is_wp_error($menu_id)) {
                     /* translators: 1: menu name, 2: error message */
-                    $warnings[] = sprintf(__('"%1$s" could not be created: %2$s', 'wpbean-menu-extender'), $name, $menu_id->get_error_message());
+                    $warnings[] = sprintf(__('"%1$s" could not be created: %2$s', 'wpb-accordion-menu-or-category'), $name, $menu_id->get_error_message());
                     continue;
                 }
 
@@ -1083,7 +1083,7 @@ class WPBean_ME_Menu_IE_Importer
 
     public function unique_menu_name(string $base): string
     {
-        $base = '' !== trim($base) ? $base : __('Imported Menu', 'wpbean-menu-extender');
+        $base = '' !== trim($base) ? $base : __('Imported Menu', 'wpb-accordion-menu-or-category');
         $name = $base;
         $i    = 2;
 
@@ -1118,39 +1118,39 @@ class WPBean_ME_Menu_IE_Importer
 
         if (! empty($c['unresolved_converted'])) {
             /* translators: %d: number of menu items */
-            $warnings[] = sprintf(_n('%d item linked to content that doesn\'t exist on this site and was kept as a custom link.', '%d items linked to content that doesn\'t exist on this site and were kept as custom links.', $c['unresolved_converted'], 'wpbean-menu-extender'), $c['unresolved_converted']);
+            $warnings[] = sprintf(_n('%d item linked to content that doesn\'t exist on this site and was kept as a custom link.', '%d items linked to content that doesn\'t exist on this site and were kept as custom links.', $c['unresolved_converted'], 'wpb-accordion-menu-or-category'), $c['unresolved_converted']);
         }
         if (! empty($c['unresolved_skipped'])) {
             /* translators: %d: number of menu items */
-            $warnings[] = sprintf(_n('%d item linked to content that doesn\'t exist on this site and was skipped.', '%d items linked to content that doesn\'t exist on this site and were skipped.', $c['unresolved_skipped'], 'wpbean-menu-extender'), $c['unresolved_skipped']);
+            $warnings[] = sprintf(_n('%d item linked to content that doesn\'t exist on this site and was skipped.', '%d items linked to content that doesn\'t exist on this site and were skipped.', $c['unresolved_skipped'], 'wpb-accordion-menu-or-category'), $c['unresolved_skipped']);
         }
         if (! empty($c['images_missing'])) {
             /* translators: %d: number of icons */
-            $warnings[] = sprintf(_n('%d image icon wasn\'t found in the Media Library and was left out.', '%d image icons weren\'t found in the Media Library and were left out.', $c['images_missing'], 'wpbean-menu-extender'), $c['images_missing']);
+            $warnings[] = sprintf(_n('%d image icon wasn\'t found in the Media Library and was left out.', '%d image icons weren\'t found in the Media Library and were left out.', $c['images_missing'], 'wpb-accordion-menu-or-category'), $c['images_missing']);
         }
         if (! empty($c['images_downloaded'])) {
             /* translators: %d: number of images */
-            $warnings[] = sprintf(_n('%d image icon was downloaded into the Media Library.', '%d image icons were downloaded into the Media Library.', $c['images_downloaded'], 'wpbean-menu-extender'), $c['images_downloaded']);
+            $warnings[] = sprintf(_n('%d image icon was downloaded into the Media Library.', '%d image icons were downloaded into the Media Library.', $c['images_downloaded'], 'wpb-accordion-menu-or-category'), $c['images_downloaded']);
         }
         if (! empty($c['offcanvas_dropped'])) {
             /* translators: %d: number of menu items */
-            $warnings[] = sprintf(_n('%d off-canvas button lost its link because its accordion doesn\'t exist on this site.', '%d off-canvas buttons lost their link because their accordion doesn\'t exist on this site.', $c['offcanvas_dropped'], 'wpbean-menu-extender'), $c['offcanvas_dropped']);
+            $warnings[] = sprintf(_n('%d off-canvas button lost its link because its accordion doesn\'t exist on this site.', '%d off-canvas buttons lost their link because their accordion doesn\'t exist on this site.', $c['offcanvas_dropped'], 'wpb-accordion-menu-or-category'), $c['offcanvas_dropped']);
         }
         if (! empty($c['condition_ids_dropped'])) {
             /* translators: %d: number of references */
-            $warnings[] = sprintf(_n('%d page, term or user referenced in item conditions couldn\'t be matched and was removed from its rule.', '%d pages, terms or users referenced in item conditions couldn\'t be matched and were removed from their rules.', $c['condition_ids_dropped'], 'wpbean-menu-extender'), $c['condition_ids_dropped']);
+            $warnings[] = sprintf(_n('%d page, term or user referenced in item conditions couldn\'t be matched and was removed from its rule.', '%d pages, terms or users referenced in item conditions couldn\'t be matched and were removed from their rules.', $c['condition_ids_dropped'], 'wpb-accordion-menu-or-category'), $c['condition_ids_dropped']);
         }
         if (! empty($c['urls_rewritten'])) {
             /* translators: %d: number of links */
-            $warnings[] = sprintf(_n('%d link was updated to this site\'s address.', '%d links were updated to this site\'s address.', $c['urls_rewritten'], 'wpbean-menu-extender'), $c['urls_rewritten']);
+            $warnings[] = sprintf(_n('%d link was updated to this site\'s address.', '%d links were updated to this site\'s address.', $c['urls_rewritten'], 'wpb-accordion-menu-or-category'), $c['urls_rewritten']);
         }
         if (! empty($c['rules_created'])) {
             /* translators: %d: number of rules */
-            $warnings[] = sprintf(_n('%d Conditional Menus rule was imported as a draft. Review it in Appearance → Menus → Manage Locations.', '%d Conditional Menus rules were imported as drafts. Review them in Appearance → Menus → Manage Locations.', $c['rules_created'], 'wpbean-menu-extender'), $c['rules_created']);
+            $warnings[] = sprintf(_n('%d Conditional Menus rule was imported as a draft. Review it in Appearance → Menus → Manage Locations.', '%d Conditional Menus rules were imported as drafts. Review them in Appearance → Menus → Manage Locations.', $c['rules_created'], 'wpb-accordion-menu-or-category'), $c['rules_created']);
         }
         if (! empty($c['rules_skipped'])) {
             /* translators: %d: number of rules */
-            $warnings[] = sprintf(_n('%d Conditional Menus rule was skipped because the Conditional Menus feature is turned off.', '%d Conditional Menus rules were skipped because the Conditional Menus feature is turned off.', $c['rules_skipped'], 'wpbean-menu-extender'), $c['rules_skipped']);
+            $warnings[] = sprintf(_n('%d Conditional Menus rule was skipped because the Conditional Menus feature is turned off.', '%d Conditional Menus rules were skipped because the Conditional Menus feature is turned off.', $c['rules_skipped'], 'wpb-accordion-menu-or-category'), $c['rules_skipped']);
         }
 
         return $warnings;

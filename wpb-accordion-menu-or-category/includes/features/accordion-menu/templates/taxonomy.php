@@ -7,7 +7,7 @@ if (! defined('ABSPATH')) {
 // Template file: included from inside wpbean_me_get_template(), so these variables are function-scoped, not globals.
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
 
-$textdomain = 'wpbean-menu-extender';
+$textdomain = 'wpb-accordion-menu-or-category';
 $config     = isset($config) ? $config : array();
 
 // Config values

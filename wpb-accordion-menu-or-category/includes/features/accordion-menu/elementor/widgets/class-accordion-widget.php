@@ -21,7 +21,7 @@ class WPBean_ME_Elementor_Accordion_Widget extends WPBean_ME_Elementor_Widget_Ba
 
     public function get_title()
     {
-        return esc_html__('WPB Accordion Menu', 'wpbean-menu-extender');
+        return esc_html__('WPB Accordion Menu', 'wpb-accordion-menu-or-category');
     }
 
     public function get_keywords()
@@ -32,32 +32,32 @@ class WPBean_ME_Elementor_Accordion_Widget extends WPBean_ME_Elementor_Widget_Ba
     protected function register_controls()
     {
         $this->start_controls_section('section_content', [
-            'label' => esc_html__('Accordion', 'wpbean-menu-extender'),
+            'label' => esc_html__('Accordion', 'wpb-accordion-menu-or-category'),
         ]);
 
         $this->add_control('shortcode_id', [
-            'label'   => esc_html__('Select an Accordion', 'wpbean-menu-extender'),
+            'label'   => esc_html__('Select an Accordion', 'wpb-accordion-menu-or-category'),
             'type'    => Controls_Manager::SELECT,
-            'options' => ['' => esc_html__('— Select —', 'wpbean-menu-extender')] + WPBean_ME_Elementor_Integration::get_accordion_options(),
+            'options' => ['' => esc_html__('— Select —', 'wpb-accordion-menu-or-category')] + WPBean_ME_Elementor_Integration::get_accordion_options(),
             'default' => '',
         ]);
 
         $this->add_control('shortcode_skin', [
-            'label'       => esc_html__('Skin', 'wpbean-menu-extender'),
-            'description' => esc_html__('Leave on "Accordion\'s saved skin" to use the skin set in the accordion editor.', 'wpbean-menu-extender'),
+            'label'       => esc_html__('Skin', 'wpb-accordion-menu-or-category'),
+            'description' => esc_html__('Leave on "Accordion\'s saved skin" to use the skin set in the accordion editor.', 'wpb-accordion-menu-or-category'),
             'type'        => Controls_Manager::SELECT,
-            'options'     => ['' => esc_html__('Accordion\'s saved skin', 'wpbean-menu-extender')] + WPBean_ME_Accordion_Block::get_skins(),
+            'options'     => ['' => esc_html__('Accordion\'s saved skin', 'wpb-accordion-menu-or-category')] + WPBean_ME_Accordion_Block::get_skins(),
             'default'     => '',
         ]);
 
         // Legacy control (default kept): marks the wrapper for accordions
         // placed inside an Elementor Popup.
         $this->add_control('show_in_popup', [
-            'label'        => esc_html__('Using in Elementor Popup', 'wpbean-menu-extender'),
-            'description'  => esc_html__('Turn on if this accordion is placed in an Elementor popup.', 'wpbean-menu-extender'),
+            'label'        => esc_html__('Using in Elementor Popup', 'wpb-accordion-menu-or-category'),
+            'description'  => esc_html__('Turn on if this accordion is placed in an Elementor popup.', 'wpb-accordion-menu-or-category'),
             'type'         => Controls_Manager::SWITCHER,
-            'label_on'     => esc_html__('Yes', 'wpbean-menu-extender'),
-            'label_off'    => esc_html__('No', 'wpbean-menu-extender'),
+            'label_on'     => esc_html__('Yes', 'wpb-accordion-menu-or-category'),
+            'label_off'    => esc_html__('No', 'wpb-accordion-menu-or-category'),
             'return_value' => 'yes',
             'default'      => 'yes',
         ]);
@@ -67,7 +67,7 @@ class WPBean_ME_Elementor_Accordion_Widget extends WPBean_ME_Elementor_Widget_Ba
             'raw'  => sprintf(
                 '<a href="%s" target="_blank">%s</a>',
                 esc_url(admin_url('admin.php?page=wpb-accordions')),
-                esc_html__('Create or edit accordions', 'wpbean-menu-extender')
+                esc_html__('Create or edit accordions', 'wpb-accordion-menu-or-category')
             ),
         ]);
 
@@ -80,7 +80,7 @@ class WPBean_ME_Elementor_Accordion_Widget extends WPBean_ME_Elementor_Widget_Ba
         $id       = absint($settings['shortcode_id'] ?? 0);
 
         if (! $id) {
-            $this->editor_placeholder(__('Select an accordion in the widget settings.', 'wpbean-menu-extender'));
+            $this->editor_placeholder(__('Select an accordion in the widget settings.', 'wpb-accordion-menu-or-category'));
             return;
         }
 
@@ -92,7 +92,7 @@ class WPBean_ME_Elementor_Accordion_Widget extends WPBean_ME_Elementor_Widget_Ba
 
         $markup = WPBean_ME_Elementor_Integration::$accordion->render_accordion_shortcode($atts);
         if ('' === trim($markup)) {
-            $this->editor_placeholder(__('This accordion has nothing to show (it may be unpublished or have no data source).', 'wpbean-menu-extender'));
+            $this->editor_placeholder(__('This accordion has nothing to show (it may be unpublished or have no data source).', 'wpb-accordion-menu-or-category'));
             return;
         }
 

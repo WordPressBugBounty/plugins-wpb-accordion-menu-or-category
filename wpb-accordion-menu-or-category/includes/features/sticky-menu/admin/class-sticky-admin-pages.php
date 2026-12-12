@@ -16,8 +16,8 @@ class WPBean_ME_Sticky_Admin_Pages
     {
         add_submenu_page(
             $parent_slug,
-            esc_html__('WPB Sticky Menu & Elements', 'wpbean-menu-extender'),
-            esc_html__('Sticky Menu', 'wpbean-menu-extender'),
+            esc_html__('WPB Sticky Menu & Elements', 'wpb-accordion-menu-or-category'),
+            esc_html__('Sticky Menu', 'wpb-accordion-menu-or-category'),
             'manage_options',
             'wpb-sticky-items',
             function () {
@@ -28,7 +28,7 @@ class WPBean_ME_Sticky_Admin_Pages
         // Edit sticky item — hidden submenu (no visible link needed)
         add_submenu_page(
             $parent_slug,
-            esc_html__('Edit Sticky Item', 'wpbean-menu-extender'),
+            esc_html__('Edit Sticky Item', 'wpb-accordion-menu-or-category'),
             null,
             'manage_options',
             'wpb-sticky-item',

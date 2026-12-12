@@ -42,7 +42,7 @@ class WPBean_ME_Login_Logout_Nav_Menu_Meta_Box
     {
         add_meta_box(
             'login-logout-menu-link',
-            __('Login Logout Menu', 'wpbean-menu-extender'),
+            __('Login Logout Menu', 'wpb-accordion-menu-or-category'),
             [$this, 'render_meta_box'],
             'nav-menus',
             'side',
@@ -61,27 +61,27 @@ class WPBean_ME_Login_Logout_Nav_Menu_Meta_Box
         return [
             [
                 'type'  => 'login',
-                'label' => __('Log In', 'wpbean-menu-extender'),
+                'label' => __('Log In', 'wpb-accordion-menu-or-category'),
                 'url'   => wp_login_url(),
             ],
             [
                 'type'  => 'logout',
-                'label' => __('Log Out', 'wpbean-menu-extender'),
+                'label' => __('Log Out', 'wpb-accordion-menu-or-category'),
                 'url'   => wp_logout_url(),
             ],
             [
                 'type'  => 'toggle',
-                'label' => __('Log In | Log Out', 'wpbean-menu-extender'),
+                'label' => __('Log In | Log Out', 'wpb-accordion-menu-or-category'),
                 'url'   => wp_login_url(),
             ],
             [
                 'type'  => 'register',
-                'label' => __('Register', 'wpbean-menu-extender'),
+                'label' => __('Register', 'wpb-accordion-menu-or-category'),
                 'url'   => wp_registration_url(),
             ],
             [
                 'type'  => 'profile',
-                'label' => __('Profile', 'wpbean-menu-extender'),
+                'label' => __('Profile', 'wpb-accordion-menu-or-category'),
                 'url'   => WPBean_ME_Login_Logout_Auto_Render::resolve_account_url(),
             ],
         ];
@@ -94,7 +94,7 @@ class WPBean_ME_Login_Logout_Nav_Menu_Meta_Box
         $items = $this->items();
         ?>
         <div id="login-logout-menu" class="posttypediv">
-            <div class="tabs-panel tabs-panel-active" role="region" aria-label="<?php esc_attr_e('Login Logout Menu', 'wpbean-menu-extender'); ?>" tabindex="0">
+            <div class="tabs-panel tabs-panel-active" role="region" aria-label="<?php esc_attr_e('Login Logout Menu', 'wpb-accordion-menu-or-category'); ?>" tabindex="0">
                 <ul class="categorychecklist form-no-clear">
                     <?php foreach ($items as $index => $item) :
                         $placeholder = -1 - $index;
@@ -121,10 +121,10 @@ class WPBean_ME_Login_Logout_Nav_Menu_Meta_Box
             <p class="button-controls" data-items-type="login-logout-menu">
                 <span class="list-controls hide-if-no-js">
                     <input type="checkbox"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> id="login-logout-menu-tab" class="select-all" />
-                    <label for="login-logout-menu-tab"><?php esc_html_e('Select All', 'wpbean-menu-extender'); ?></label>
+                    <label for="login-logout-menu-tab"><?php esc_html_e('Select All', 'wpb-accordion-menu-or-category'); ?></label>
                 </span>
                 <span class="add-to-menu">
-                    <input type="submit"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpbean-menu-extender'); ?>" name="add-login-logout-menu-item" id="submit-login-logout-menu" />
+                    <input type="submit"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpb-accordion-menu-or-category'); ?>" name="add-login-logout-menu-item" id="submit-login-logout-menu" />
                     <span class="spinner"></span>
                 </span>
             </p>

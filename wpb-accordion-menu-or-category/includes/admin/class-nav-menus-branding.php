@@ -68,7 +68,7 @@ class WPBean_ME_Nav_Menus_Branding
             }, $ids));
         };
 
-        $badge = str_replace(['\\', '"', "\n", '<'], ['\\\\', '\\"', ' ', ''], __('Menu Extender', 'wpbean-menu-extender'));
+        $badge = str_replace(['\\', '"', "\n", '<'], ['\\\\', '\\"', ' ', ''], __('Menu Extender', 'wpb-accordion-menu-or-category'));
 
         $inline  = ':root{--wpbean-me-badge-text:"' . $badge . '";}';
         $inline .= self::rules($selector);
@@ -91,7 +91,7 @@ class WPBean_ME_Nav_Menus_Branding
 
         $data = [
             'url'   => admin_url('admin.php?page=wpbean_menu_extender'),
-            'label' => __('WPBean Menu Extender', 'wpbean-menu-extender'),
+            'label' => __('WPBean Menu Extender', 'wpb-accordion-menu-or-category'),
         ];
 
         $handle = self::HANDLE . '-header';

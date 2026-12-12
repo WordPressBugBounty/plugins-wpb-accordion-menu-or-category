@@ -84,7 +84,7 @@ class WPBean_ME_REST_Taxonomy_Order_Controller extends WP_REST_Controller
     {
         $taxonomies = WPBean_ME_Taxonomy_Order_Settings::get_taxonomies();
         if (! isset($taxonomies[$taxonomy])) {
-            return new WP_Error('invalid_taxonomy', __('This taxonomy cannot be ordered.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('invalid_taxonomy', __('This taxonomy cannot be ordered.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
         return $taxonomies[$taxonomy];
     }
@@ -117,7 +117,7 @@ class WPBean_ME_REST_Taxonomy_Order_Controller extends WP_REST_Controller
                 'singular'       => wp_specialchars_decode($tax->labels->singular_name ?? $tax->label, ENT_QUOTES),
                 'hierarchical'   => (bool) $tax->hierarchical,
                 'count'          => $counts[$name] ?? 0,
-                'group'          => $group_obj ? wp_specialchars_decode($group_obj->labels->name, ENT_QUOTES) : __('Other', 'wpbean-menu-extender'),
+                'group'          => $group_obj ? wp_specialchars_decode($group_obj->labels->name, ENT_QUOTES) : __('Other', 'wpb-accordion-menu-or-category'),
                 'groupSlug'      => $group_slug,
                 'isWoo'          => in_array('product', $object_types, true),
                 'isAttribute'    => $is_attribute,
@@ -267,10 +267,10 @@ class WPBean_ME_REST_Taxonomy_Order_Controller extends WP_REST_Controller
                 continue;
             }
             if (! $tax->hierarchical || $settings['lock_hierarchy']) {
-                return new WP_Error('hierarchy_locked', __('Changing parents is not allowed for this taxonomy.', 'wpbean-menu-extender'), ['status' => 400]);
+                return new WP_Error('hierarchy_locked', __('Changing parents is not allowed for this taxonomy.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
             }
             if ($parent === $id || ($parent && ! isset($parent_of[$parent]))) {
-                return new WP_Error('invalid_parent', __('Invalid parent term.', 'wpbean-menu-extender'), ['status' => 400]);
+                return new WP_Error('invalid_parent', __('Invalid parent term.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
             }
             $final[$id] = $parent;
             $moved[]    = $id;
@@ -401,7 +401,7 @@ class WPBean_ME_REST_Taxonomy_Order_Controller extends WP_REST_Controller
         foreach ($moved as $id) {
             $depth = $depth_of($id);
             if ($depth < 0) {
-                return new WP_Error('hierarchy_loop', __('A term cannot be moved inside its own sub-terms.', 'wpbean-menu-extender'), ['status' => 400]);
+                return new WP_Error('hierarchy_loop', __('A term cannot be moved inside its own sub-terms.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
             }
 
             if ($max_depth > 0) {
@@ -422,7 +422,7 @@ class WPBean_ME_REST_Taxonomy_Order_Controller extends WP_REST_Controller
                     return new WP_Error(
                         'max_depth',
                         /* translators: %d: maximum number of levels */
-                        sprintf(__('This move exceeds the maximum depth of %d levels.', 'wpbean-menu-extender'), $max_depth),
+                        sprintf(__('This move exceeds the maximum depth of %d levels.', 'wpb-accordion-menu-or-category'), $max_depth),
                         ['status' => 400]
                     );
                 }

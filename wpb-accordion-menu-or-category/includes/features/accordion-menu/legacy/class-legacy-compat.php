@@ -128,7 +128,7 @@ class WPBean_ME_Legacy_Compat
             file_exists($path) ? (string) filemtime($path) : WPBean_ME_VERSION,
             true
         );
-        wp_set_script_translations(self::SCRIPT_HANDLE, 'wpbean-menu-extender', WPBean_ME_PATH . '/languages');
+        wp_set_script_translations(self::SCRIPT_HANDLE, 'wpb-accordion-menu-or-category', WPBean_ME_PATH . '/languages');
 
         $attributes = [
             'id'    => ['type' => 'integer'],
@@ -196,21 +196,21 @@ class WPBean_ME_Legacy_Compat
         }
         $done = true;
 
-        $options = [__('Select an accordion', 'wpbean-menu-extender') => ''];
+        $options = [__('Select an accordion', 'wpb-accordion-menu-or-category') => ''];
         foreach (WPBean_ME_Elementor_Integration::get_accordion_options() as $id => $label) {
             $options[$label] = (string) $id;
         }
 
         vc_map([
-            'name'        => __('WPB Accordion', 'wpbean-menu-extender'),
+            'name'        => __('WPB Accordion', 'wpb-accordion-menu-or-category'),
             'base'        => 'wpb_wmca_accordion_pro',
             'icon'        => 'icon-wpb-ui-accordion',
-            'category'    => __('Content', 'wpbean-menu-extender'),
-            'description' => __('WPBean Menu Extender accordion menu, categories or posts.', 'wpbean-menu-extender'),
+            'category'    => __('Content', 'wpb-accordion-menu-or-category'),
+            'description' => __('WPBean Menu Extender accordion menu, categories or posts.', 'wpb-accordion-menu-or-category'),
             'params'      => [
                 [
                     'type'        => 'dropdown',
-                    'heading'     => __('Accordion', 'wpbean-menu-extender'),
+                    'heading'     => __('Accordion', 'wpb-accordion-menu-or-category'),
                     'param_name'  => 'id',
                     'value'       => $options,
                     'admin_label' => true,

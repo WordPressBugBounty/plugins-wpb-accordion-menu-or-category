@@ -31,7 +31,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 
     public function get_title()
     {
-        return esc_html__('WPB Accordion Menu (Legacy)', 'wpbean-menu-extender');
+        return esc_html__('WPB Accordion Menu (Legacy)', 'wpb-accordion-menu-or-category');
     }
 
     public function is_reload_preview_required()
@@ -44,12 +44,12 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 		$this->start_controls_section(
 			'wpb_wmca_settings',
 			array(
-				'label' => esc_html__( 'Accordion Menu Settings', 'wpbean-menu-extender' ),
+				'label' => esc_html__( 'Accordion Menu Settings', 'wpb-accordion-menu-or-category' ),
 			)
 		);
 
 		$locations          = get_nav_menu_locations();
-		$menu_locations[''] = esc_html__( 'Select a theme location', 'wpbean-menu-extender' );
+		$menu_locations[''] = esc_html__( 'Select a theme location', 'wpb-accordion-menu-or-category' );
 		foreach ( $locations as $key => $location ) {
 			if ( $location != 0 ) {
 				$menu_locations[ $key ] = $key;
@@ -59,14 +59,14 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 		$this->add_control(
 			'theme_location',
 			array(
-				'label'   => esc_html__( 'Select a Theme Location', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Select a Theme Location', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => $menu_locations,
 			)
 		);
 
 		$nav_menus            = get_terms( 'nav_menu' );
-		$nav_menu_options[''] = esc_html__( 'Select a Menu', 'wpbean-menu-extender' );
+		$nav_menu_options[''] = esc_html__( 'Select a Menu', 'wpb-accordion-menu-or-category' );
 		foreach ( $nav_menus as $nav_menu ) {
 			$nav_menu_options[ $nav_menu->slug ] = $nav_menu->name;
 		}
@@ -74,7 +74,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 		$this->add_control(
 			'menu',
 			array(
-				'label'   => esc_html__( 'Or Select a Menu', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Or Select a Menu', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'options' => $nav_menu_options,
 			)
@@ -84,7 +84,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 			'accordion',
 			array(
 				'type'         => Controls_Manager::SWITCHER,
-				'label'        => esc_html__( 'Close Previously Opened Accordion?', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Close Previously Opened Accordion?', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -93,8 +93,8 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 		$this->add_control(
 			'depth',
 			array(
-				'label'       => esc_html__( 'Menu Depth', 'wpbean-menu-extender' ),
-				'description' => esc_html__( 'How many levels of the hierarchy are to be included where 0 means all.', 'wpbean-menu-extender' ),
+				'label'       => esc_html__( 'Menu Depth', 'wpb-accordion-menu-or-category' ),
+				'description' => esc_html__( 'How many levels of the hierarchy are to be included where 0 means all.', 'wpb-accordion-menu-or-category' ),
 				'type'        => Controls_Manager::NUMBER,
 				'min'         => 0,
 				'default'     => '0',
@@ -104,7 +104,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 		$this->add_control(
 			'theme',
 			array(
-				'label'   => esc_html__( 'Accordion Style', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Accordion Style', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'dark',
 				'options' => WPBean_ME_Accordion_Block::get_skins(),
@@ -116,7 +116,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Menu_Widget extends WPBean_ME_Elementor_Leg
 				'jc_submenu',
 				array(
 					'type'         => Controls_Manager::SWITCHER,
-					'label'        => esc_html__( 'Add support of JC Submenu?', 'wpbean-menu-extender' ),
+					'label'        => esc_html__( 'Add support of JC Submenu?', 'wpb-accordion-menu-or-category' ),
 					'return_value' => 'yes',
 					'default'      => 'no',
 				)
@@ -153,7 +153,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 
     public function get_title()
     {
-        return esc_html__('WPB Accordion Categories (Legacy)', 'wpbean-menu-extender');
+        return esc_html__('WPB Accordion Categories (Legacy)', 'wpb-accordion-menu-or-category');
     }
 
     public function is_reload_preview_required()
@@ -164,7 +164,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
     protected function register_controls() {
 
 		$taxonomies           = get_taxonomies( array( 'public' => true ) );
-		$taxonomy_options[''] = esc_html__( 'Select a Taxonomy', 'wpbean-menu-extender' );
+		$taxonomy_options[''] = esc_html__( 'Select a Taxonomy', 'wpb-accordion-menu-or-category' );
 		$exclude              = array( 'post_format', 'product_shipping_class' );
 
 		foreach ( $taxonomies as $taxonomy ) {
@@ -192,14 +192,14 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->start_controls_section(
 			'wpb_wmca_cat_basic_settings',
 			array(
-				'label' => esc_html__( 'Accordion Basic Settings', 'wpbean-menu-extender' ),
+				'label' => esc_html__( 'Accordion Basic Settings', 'wpb-accordion-menu-or-category' ),
 			)
 		);
 
 		$this->add_control(
 			'theme',
 			array(
-				'label'   => esc_html__( 'Accordion Style', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Accordion Style', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'dark',
 				'options' => WPBean_ME_Accordion_Block::get_skins(),
@@ -209,7 +209,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'taxonomy',
 			array(
-				'label'   => esc_html__( 'Select a Taxonomy', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Select a Taxonomy', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'category',
 				'options' => $taxonomy_options,
@@ -219,16 +219,16 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'orderby',
 			array(
-				'label'   => esc_html__( 'Taxonomy Orderby', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Taxonomy Orderby', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'name',
 				'options' => array(
-					'ID'         => esc_html__( 'ID', 'wpbean-menu-extender' ),
-					'name'       => esc_html__( 'name', 'wpbean-menu-extender' ),
-					'slug'       => esc_html__( 'slug', 'wpbean-menu-extender' ),
-					'count'      => esc_html__( 'count', 'wpbean-menu-extender' ),
-					'term_group' => esc_html__( 'term_group', 'wpbean-menu-extender' ),
-					'menu_order' => esc_html__( 'menu_order', 'wpbean-menu-extender' ),
+					'ID'         => esc_html__( 'ID', 'wpb-accordion-menu-or-category' ),
+					'name'       => esc_html__( 'name', 'wpb-accordion-menu-or-category' ),
+					'slug'       => esc_html__( 'slug', 'wpb-accordion-menu-or-category' ),
+					'count'      => esc_html__( 'count', 'wpb-accordion-menu-or-category' ),
+					'term_group' => esc_html__( 'term_group', 'wpb-accordion-menu-or-category' ),
+					'menu_order' => esc_html__( 'menu_order', 'wpb-accordion-menu-or-category' ),
 				),
 			)
 		);
@@ -236,12 +236,12 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'order',
 			array(
-				'label'   => esc_html__( 'Taxonomy Order', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Taxonomy Order', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'ASC',
 				'options' => array(
-					'ASC'  => esc_html__( 'ASC', 'wpbean-menu-extender' ),
-					'DESC' => esc_html__( 'DESC', 'wpbean-menu-extender' ),
+					'ASC'  => esc_html__( 'ASC', 'wpb-accordion-menu-or-category' ),
+					'DESC' => esc_html__( 'DESC', 'wpb-accordion-menu-or-category' ),
 				),
 			)
 		);
@@ -249,10 +249,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'hide_empty',
 			array(
-				'label'        => esc_html__( 'Hide Empty', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Hide Empty', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			)
@@ -261,10 +261,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'accordion',
 			array(
-				'label'        => esc_html__( 'Close previously opened accordion', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Close previously opened accordion', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -273,7 +273,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'number',
 			array(
-				'label'   => esc_html__( 'Number of categories', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Number of categories', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::NUMBER,
 				'min'     => 0,
 				'step'    => 1,
@@ -284,8 +284,8 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'depth',
 			array(
-				'label'       => esc_html__( 'Category Depth', 'wpbean-menu-extender' ),
-				'description' => esc_html__( 'Category depth, Set 0 to show all.', 'wpbean-menu-extender' ),
+				'label'       => esc_html__( 'Category Depth', 'wpb-accordion-menu-or-category' ),
+				'description' => esc_html__( 'Category depth, Set 0 to show all.', 'wpb-accordion-menu-or-category' ),
 				'type'        => Controls_Manager::NUMBER,
 				'min'         => 0,
 				'step'        => 1,
@@ -298,7 +298,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->start_controls_section(
 			'wpb_wmca_cat_advanced_settings',
 			array(
-				'label' => esc_html__( 'Accordion Advanced Settings', 'wpbean-menu-extender' ),
+				'label' => esc_html__( 'Accordion Advanced Settings', 'wpb-accordion-menu-or-category' ),
 			)
 		);
 
@@ -310,7 +310,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 			$this->add_control(
 				$taxonomy . '_exclude_ids',
 				array(
-					'label'       => esc_html__( 'Exclude ', 'wpbean-menu-extender' ) . $object->label,
+					'label'       => esc_html__( 'Exclude ', 'wpb-accordion-menu-or-category' ) . $object->label,
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => true,
@@ -341,7 +341,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 			$this->add_control(
 				$taxonomy . '_include_ids',
 				array(
-					'label'       => esc_html__( 'Include ', 'wpbean-menu-extender' ) . $object->label,
+					'label'       => esc_html__( 'Include ', 'wpb-accordion-menu-or-category' ) . $object->label,
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => true,
@@ -372,7 +372,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 			$this->add_control(
 				$taxonomy . '_child_of',
 				array(
-					'label'       => esc_html__( 'Show Only Child of ', 'wpbean-menu-extender' ) . $object->label,
+					'label'       => esc_html__( 'Show Only Child of ', 'wpb-accordion-menu-or-category' ) . $object->label,
 					'type'        => Controls_Manager::SELECT2,
 					'label_block' => true,
 					'multiple'    => false,
@@ -398,10 +398,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'show_count',
 			array(
-				'label'        => esc_html__( 'Show Count', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Show Count', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Show', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'Hide', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Show', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'Hide', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			)
@@ -410,10 +410,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'show_icon',
 			array(
-				'label'        => esc_html__( 'Show Category Icons', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Show Category Icons', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'yes',
 			)
@@ -422,10 +422,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'only_child',
 			array(
-				'label'        => esc_html__( 'Show only child items of a active category', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Show only child items of a active category', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			)
@@ -434,10 +434,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'hierarchical',
 			array(
-				'label'        => esc_html__( 'Display all subcategories in the same level', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Display all subcategories in the same level', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			)
@@ -448,17 +448,17 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->start_controls_section(
 			'wpb_wmca_show_posts',
 			array(
-				'label' => esc_html__( 'Show Post', 'wpbean-menu-extender' ),
+				'label' => esc_html__( 'Show Post', 'wpb-accordion-menu-or-category' ),
 			)
 		);
 
 		$this->add_control(
 			'show_posts',
 			array(
-				'label'        => esc_html__( 'Show Category Posts?', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Show Category Posts?', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 			)
@@ -467,8 +467,8 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'post_type',
 			array(
-				'label'       => esc_html__( 'Select a Post Type', 'wpbean-menu-extender' ),
-				'description' => esc_html__( 'Post type that associated with the taxonomy you selected.', 'wpbean-menu-extender' ),
+				'label'       => esc_html__( 'Select a Post Type', 'wpb-accordion-menu-or-category' ),
+				'description' => esc_html__( 'Post type that associated with the taxonomy you selected.', 'wpb-accordion-menu-or-category' ),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'post',
 				'options'     => $post_types_options,
@@ -481,7 +481,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'numberposts',
 			array(
-				'label'   => esc_html__( 'Number of Posts', 'wpbean-menu-extender' ),
+				'label'   => esc_html__( 'Number of Posts', 'wpb-accordion-menu-or-category' ),
 				'type'    => Controls_Manager::NUMBER,
 				'min'     => 0,
 				'step'    => 1,
@@ -492,10 +492,10 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'only_top_cats_with_posts',
 			array(
-				'label'        => esc_html__( 'Show only top level categories with posts?', 'wpbean-menu-extender' ),
+				'label'        => esc_html__( 'Show only top level categories with posts?', 'wpb-accordion-menu-or-category' ),
 				'type'         => Controls_Manager::SWITCHER,
-				'label_on'     => esc_html__( 'Yes', 'wpbean-menu-extender' ),
-				'label_off'    => esc_html__( 'No', 'wpbean-menu-extender' ),
+				'label_on'     => esc_html__( 'Yes', 'wpb-accordion-menu-or-category' ),
+				'label_off'    => esc_html__( 'No', 'wpb-accordion-menu-or-category' ),
 				'return_value' => 'yes',
 				'default'      => 'no',
 				'condition'    => array(
@@ -509,14 +509,14 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->start_controls_section(
 			'wpb_wmca_cat_style',
 			array(
-				'label' => esc_html__( 'Style Settings', 'wpbean-menu-extender' ),
+				'label' => esc_html__( 'Style Settings', 'wpb-accordion-menu-or-category' ),
 			)
 		);
 
 		$this->add_control(
 			'background_color',
 			array(
-				'label'     => esc_html__( 'Background Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Background Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#3b424d',
 				'selectors' => array(
@@ -528,7 +528,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'background_color_hover',
 			array(
-				'label'     => esc_html__( 'Background Color Hover', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Background Color Hover', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#383F4A',
 				'selectors' => array(
@@ -540,7 +540,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'child_background_color',
 			array(
-				'label'     => esc_html__( 'Child Background Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Child Background Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#383838',
 				'selectors' => array(
@@ -552,7 +552,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'child_background_color_hover',
 			array(
-				'label'     => esc_html__( 'Child Background Color Hover', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Child Background Color Hover', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#383838',
 				'selectors' => array(
@@ -564,7 +564,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'text_color',
 			array(
-				'label'     => esc_html__( 'Text Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Text Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#f5f5f5',
 				'selectors' => array(
@@ -577,7 +577,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'text_color_hover',
 			array(
-				'label'     => esc_html__( 'Text Color Hover', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Text Color Hover', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#f5f5f5',
 				'selectors' => array(
@@ -589,7 +589,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'border_color',
 			array(
-				'label'     => esc_html__( 'Border Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Border Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#414956',
 				'selectors' => array(
@@ -605,7 +605,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'border_color_hover',
 			array(
-				'label'     => esc_html__( 'Border Color Hover', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Border Color Hover', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'default'   => '#414956',
 				'selectors' => array(
@@ -621,7 +621,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'current_border_color',
 			array(
-				'label'     => esc_html__( 'Current Item Border Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Current Item Border Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpb_category_n_menu_accordion > ul li.current-cat > a' => 'border-bottom-color: {{VALUE}}!important',
@@ -637,7 +637,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'current_color',
 			array(
-				'label'     => esc_html__( 'Current Item Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Current Item Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpb_category_n_menu_accordion > ul li.current-cat > a' => 'color: {{VALUE}}!important',
@@ -650,7 +650,7 @@ class WPBean_ME_Elementor_Legacy_Pro_Categories_Widget extends WPBean_ME_Element
 		$this->add_control(
 			'current_bg_color',
 			array(
-				'label'     => esc_html__( 'Current Item Background Color', 'wpbean-menu-extender' ),
+				'label'     => esc_html__( 'Current Item Background Color', 'wpb-accordion-menu-or-category' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => array(
 					'{{WRAPPER}} .wpb_category_n_menu_accordion > ul li.current-cat > a' => 'background-color: {{VALUE}}!important',
@@ -706,12 +706,12 @@ class WPBean_ME_Elementor_Legacy_Free_Menu_Widget extends WPBean_ME_Elementor_Le
 
     public function get_title()
     {
-        return esc_html__('WPB Accordion Menu (Legacy, free)', 'wpbean-menu-extender');
+        return esc_html__('WPB Accordion Menu (Legacy, free)', 'wpb-accordion-menu-or-category');
     }
 
     protected function register_controls()
     {
-        $menus = ['' => esc_html__('Select a menu', 'wpbean-menu-extender')];
+        $menus = ['' => esc_html__('Select a menu', 'wpb-accordion-menu-or-category')];
         foreach ((array) get_terms(['taxonomy' => 'nav_menu', 'hide_empty' => false]) as $menu) {
             if ($menu instanceof WP_Term) {
                 $menus[$menu->slug] = $menu->slug;
@@ -719,26 +719,26 @@ class WPBean_ME_Elementor_Legacy_Free_Menu_Widget extends WPBean_ME_Elementor_Le
         }
 
         $this->start_controls_section('section_content', [
-            'label' => esc_html__('Content', 'wpbean-menu-extender'),
+            'label' => esc_html__('Content', 'wpb-accordion-menu-or-category'),
         ]);
 
         $this->add_control('title', [
-            'label' => esc_html__('Title', 'wpbean-menu-extender'),
+            'label' => esc_html__('Title', 'wpb-accordion-menu-or-category'),
             'type'  => Controls_Manager::TEXT,
         ]);
 
         $this->add_control('menu', [
-            'label'   => esc_html__('Select a menu', 'wpbean-menu-extender'),
+            'label'   => esc_html__('Select a menu', 'wpb-accordion-menu-or-category'),
             'type'    => Controls_Manager::SELECT,
             'options' => $menus,
             'default' => '',
         ]);
 
         $this->add_control('accordion', [
-            'label'        => esc_html__('Close Previously Opened Accordion Item', 'wpbean-menu-extender'),
+            'label'        => esc_html__('Close Previously Opened Accordion Item', 'wpb-accordion-menu-or-category'),
             'type'         => Controls_Manager::SWITCHER,
-            'label_on'     => esc_html__('Yes', 'wpbean-menu-extender'),
-            'label_off'    => esc_html__('No', 'wpbean-menu-extender'),
+            'label_on'     => esc_html__('Yes', 'wpb-accordion-menu-or-category'),
+            'label_off'    => esc_html__('No', 'wpb-accordion-menu-or-category'),
             'return_value' => 'yes',
             'default'      => 'yes',
         ]);
@@ -774,7 +774,7 @@ class WPBean_ME_Elementor_Legacy_Free_Categories_Widget extends WPBean_ME_Elemen
 
     public function get_title()
     {
-        return esc_html__('WPB Accordion Categories (Legacy, free)', 'wpbean-menu-extender');
+        return esc_html__('WPB Accordion Categories (Legacy, free)', 'wpb-accordion-menu-or-category');
     }
 
     protected function register_controls()
@@ -785,23 +785,23 @@ class WPBean_ME_Elementor_Legacy_Free_Categories_Widget extends WPBean_ME_Elemen
         }
 
         $this->start_controls_section('section_content', [
-            'label' => esc_html__('Content', 'wpbean-menu-extender'),
+            'label' => esc_html__('Content', 'wpb-accordion-menu-or-category'),
         ]);
 
         $this->add_control('title', [
-            'label' => esc_html__('Title', 'wpbean-menu-extender'),
+            'label' => esc_html__('Title', 'wpb-accordion-menu-or-category'),
             'type'  => Controls_Manager::TEXT,
         ]);
 
         $this->add_control('taxonomy', [
-            'label'   => esc_html__('Taxonomy', 'wpbean-menu-extender'),
+            'label'   => esc_html__('Taxonomy', 'wpb-accordion-menu-or-category'),
             'type'    => Controls_Manager::SELECT,
             'options' => $taxonomies,
             'default' => 'category',
         ]);
 
         $this->add_control('orderby', [
-            'label'   => esc_html__('Order By', 'wpbean-menu-extender'),
+            'label'   => esc_html__('Order By', 'wpb-accordion-menu-or-category'),
             'type'    => Controls_Manager::SELECT,
             'options' => [
                 'ID'         => 'ID',
@@ -815,35 +815,35 @@ class WPBean_ME_Elementor_Legacy_Free_Categories_Widget extends WPBean_ME_Elemen
         ]);
 
         $this->add_control('order', [
-            'label'   => esc_html__('Order', 'wpbean-menu-extender'),
+            'label'   => esc_html__('Order', 'wpb-accordion-menu-or-category'),
             'type'    => Controls_Manager::SELECT,
             'options' => ['ASC' => 'ASC', 'DESC' => 'DESC'],
             'default' => 'ASC',
         ]);
 
         $this->add_control('show_count', [
-            'label'        => esc_html__('Show Post Count', 'wpbean-menu-extender'),
+            'label'        => esc_html__('Show Post Count', 'wpb-accordion-menu-or-category'),
             'type'         => Controls_Manager::SWITCHER,
-            'label_on'     => esc_html__('Show', 'wpbean-menu-extender'),
-            'label_off'    => esc_html__('Hide', 'wpbean-menu-extender'),
+            'label_on'     => esc_html__('Show', 'wpb-accordion-menu-or-category'),
+            'label_off'    => esc_html__('Hide', 'wpb-accordion-menu-or-category'),
             'return_value' => 'yes',
             'default'      => 'no',
         ]);
 
         $this->add_control('hide_empty', [
-            'label'        => esc_html__('Hide Empty Categories', 'wpbean-menu-extender'),
+            'label'        => esc_html__('Hide Empty Categories', 'wpb-accordion-menu-or-category'),
             'type'         => Controls_Manager::SWITCHER,
-            'label_on'     => esc_html__('Yes', 'wpbean-menu-extender'),
-            'label_off'    => esc_html__('No', 'wpbean-menu-extender'),
+            'label_on'     => esc_html__('Yes', 'wpb-accordion-menu-or-category'),
+            'label_off'    => esc_html__('No', 'wpb-accordion-menu-or-category'),
             'return_value' => 'yes',
             'default'      => 'no',
         ]);
 
         $this->add_control('accordion', [
-            'label'        => esc_html__('Close Previously Opened Accordion Item', 'wpbean-menu-extender'),
+            'label'        => esc_html__('Close Previously Opened Accordion Item', 'wpb-accordion-menu-or-category'),
             'type'         => Controls_Manager::SWITCHER,
-            'label_on'     => esc_html__('Yes', 'wpbean-menu-extender'),
-            'label_off'    => esc_html__('No', 'wpbean-menu-extender'),
+            'label_on'     => esc_html__('Yes', 'wpb-accordion-menu-or-category'),
+            'label_off'    => esc_html__('No', 'wpb-accordion-menu-or-category'),
             'return_value' => 'yes',
             'default'      => 'yes',
         ]);

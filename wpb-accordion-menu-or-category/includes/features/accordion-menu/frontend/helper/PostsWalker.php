@@ -85,7 +85,7 @@ class WPBean_ME_PostsWalker extends Walker_Page
 
 		if ('' === $page->post_title) {
 			/* translators: %d: ID of a post. */
-			$page->post_title = sprintf(__('#%d (no title)', 'wpbean-menu-extender'), $page->ID);
+			$page->post_title = sprintf(__('#%d (no title)', 'wpb-accordion-menu-or-category'), $page->ID);
 		}
 
 		$args['link_before'] = empty($args['link_before']) ? '' : $args['link_before'];

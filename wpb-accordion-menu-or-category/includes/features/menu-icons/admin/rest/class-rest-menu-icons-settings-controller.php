@@ -70,7 +70,7 @@ class WPBean_ME_REST_Menu_Icons_Settings_Controller extends WP_REST_Controller
         if (! is_array($body)) {
             return new WP_Error(
                 'invalid_data',
-                __('Invalid settings data.', 'wpbean-menu-extender'),
+                __('Invalid settings data.', 'wpb-accordion-menu-or-category'),
                 ['status' => 400]
             );
         }

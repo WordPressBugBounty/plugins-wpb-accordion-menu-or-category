@@ -16,8 +16,8 @@ class WPBean_ME_Accordion_Admin_Pages
     {
         add_submenu_page(
             $parent_slug,
-            esc_html__('Accordion Menus', 'wpbean-menu-extender'),
-            esc_html__('Accordion Menus', 'wpbean-menu-extender'),
+            esc_html__('Accordion Menus', 'wpb-accordion-menu-or-category'),
+            esc_html__('Accordion Menus', 'wpb-accordion-menu-or-category'),
             'manage_options',
             'wpb-accordions',
             function () {
@@ -28,7 +28,7 @@ class WPBean_ME_Accordion_Admin_Pages
         // Edit accordion — hidden submenu (no visible link needed)
         add_submenu_page(
             $parent_slug,
-            esc_html__('Edit WPB Accordion Menu ShortCode', 'wpbean-menu-extender'),
+            esc_html__('Edit WPB Accordion Menu ShortCode', 'wpb-accordion-menu-or-category'),
             null,
             'manage_options',
             'wpb-accordion',
@@ -43,7 +43,7 @@ class WPBean_ME_Accordion_Admin_Pages
         // link on the Plugin Settings screen or the gear icon on the Accordions list.
         add_submenu_page(
             $parent_slug,
-            esc_html__('Accordion Settings', 'wpbean-menu-extender'),
+            esc_html__('Accordion Settings', 'wpb-accordion-menu-or-category'),
             null,
             'manage_options',
             'wpb-accordion-settings',

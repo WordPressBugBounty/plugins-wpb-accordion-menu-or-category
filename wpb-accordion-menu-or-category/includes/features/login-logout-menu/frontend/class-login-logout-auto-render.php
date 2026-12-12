@@ -80,10 +80,10 @@ class WPBean_ME_Login_Logout_Auto_Render
             case 'toggle':
                 if ($logged_in) {
                     $item->url   = wp_logout_url($this->redirect_url($settings['logout_redirect_page'], $current_url));
-                    $item->title = __('Log Out', 'wpbean-menu-extender');
+                    $item->title = __('Log Out', 'wpb-accordion-menu-or-category');
                 } else {
                     $item->url   = wp_login_url($this->redirect_url($settings['login_redirect_page'], $current_url));
-                    $item->title = __('Log In', 'wpbean-menu-extender');
+                    $item->title = __('Log In', 'wpb-accordion-menu-or-category');
                 }
                 break;
 

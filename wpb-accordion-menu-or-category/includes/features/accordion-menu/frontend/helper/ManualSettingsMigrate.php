@@ -31,14 +31,14 @@ class WPBean_ME_ManualSettingsMigrate
 ?>
 		<div class="notice notice-warning is-dismissible">
 			<p>
-				<strong><?php esc_html_e('WPB Accordion database update required', 'wpbean-menu-extender'); ?></strong>
+				<strong><?php esc_html_e('WPB Accordion database update required', 'wpb-accordion-menu-or-category'); ?></strong>
 			</p>
 			<p>
-				<?php esc_html_e('WPB Accordion has been updated! To keep things running smoothly, we have to update your database to the newest version.', 'wpbean-menu-extender'); ?>
+				<?php esc_html_e('WPB Accordion has been updated! To keep things running smoothly, we have to update your database to the newest version.', 'wpb-accordion-menu-or-category'); ?>
 			</p>
 			<p class="submit">
 				<a href="<?php echo esc_url($update_url); ?>" class="button button-primary">
-					<?php esc_html_e('Update WPB Accordion Database', 'wpbean-menu-extender'); ?>
+					<?php esc_html_e('Update WPB Accordion Database', 'wpb-accordion-menu-or-category'); ?>
 				</a>
 			</p>
 		</div>

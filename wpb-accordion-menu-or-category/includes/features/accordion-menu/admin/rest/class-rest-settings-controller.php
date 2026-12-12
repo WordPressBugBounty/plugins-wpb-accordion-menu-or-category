@@ -104,7 +104,7 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         $accordion = $this->repository->get($request['id']);
 
         if (! $accordion) {
-            return new WP_Error('not_found', __('Accordion not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Accordion not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response($accordion);
@@ -115,7 +115,7 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         if (! wpbean_me_fs()->is_paying_or_trial() && $this->repository->count_non_trash() >= 1) {
             return new WP_Error(
                 'free_tier_limit',
-                __('Free plan allows only 1 accordion. Please upgrade to Pro for unlimited accordions.', 'wpbean-menu-extender'),
+                __('Free plan allows only 1 accordion. Please upgrade to Pro for unlimited accordions.', 'wpb-accordion-menu-or-category'),
                 ['status' => 403]
             );
         }
@@ -138,7 +138,7 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         if (isset($request['config'])) $fields['config'] = $request['config'];
 
         if (empty($fields)) {
-            return new WP_Error('no_fields', __('No fields to update.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_fields', __('No fields to update.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], $fields);
@@ -151,7 +151,7 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         $accordion = $this->repository->get($request['id']);
 
         if (! $accordion) {
-            return new WP_Error('not_found', __('Accordion not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Accordion not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         if ($accordion['status'] === 'trash') {
@@ -168,11 +168,11 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         $accordion = $this->repository->get($request['id']);
 
         if (! $accordion) {
-            return new WP_Error('not_found', __('Accordion not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Accordion not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         if ($accordion['status'] !== 'trash') {
-            return new WP_Error('not_trashed', __('Accordion is not in trash.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('not_trashed', __('Accordion is not in trash.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], ['status' => 'draft']);
@@ -199,12 +199,15 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
         if (! is_array($config)) {
             return new WP_Error(
                 'invalid_config',
-                __('Invalid preview config.', 'wpbean-menu-extender'),
+                __('Invalid preview config.', 'wpb-accordion-menu-or-category'),
                 ['status' => 400]
             );
         }
 
         $id = absint($request->get_param('id'));
+
+        // The "Edit Accordion" link is pointless inside the editor's own preview.
+        add_filter('wpbean_me_show_accordion_edit_link', '__return_false');
 
         $shortcode = new WPBean_ME_Accordions_ShortCode();
         $html      = $shortcode->render_accordion_markup($id, $config);
@@ -227,6 +230,8 @@ class WPBean_ME_REST_Settings_Controller extends WP_REST_Controller
             $html       = $offcanvas->render_offcanvas_trigger_button($id, $config, $force_open)
                 . $offcanvas->render_offcanvas_panel($id, $config, $html, $force_open);
         }
+
+        remove_filter('wpbean_me_show_accordion_edit_link', '__return_false');
 
         return rest_ensure_response(['html' => $html]);
     }

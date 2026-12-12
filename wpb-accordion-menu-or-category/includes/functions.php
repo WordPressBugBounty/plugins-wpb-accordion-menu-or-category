@@ -763,7 +763,7 @@ function wpbean_me_resolve_skin(array $config, string $shortcode_skin = ''): str
  * @param int    $canonical_id New table row ID (from wpbean_me_resolve_accordion).
  * @param string $textdomain   Unused; kept so theme template overrides that still pass it keep working.
  */
-function wpbean_me_accordion_edit_link(int $canonical_id, string $textdomain = 'wpbean-menu-extender'): void
+function wpbean_me_accordion_edit_link(int $canonical_id, string $textdomain = 'wpb-accordion-menu-or-category'): void
 {
     if (wpbean_me_get_option('wpbean_me_show_edit_shortcode') !== '1' || ! current_user_can('manage_options')) {
         return;
@@ -774,7 +774,7 @@ function wpbean_me_accordion_edit_link(int $canonical_id, string $textdomain = '
     printf(
         '<a class="wpb-wcma-edit-shortcode-link" href="%s">%s</a>',
         esc_url(admin_url('admin.php?page=wpb-accordion&id=' . absint($canonical_id))),
-        esc_html__('Edit Accordion', 'wpbean-menu-extender')
+        esc_html__('Edit Accordion', 'wpb-accordion-menu-or-category')
     );
 }
 

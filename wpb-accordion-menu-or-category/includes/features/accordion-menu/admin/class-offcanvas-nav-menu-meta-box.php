@@ -33,7 +33,7 @@ class WPBean_ME_OffCanvas_Nav_Menu_Meta_Box
     {
         add_meta_box(
             'wpbean-me-offcanvas-buttons',
-            __('Off-Canvas Buttons', 'wpbean-menu-extender'),
+            __('Off-Canvas Buttons', 'wpb-accordion-menu-or-category'),
             [$this, 'render_meta_box'],
             'nav-menus',
             'side',
@@ -58,8 +58,8 @@ class WPBean_ME_OffCanvas_Nav_Menu_Meta_Box
             $items[]   = [
                 'id'        => (int) $row['id'],
                 /* translators: %d: accordion ID */
-                'title'     => $row['title'] !== '' ? $row['title'] : sprintf(__('Accordion #%d', 'wpbean-menu-extender'), $row['id']),
-                'btn_title' => $btn_title !== '' ? $btn_title : __('Menu', 'wpbean-menu-extender'),
+                'title'     => $row['title'] !== '' ? $row['title'] : sprintf(__('Accordion #%d', 'wpb-accordion-menu-or-category'), $row['id']),
+                'btn_title' => $btn_title !== '' ? $btn_title : __('Menu', 'wpb-accordion-menu-or-category'),
             ];
         }
 
@@ -75,11 +75,11 @@ class WPBean_ME_OffCanvas_Nav_Menu_Meta_Box
         <div id="wpbean-me-offcanvas-buttons" class="posttypediv">
             <?php if (empty($items)) : ?>
                 <p>
-                    <?php esc_html_e('No off-canvas menus found. Enable Off-Canvas on a published accordion to add its trigger button here.', 'wpbean-menu-extender'); ?>
-                    <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordions')); ?>"><?php esc_html_e('Manage Accordions', 'wpbean-menu-extender'); ?></a>
+                    <?php esc_html_e('No off-canvas menus found. Enable Off-Canvas on a published accordion to add its trigger button here.', 'wpb-accordion-menu-or-category'); ?>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=wpb-accordions')); ?>"><?php esc_html_e('Manage Accordions', 'wpb-accordion-menu-or-category'); ?></a>
                 </p>
             <?php else : ?>
-                <div class="tabs-panel tabs-panel-active" role="region" aria-label="<?php esc_attr_e('Off-Canvas Buttons', 'wpbean-menu-extender'); ?>" tabindex="0">
+                <div class="tabs-panel tabs-panel-active" role="region" aria-label="<?php esc_attr_e('Off-Canvas Buttons', 'wpb-accordion-menu-or-category'); ?>" tabindex="0">
                     <ul class="categorychecklist form-no-clear">
                         <?php foreach ($items as $index => $item) :
                             $placeholder = -1 - $index;
@@ -105,15 +105,15 @@ class WPBean_ME_OffCanvas_Nav_Menu_Meta_Box
                     </ul>
                 </div>
                 <p class="howto" style="clear:both;margin:8px 0 0;">
-                    <?php esc_html_e('The item\'s Navigation Label is used as the button text (Text Only / Icon + Text button types).', 'wpbean-menu-extender'); ?>
+                    <?php esc_html_e('The item\'s Navigation Label is used as the button text (Text Only / Icon + Text button types).', 'wpb-accordion-menu-or-category'); ?>
                 </p>
                 <p class="button-controls" data-items-type="wpbean-me-offcanvas-buttons">
                     <span class="list-controls hide-if-no-js">
                         <input type="checkbox"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> id="wpbean-me-offcanvas-buttons-tab" class="select-all" />
-                        <label for="wpbean-me-offcanvas-buttons-tab"><?php esc_html_e('Select All', 'wpbean-menu-extender'); ?></label>
+                        <label for="wpbean-me-offcanvas-buttons-tab"><?php esc_html_e('Select All', 'wpb-accordion-menu-or-category'); ?></label>
                     </span>
                     <span class="add-to-menu">
-                        <input type="submit"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpbean-menu-extender'); ?>" name="add-wpbean-me-offcanvas-buttons-item" id="submit-wpbean-me-offcanvas-buttons" />
+                        <input type="submit"<?php wp_nav_menu_disabled_check($nav_menu_selected_id); ?> class="button submit-add-to-menu right" value="<?php esc_attr_e('Add to Menu', 'wpb-accordion-menu-or-category'); ?>" name="add-wpbean-me-offcanvas-buttons-item" id="submit-wpbean-me-offcanvas-buttons" />
                         <span class="spinner"></span>
                     </span>
                 </p>

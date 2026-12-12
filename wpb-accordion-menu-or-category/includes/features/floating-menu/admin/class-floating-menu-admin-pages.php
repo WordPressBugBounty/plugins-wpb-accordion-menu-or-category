@@ -16,8 +16,8 @@ class WPBean_ME_Floating_Menu_Admin_Pages
     {
         add_submenu_page(
             $parent_slug,
-            esc_html__('WPB Floating Menus', 'wpbean-menu-extender'),
-            esc_html__('Floating Menu', 'wpbean-menu-extender'),
+            esc_html__('WPB Floating Menus', 'wpb-accordion-menu-or-category'),
+            esc_html__('Floating Menu', 'wpb-accordion-menu-or-category'),
             'manage_options',
             'wpb-floating-menus',
             function () {
@@ -28,7 +28,7 @@ class WPBean_ME_Floating_Menu_Admin_Pages
         // Edit floating menu — hidden submenu (no visible link needed)
         add_submenu_page(
             $parent_slug,
-            esc_html__('Edit Floating Menu', 'wpbean-menu-extender'),
+            esc_html__('Edit Floating Menu', 'wpb-accordion-menu-or-category'),
             null,
             'manage_options',
             'wpb-floating-menu',

@@ -3,10 +3,10 @@
 /**
  * Plugin Name: WPBean Menu Extender
  * Description: A powerful tool for extending and customizing WordPress menus with advanced features and options.
- * Version: 5.0.0
+ * Version: 5.0.1
  * Author: WPBean
  * Author URI: https://wpbean.com
- * Text Domain: wpbean-menu-extender
+ * Text Domain: wpb-accordion-menu-or-category
  * Domain Path: /languages
  * Requires at least: 5.8
  * Tested up to: 7.2
@@ -43,7 +43,7 @@ if (function_exists('wpbean_me_fs')) {
              *
              * @var string
              */
-            const version = '5.0.0';
+            const version = '5.0.1';
 
             /**
              * Class construcotr
@@ -113,9 +113,9 @@ if (function_exists('wpbean_me_fs')) {
              */
             public function plugin_actions($links)
             {
-                $links[] = '<a href="' . esc_url(admin_url('/admin.php?page=wpbean_menu_extender', false)) . '">' . esc_html__('Settings', 'wpbean-menu-extender') . '</a>';
-                $links[] = '<a href="https://wpbean.com/support/" target="_blank">' . esc_html__('Support', 'wpbean-menu-extender') . '</a>';
-                $links[] = '<a href="https://docs.wpbean.com/docs/wpbean-menu-extender/" target="_blank">' . esc_html__('Documentation', 'wpbean-menu-extender') . '</a>';
+                $links[] = '<a href="' . esc_url(admin_url('/admin.php?page=wpbean_menu_extender', false)) . '">' . esc_html__('Settings', 'wpb-accordion-menu-or-category') . '</a>';
+                $links[] = '<a href="https://wpbean.com/support/" target="_blank">' . esc_html__('Support', 'wpb-accordion-menu-or-category') . '</a>';
+                $links[] = '<a href="https://docs.wpbean.com/docs/wpbean-menu-extender/" target="_blank">' . esc_html__('Documentation', 'wpb-accordion-menu-or-category') . '</a>';
 
                 return $links;
             }
@@ -126,7 +126,7 @@ if (function_exists('wpbean_me_fs')) {
             public function load_textdomain()
             {
                 load_plugin_textdomain( // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-                    'wpbean-menu-extender',
+                    'wpb-accordion-menu-or-category',
                     false,
                     dirname(plugin_basename(__FILE__)) . '/languages'
                 );

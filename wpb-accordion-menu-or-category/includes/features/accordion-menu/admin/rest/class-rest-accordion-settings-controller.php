@@ -87,7 +87,7 @@ class WPBean_ME_REST_Accordion_Settings_Controller extends WP_REST_Controller
         if (! wpbean_me_is_pro()) {
             return new WP_Error(
                 'wpbean_me_pro_required',
-                __('Accordion Settings are available in the Pro version.', 'wpbean-menu-extender'),
+                __('Accordion Settings are available in the Pro version.', 'wpb-accordion-menu-or-category'),
                 ['status' => 403]
             );
         }
@@ -97,7 +97,7 @@ class WPBean_ME_REST_Accordion_Settings_Controller extends WP_REST_Controller
         if (! is_array($body)) {
             return new WP_Error(
                 'invalid_data',
-                __('Invalid settings data.', 'wpbean-menu-extender'),
+                __('Invalid settings data.', 'wpb-accordion-menu-or-category'),
                 ['status' => 400]
             );
         }

@@ -191,7 +191,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
     {
         $menu_ids = array_values(array_filter(array_map('absint', (array) $request->get_param('menu_ids'))));
         if (! $menu_ids) {
-            return new WP_Error('no_menus', __('Select at least one menu to export.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_menus', __('Select at least one menu to export.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $is_pro = wpbean_me_is_pro();
@@ -203,7 +203,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         ]);
 
         if (! $doc['menus']) {
-            return new WP_Error('no_menus', __('None of the selected menus exist anymore.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('no_menus', __('None of the selected menus exist anymore.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response([
@@ -218,18 +218,18 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         $file  = $files['file'] ?? null;
 
         if (! is_array($file) || ! isset($file['tmp_name'], $file['name'], $file['size'], $file['error'])) {
-            return new WP_Error('no_file', __('Please choose an export file to import.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_file', __('Please choose an export file to import.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
         if (UPLOAD_ERR_OK !== (int) $file['error'] || ! is_uploaded_file($file['tmp_name'])) {
-            return new WP_Error('upload_failed', __('The file could not be uploaded. Please try again.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('upload_failed', __('The file could not be uploaded. Please try again.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
         if ('json' !== strtolower(pathinfo(sanitize_file_name($file['name']), PATHINFO_EXTENSION))) {
-            return new WP_Error('invalid_type', __('Please choose a .json export file.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('invalid_type', __('Please choose a .json export file.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
         if ((int) $file['size'] > $this->max_file_size()) {
             return new WP_Error('too_large', sprintf(
                 /* translators: %s: maximum file size, e.g. "5 MB" */
-                __('The file is too large. The maximum size is %s.', 'wpbean-menu-extender'),
+                __('The file is too large. The maximum size is %s.', 'wpb-accordion-menu-or-category'),
                 size_format($this->max_file_size())
             ), ['status' => 413]);
         }
@@ -241,7 +241,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         $raw  = json_decode((string) $json, true, 64);
 
         if (null === $raw) {
-            return new WP_Error('invalid_json', __('The file could not be read. Make sure it is an unmodified Menu Extender export.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('invalid_json', __('The file could not be read. Make sure it is an unmodified Menu Extender export.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $doc = WPBean_ME_Menu_IE_Importer::normalize($raw);
@@ -265,7 +265,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         $doc   = $token ? get_transient($this->token_key($token)) : false;
 
         if (! is_array($doc)) {
-            return new WP_Error('expired', __('This upload has expired. Please choose the file again.', 'wpbean-menu-extender'), ['status' => 410]);
+            return new WP_Error('expired', __('This upload has expired. Please choose the file again.', 'wpb-accordion-menu-or-category'), ['status' => 410]);
         }
 
         $plan = [];
@@ -288,7 +288,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         }));
 
         if (! $plan) {
-            return new WP_Error('nothing_selected', __('Select at least one menu to import.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('nothing_selected', __('Select at least one menu to import.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $raw_options = (array) $request->get_param('options');
@@ -306,7 +306,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
             'rules'            => $is_pro && ! empty($raw_options['rules']),
         ];
 
-        $result = WPBean_ME_Menu_IE_Backups::run_import($doc, $plan, $options, __('Before import', 'wpbean-menu-extender'));
+        $result = WPBean_ME_Menu_IE_Backups::run_import($doc, $plan, $options, __('Before import', 'wpb-accordion-menu-or-category'));
 
         delete_transient($this->token_key($token));
 
@@ -337,12 +337,12 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
             $menu_ids = wp_list_pluck(wp_get_nav_menus(), 'term_id');
         }
         if (! $menu_ids) {
-            return new WP_Error('no_menus', __('There are no menus to back up yet.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_menus', __('There are no menus to back up yet.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $id = WPBean_ME_Menu_IE_Backups::snapshot($menu_ids, 'manual', (string) $request->get_param('label'));
         if (! $id) {
-            return new WP_Error('backup_failed', __('The backup could not be saved.', 'wpbean-menu-extender'), ['status' => 500]);
+            return new WP_Error('backup_failed', __('The backup could not be saved.', 'wpb-accordion-menu-or-category'), ['status' => 500]);
         }
 
         return $this->list_backups();
@@ -352,7 +352,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
     {
         $backup = (new WPBean_ME_Menu_Backups_Repository())->get((int) $request['id']);
         if (! $backup) {
-            return new WP_Error('not_found', __('That backup no longer exists.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('That backup no longer exists.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $registered = get_registered_nav_menus();
@@ -383,7 +383,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
     {
         $backup = (new WPBean_ME_Menu_Backups_Repository())->get((int) $request['id']);
         if (! $backup) {
-            return new WP_Error('not_found', __('That backup no longer exists.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('That backup no longer exists.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $date = gmdate('Y-m-d', (int) strtotime($backup['created_at']));
@@ -410,7 +410,7 @@ class WPBean_ME_REST_Import_Export_Controller extends WP_REST_Controller
         $id = (int) $request['id'];
 
         if (! (new WPBean_ME_Menu_Backups_Repository())->delete($id)) {
-            return new WP_Error('not_found', __('That backup no longer exists.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('That backup no longer exists.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         // Undo depends on its pre-import backup.

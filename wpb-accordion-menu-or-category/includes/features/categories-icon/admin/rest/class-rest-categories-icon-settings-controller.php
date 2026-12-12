@@ -78,7 +78,7 @@ class WPBean_ME_REST_Categories_Icon_Settings_Controller extends WP_REST_Control
         if (! is_array($body)) {
             return new WP_Error(
                 'invalid_data',
-                __('Invalid settings data.', 'wpbean-menu-extender'),
+                __('Invalid settings data.', 'wpb-accordion-menu-or-category'),
                 ['status' => 400]
             );
         }

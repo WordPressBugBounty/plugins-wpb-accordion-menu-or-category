@@ -87,7 +87,7 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
         $rule = $this->repository->get($request['id']);
 
         if (! $rule) {
-            return new WP_Error('not_found', __('Conditional menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Conditional menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         return rest_ensure_response($rule);
@@ -115,7 +115,7 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
         }
 
         if (empty($fields)) {
-            return new WP_Error('no_fields', __('No fields to update.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('no_fields', __('No fields to update.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], $fields);
@@ -128,7 +128,7 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
         $rule = $this->repository->get($request['id']);
 
         if (! $rule) {
-            return new WP_Error('not_found', __('Conditional menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Conditional menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         if ($rule['status'] !== 'trash') {
@@ -143,11 +143,11 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
         $rule = $this->repository->get($request['id']);
 
         if (! $rule) {
-            return new WP_Error('not_found', __('Conditional menu not found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('not_found', __('Conditional menu not found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         if ($rule['status'] !== 'trash') {
-            return new WP_Error('not_trashed', __('Conditional menu is not in trash.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('not_trashed', __('Conditional menu is not in trash.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $this->repository->update($request['id'], ['status' => 'draft']);
@@ -202,7 +202,7 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
             if ($menu_id && ! wp_get_nav_menu_object($menu_id)) {
                 return new WP_Error(
                     'invalid_menu',
-                    __('The selected menu no longer exists.', 'wpbean-menu-extender'),
+                    __('The selected menu no longer exists.', 'wpb-accordion-menu-or-category'),
                     ['status' => 400]
                 );
             }

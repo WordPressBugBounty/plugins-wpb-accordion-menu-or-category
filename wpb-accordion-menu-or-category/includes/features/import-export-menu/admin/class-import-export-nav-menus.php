@@ -54,11 +54,11 @@ class WPBean_ME_Import_Export_Nav_Menus
                 ? esc_url_raw(admin_url('admin.php?page=wpbean_menu_extender&wpbm_modal=import_export_menu&wpbm_tab=import'))
                 : '',
             'i18n'      => [
-                'export'       => __('Export menu', 'wpbean-menu-extender'),
-                'exporting'    => __('Exporting…', 'wpbean-menu-extender'),
-                'exportTitle'  => __('Download this menu, its items and their settings as a JSON file', 'wpbean-menu-extender'),
-                'manage'       => __('Import / Backups', 'wpbean-menu-extender'),
-                'genericError' => __('The export failed. Please try again.', 'wpbean-menu-extender'),
+                'export'       => __('Export menu', 'wpb-accordion-menu-or-category'),
+                'exporting'    => __('Exporting…', 'wpb-accordion-menu-or-category'),
+                'exportTitle'  => __('Download this menu, its items and their settings as a JSON file', 'wpb-accordion-menu-or-category'),
+                'manage'       => __('Import / Backups', 'wpb-accordion-menu-or-category'),
+                'genericError' => __('The export failed. Please try again.', 'wpb-accordion-menu-or-category'),
             ],
         ]);
 

@@ -80,16 +80,16 @@ class WPBean_ME_Admin_Notices
         ?>
         <div class="notice notice-info is-dismissible wpbean-me-notice wpbean-me-discount-notice" data-notice="discount">
             <div class="wpbean-me-notice__body">
-                <p class="wpbean-me-notice__title"><?php esc_html_e('Unlock the full power of WPBean Menu Extender', 'wpbean-menu-extender'); ?></p>
-                <p><?php esc_html_e('Upgrade to Pro for more options, features, and customization on top of every free feature you already use — plus a 10% discount, just for you.', 'wpbean-menu-extender'); ?></p>
+                <p class="wpbean-me-notice__title"><?php esc_html_e('Unlock the full power of WPBean Menu Extender', 'wpb-accordion-menu-or-category'); ?></p>
+                <p><?php esc_html_e('Upgrade to Pro for more options, features, and customization on top of every free feature you already use — plus a 10% discount, just for you.', 'wpb-accordion-menu-or-category'); ?></p>
                 <p class="wpbean-me-notice__coupon">
-                    <?php esc_html_e('Use code', 'wpbean-menu-extender'); ?>
+                    <?php esc_html_e('Use code', 'wpb-accordion-menu-or-category'); ?>
                     <code><?php echo esc_html($code); ?></code>
-                    <?php esc_html_e('at checkout.', 'wpbean-menu-extender'); ?>
+                    <?php esc_html_e('at checkout.', 'wpb-accordion-menu-or-category'); ?>
                 </p>
                 <p class="wpbean-me-notice__actions">
                     <a href="<?php echo esc_url($upgrade_url); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('Upgrade to Pro & Save 10%', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('Upgrade to Pro & Save 10%', 'wpb-accordion-menu-or-category'); ?>
                     </a>
                 </p>
             </div>
@@ -144,17 +144,17 @@ class WPBean_ME_Admin_Notices
         ?>
         <div class="notice notice-success is-dismissible wpbean-me-notice wpbean-me-review-notice" data-notice="review">
             <div class="wpbean-me-notice__body">
-                <p class="wpbean-me-notice__title"><?php esc_html_e('Enjoying WPBean Menu Extender?', 'wpbean-menu-extender'); ?></p>
-                <p><?php esc_html_e('A quick rating helps other users find this plugin. Would you mind leaving us a review on WordPress.org?', 'wpbean-menu-extender'); ?></p>
+                <p class="wpbean-me-notice__title"><?php esc_html_e('Enjoying WPBean Menu Extender?', 'wpb-accordion-menu-or-category'); ?></p>
+                <p><?php esc_html_e('A quick rating helps other users find this plugin. Would you mind leaving us a review on WordPress.org?', 'wpb-accordion-menu-or-category'); ?></p>
                 <p class="wpbean-me-notice__actions">
                     <a href="<?php echo esc_url($review_url); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('★ Sure, I\'d love to!', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('★ Sure, I\'d love to!', 'wpb-accordion-menu-or-category'); ?>
                     </a>
                     <a href="#" class="button" data-wpbean-me-review-action="done">
-                        <?php esc_html_e('I already did it', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('I already did it', 'wpb-accordion-menu-or-category'); ?>
                     </a>
                     <a href="#" class="wpbean-me-notice__link" data-wpbean-me-review-action="later">
-                        <?php esc_html_e('Maybe later', 'wpbean-menu-extender'); ?>
+                        <?php esc_html_e('Maybe later', 'wpb-accordion-menu-or-category'); ?>
                     </a>
                 </p>
             </div>

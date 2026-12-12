@@ -49,8 +49,8 @@ class WPBean_ME_System_Status
     {
         add_submenu_page(
             'wpbean_menu_extender',
-            esc_html__('System Status', 'wpbean-menu-extender'),
-            esc_html__('System Status', 'wpbean-menu-extender'),
+            esc_html__('System Status', 'wpb-accordion-menu-or-category'),
+            esc_html__('System Status', 'wpb-accordion-menu-or-category'),
             'manage_options',
             self::PAGE_SLUG,
             [__CLASS__, 'render_page']
@@ -78,7 +78,7 @@ class WPBean_ME_System_Status
         check_ajax_referer(self::AJAX_ACTION, 'nonce');
 
         if (! current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('You are not allowed to do this.', 'wpbean-menu-extender')], 403);
+            wp_send_json_error(['message' => __('You are not allowed to do this.', 'wpb-accordion-menu-or-category')], 403);
         }
 
         nocache_headers();
@@ -102,10 +102,10 @@ class WPBean_ME_System_Status
             self::section_nav_menus(),
             self::section_shortcode_usage(),
             self::section_feature_settings(),
-            self::section_records('accordions', __('Accordions', 'wpbean-menu-extender'), 'wpb_me_accordions', [__CLASS__, 'summarize_accordion']),
-            self::section_records('sticky_items', __('Sticky Items', 'wpbean-menu-extender'), 'wpb_me_sticky_items', [__CLASS__, 'summarize_sticky_item']),
-            self::section_records('floating_menus', __('Floating Menus', 'wpbean-menu-extender'), 'wpb_me_floating_menus', [__CLASS__, 'summarize_floating_menu']),
-            self::section_records('conditional_menus', __('Conditional Menus', 'wpbean-menu-extender'), 'wpb_me_conditional_menus', [__CLASS__, 'summarize_conditional_menu']),
+            self::section_records('accordions', __('Accordions', 'wpb-accordion-menu-or-category'), 'wpb_me_accordions', [__CLASS__, 'summarize_accordion']),
+            self::section_records('sticky_items', __('Sticky Items', 'wpb-accordion-menu-or-category'), 'wpb_me_sticky_items', [__CLASS__, 'summarize_sticky_item']),
+            self::section_records('floating_menus', __('Floating Menus', 'wpb-accordion-menu-or-category'), 'wpb_me_floating_menus', [__CLASS__, 'summarize_floating_menu']),
+            self::section_records('conditional_menus', __('Conditional Menus', 'wpb-accordion-menu-or-category'), 'wpb_me_conditional_menus', [__CLASS__, 'summarize_conditional_menu']),
         ];
 
         return [
@@ -120,34 +120,34 @@ class WPBean_ME_System_Status
 
     private static function section_plugin(): array
     {
-        $plan = __('Free', 'wpbean-menu-extender');
+        $plan = __('Free', 'wpb-accordion-menu-or-category');
         $license_rows = [];
 
         if (function_exists('wpbean_me_fs')) {
             $fs = wpbean_me_fs();
             if ($fs->is_trial()) {
-                $plan = __('Pro (Trial)', 'wpbean-menu-extender');
+                $plan = __('Pro (Trial)', 'wpb-accordion-menu-or-category');
             } elseif ($fs->is_paying()) {
-                $plan = __('Pro', 'wpbean-menu-extender');
+                $plan = __('Pro', 'wpb-accordion-menu-or-category');
             }
-            $license_rows[] = self::row(__('Premium Code Usable', 'wpbean-menu-extender'), self::yes_no($fs->can_use_premium_code()));
-            $license_rows[] = self::row(__('Freemius Connected', 'wpbean-menu-extender'), self::yes_no($fs->is_registered()));
+            $license_rows[] = self::row(__('Premium Code Usable', 'wpb-accordion-menu-or-category'), self::yes_no($fs->can_use_premium_code()));
+            $license_rows[] = self::row(__('Freemius Connected', 'wpb-accordion-menu-or-category'), self::yes_no($fs->is_registered()));
         }
 
         $installed = (int) get_option('wpbean_me_installed');
 
-        return self::section('plugin', __('WPBean Menu Extender', 'wpbean-menu-extender'), array_merge(
+        return self::section('plugin', __('WPBean Menu Extender', 'wpb-accordion-menu-or-category'), array_merge(
             [
-                self::row(__('Version', 'wpbean-menu-extender'), WPBean_ME_VERSION),
-                self::row(__('Stored Version', 'wpbean-menu-extender'), (string) get_option('WPBean_ME_VERSION', '–')),
-                self::row(__('Plan', 'wpbean-menu-extender'), $plan),
+                self::row(__('Version', 'wpb-accordion-menu-or-category'), WPBean_ME_VERSION),
+                self::row(__('Stored Version', 'wpb-accordion-menu-or-category'), (string) get_option('WPBean_ME_VERSION', '–')),
+                self::row(__('Plan', 'wpb-accordion-menu-or-category'), $plan),
             ],
             $license_rows,
             [
-                self::row(__('Installed On', 'wpbean-menu-extender'), $installed ? wp_date('Y-m-d H:i', $installed) : '–'),
-                self::row(__('Plugin Path', 'wpbean-menu-extender'), plugin_basename(WPBean_ME_FILE)),
-                self::row(__('Legacy Settings Migrated', 'wpbean-menu-extender'), self::yes_no((bool) get_option('wpb_wmca_pro_settings_migrated'))),
-                self::row(__('Template Overrides in Theme', 'wpbean-menu-extender'), self::get_template_overrides()),
+                self::row(__('Installed On', 'wpb-accordion-menu-or-category'), $installed ? wp_date('Y-m-d H:i', $installed) : '–'),
+                self::row(__('Plugin Path', 'wpb-accordion-menu-or-category'), plugin_basename(WPBean_ME_FILE)),
+                self::row(__('Legacy Settings Migrated', 'wpb-accordion-menu-or-category'), self::yes_no((bool) get_option('wpb_wmca_pro_settings_migrated'))),
+                self::row(__('Template Overrides in Theme', 'wpb-accordion-menu-or-category'), self::get_template_overrides()),
             ]
         ));
     }
@@ -158,23 +158,23 @@ class WPBean_ME_System_Status
         foreach (WPBean_ME_REST_Plugin_Settings_Controller::get_option() as $key => $enabled) {
             $rows[] = self::row(
                 ucwords(str_replace('_', ' ', $key)),
-                $enabled ? __('Enabled', 'wpbean-menu-extender') : __('Disabled', 'wpbean-menu-extender'),
+                $enabled ? __('Enabled', 'wpb-accordion-menu-or-category') : __('Disabled', 'wpb-accordion-menu-or-category'),
                 $enabled ? 'ok' : ''
             );
         }
 
         if (! class_exists('WooCommerce') && WPBean_ME_REST_Plugin_Settings_Controller::get_option('menu_cart')) {
-            $rows[] = self::row(__('Menu Cart Dependency', 'wpbean-menu-extender'), __('WooCommerce is not active — Menu Cart will not render.', 'wpbean-menu-extender'), 'warning');
+            $rows[] = self::row(__('Menu Cart Dependency', 'wpb-accordion-menu-or-category'), __('WooCommerce is not active — Menu Cart will not render.', 'wpb-accordion-menu-or-category'), 'warning');
         }
 
         if (
             WPBean_ME_REST_Plugin_Settings_Controller::get_option('categories_icon')
             && ! WPBean_ME_REST_Plugin_Settings_Controller::get_option('menu_icons')
         ) {
-            $rows[] = self::row(__('Categories Icon Dependency', 'wpbean-menu-extender'), __('Menu Icons is disabled — Categories Icon will not load.', 'wpbean-menu-extender'), 'warning');
+            $rows[] = self::row(__('Categories Icon Dependency', 'wpb-accordion-menu-or-category'), __('Menu Icons is disabled — Categories Icon will not load.', 'wpb-accordion-menu-or-category'), 'warning');
         }
 
-        return self::section('features', __('Features', 'wpbean-menu-extender'), $rows);
+        return self::section('features', __('Features', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     private static function section_wordpress(): array
@@ -184,25 +184,25 @@ class WPBean_ME_System_Status
         $memory     = self::to_bytes(WP_MEMORY_LIMIT);
         $permalinks = get_option('permalink_structure');
 
-        return self::section('wordpress', __('WordPress Environment', 'wpbean-menu-extender'), [
-            self::row(__('Home URL', 'wpbean-menu-extender'), home_url()),
-            self::row(__('Site URL', 'wpbean-menu-extender'), site_url()),
-            self::row(__('WordPress Version', 'wpbean-menu-extender'), $wp_version, version_compare($wp_version, '5.8', '<') ? 'error' : 'ok'),
-            self::row(__('Multisite', 'wpbean-menu-extender'), self::yes_no(is_multisite())),
-            self::row(__('WP Memory Limit', 'wpbean-menu-extender'), $memory < 0 ? __('Unlimited', 'wpbean-menu-extender') : size_format($memory), ($memory >= 0 && $memory < 64 * MB_IN_BYTES) ? 'warning' : 'ok'),
-            self::row(__('WP Max Memory Limit', 'wpbean-menu-extender'), defined('WP_MAX_MEMORY_LIMIT') ? size_format(self::to_bytes(WP_MAX_MEMORY_LIMIT)) : '–'),
-            self::row(__('WP Debug Mode', 'wpbean-menu-extender'), self::yes_no(defined('WP_DEBUG') && WP_DEBUG)),
-            self::row(__('WP Debug Log', 'wpbean-menu-extender'), self::yes_no(defined('WP_DEBUG_LOG') && WP_DEBUG_LOG)),
-            self::row(__('Script Debug', 'wpbean-menu-extender'), self::yes_no(defined('SCRIPT_DEBUG') && SCRIPT_DEBUG)),
-            self::row(__('WP Cron', 'wpbean-menu-extender'), (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON) ? __('Disabled', 'wpbean-menu-extender') : __('Enabled', 'wpbean-menu-extender')),
-            self::row(__('Page Cache Constant (WP_CACHE)', 'wpbean-menu-extender'), self::yes_no(defined('WP_CACHE') && WP_CACHE)),
-            self::row(__('External Object Cache', 'wpbean-menu-extender'), self::yes_no(wp_using_ext_object_cache())),
-            self::row(__('Language', 'wpbean-menu-extender'), get_locale()),
-            self::row(__('Timezone', 'wpbean-menu-extender'), wp_timezone_string()),
-            self::row(__('Permalink Structure', 'wpbean-menu-extender'), $permalinks ? $permalinks : __('Plain', 'wpbean-menu-extender')),
-            self::row(__('HTTPS', 'wpbean-menu-extender'), self::yes_no(is_ssl())),
-            self::row(__('REST API URL', 'wpbean-menu-extender'), rest_url()),
-            self::row(__('Classic Menus Screen', 'wpbean-menu-extender'), self::yes_no(current_theme_supports('menus') || current_theme_supports('widgets'))),
+        return self::section('wordpress', __('WordPress Environment', 'wpb-accordion-menu-or-category'), [
+            self::row(__('Home URL', 'wpb-accordion-menu-or-category'), home_url()),
+            self::row(__('Site URL', 'wpb-accordion-menu-or-category'), site_url()),
+            self::row(__('WordPress Version', 'wpb-accordion-menu-or-category'), $wp_version, version_compare($wp_version, '5.8', '<') ? 'error' : 'ok'),
+            self::row(__('Multisite', 'wpb-accordion-menu-or-category'), self::yes_no(is_multisite())),
+            self::row(__('WP Memory Limit', 'wpb-accordion-menu-or-category'), $memory < 0 ? __('Unlimited', 'wpb-accordion-menu-or-category') : size_format($memory), ($memory >= 0 && $memory < 64 * MB_IN_BYTES) ? 'warning' : 'ok'),
+            self::row(__('WP Max Memory Limit', 'wpb-accordion-menu-or-category'), defined('WP_MAX_MEMORY_LIMIT') ? size_format(self::to_bytes(WP_MAX_MEMORY_LIMIT)) : '–'),
+            self::row(__('WP Debug Mode', 'wpb-accordion-menu-or-category'), self::yes_no(defined('WP_DEBUG') && WP_DEBUG)),
+            self::row(__('WP Debug Log', 'wpb-accordion-menu-or-category'), self::yes_no(defined('WP_DEBUG_LOG') && WP_DEBUG_LOG)),
+            self::row(__('Script Debug', 'wpb-accordion-menu-or-category'), self::yes_no(defined('SCRIPT_DEBUG') && SCRIPT_DEBUG)),
+            self::row(__('WP Cron', 'wpb-accordion-menu-or-category'), (defined('DISABLE_WP_CRON') && DISABLE_WP_CRON) ? __('Disabled', 'wpb-accordion-menu-or-category') : __('Enabled', 'wpb-accordion-menu-or-category')),
+            self::row(__('Page Cache Constant (WP_CACHE)', 'wpb-accordion-menu-or-category'), self::yes_no(defined('WP_CACHE') && WP_CACHE)),
+            self::row(__('External Object Cache', 'wpb-accordion-menu-or-category'), self::yes_no(wp_using_ext_object_cache())),
+            self::row(__('Language', 'wpb-accordion-menu-or-category'), get_locale()),
+            self::row(__('Timezone', 'wpb-accordion-menu-or-category'), wp_timezone_string()),
+            self::row(__('Permalink Structure', 'wpb-accordion-menu-or-category'), $permalinks ? $permalinks : __('Plain', 'wpb-accordion-menu-or-category')),
+            self::row(__('HTTPS', 'wpb-accordion-menu-or-category'), self::yes_no(is_ssl())),
+            self::row(__('REST API URL', 'wpb-accordion-menu-or-category'), rest_url()),
+            self::row(__('Classic Menus Screen', 'wpb-accordion-menu-or-category'), self::yes_no(current_theme_supports('menus') || current_theme_supports('widgets'))),
         ]);
     }
 
@@ -219,22 +219,22 @@ class WPBean_ME_System_Status
             $extensions[] = $ext . (extension_loaded($ext) ? ' ✓' : ' ✗');
         }
 
-        return self::section('server', __('Server Environment', 'wpbean-menu-extender'), [
-            self::row(__('Server Info', 'wpbean-menu-extender'), isset($_SERVER['SERVER_SOFTWARE']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])) : '–'),
-            self::row(__('Operating System', 'wpbean-menu-extender'), PHP_OS),
-            self::row(__('PHP Version', 'wpbean-menu-extender'), PHP_VERSION, version_compare(PHP_VERSION, '7.4', '<') ? 'error' : 'ok'),
-            self::row(__('PHP SAPI', 'wpbean-menu-extender'), PHP_SAPI),
-            self::row(__('PHP Memory Limit', 'wpbean-menu-extender'), $php_memory > 0 ? size_format($php_memory) : __('Unlimited', 'wpbean-menu-extender')),
-            self::row(__('PHP Max Execution Time', 'wpbean-menu-extender'), (string) ini_get('max_execution_time')),
-            self::row(__('PHP Post Max Size', 'wpbean-menu-extender'), size_format(self::to_bytes((string) ini_get('post_max_size')))),
-            self::row(__('PHP Max Input Vars', 'wpbean-menu-extender'), (string) ini_get('max_input_vars'), (int) ini_get('max_input_vars') < 1000 ? 'warning' : 'ok'),
-            self::row(__('Max Upload Size', 'wpbean-menu-extender'), size_format(wp_max_upload_size())),
-            self::row(__('Database Server', 'wpbean-menu-extender'), (string) $db_version),
-            self::row(__('Database Charset', 'wpbean-menu-extender'), $wpdb->charset . ' / ' . $wpdb->collate),
-            self::row(__('Table Prefix', 'wpbean-menu-extender'), $wpdb->prefix),
-            self::row(__('cURL Version', 'wpbean-menu-extender'), $curl_version ? $curl_version['version'] . ', ' . $curl_version['ssl_version'] : __('Not available', 'wpbean-menu-extender')),
-            self::row(__('PHP Extensions', 'wpbean-menu-extender'), implode(', ', $extensions)),
-            self::row(__('Default Timezone is UTC', 'wpbean-menu-extender'), self::yes_no('UTC' === date_default_timezone_get()), 'UTC' === date_default_timezone_get() ? 'ok' : 'warning'),
+        return self::section('server', __('Server Environment', 'wpb-accordion-menu-or-category'), [
+            self::row(__('Server Info', 'wpb-accordion-menu-or-category'), isset($_SERVER['SERVER_SOFTWARE']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])) : '–'),
+            self::row(__('Operating System', 'wpb-accordion-menu-or-category'), PHP_OS),
+            self::row(__('PHP Version', 'wpb-accordion-menu-or-category'), PHP_VERSION, version_compare(PHP_VERSION, '7.4', '<') ? 'error' : 'ok'),
+            self::row(__('PHP SAPI', 'wpb-accordion-menu-or-category'), PHP_SAPI),
+            self::row(__('PHP Memory Limit', 'wpb-accordion-menu-or-category'), $php_memory > 0 ? size_format($php_memory) : __('Unlimited', 'wpb-accordion-menu-or-category')),
+            self::row(__('PHP Max Execution Time', 'wpb-accordion-menu-or-category'), (string) ini_get('max_execution_time')),
+            self::row(__('PHP Post Max Size', 'wpb-accordion-menu-or-category'), size_format(self::to_bytes((string) ini_get('post_max_size')))),
+            self::row(__('PHP Max Input Vars', 'wpb-accordion-menu-or-category'), (string) ini_get('max_input_vars'), (int) ini_get('max_input_vars') < 1000 ? 'warning' : 'ok'),
+            self::row(__('Max Upload Size', 'wpb-accordion-menu-or-category'), size_format(wp_max_upload_size())),
+            self::row(__('Database Server', 'wpb-accordion-menu-or-category'), (string) $db_version),
+            self::row(__('Database Charset', 'wpb-accordion-menu-or-category'), $wpdb->charset . ' / ' . $wpdb->collate),
+            self::row(__('Table Prefix', 'wpb-accordion-menu-or-category'), $wpdb->prefix),
+            self::row(__('cURL Version', 'wpb-accordion-menu-or-category'), $curl_version ? $curl_version['version'] . ', ' . $curl_version['ssl_version'] : __('Not available', 'wpb-accordion-menu-or-category')),
+            self::row(__('PHP Extensions', 'wpb-accordion-menu-or-category'), implode(', ', $extensions)),
+            self::row(__('Default Timezone is UTC', 'wpb-accordion-menu-or-category'), self::yes_no('UTC' === date_default_timezone_get()), 'UTC' === date_default_timezone_get() ? 'ok' : 'warning'),
         ]);
     }
 
@@ -258,17 +258,17 @@ class WPBean_ME_System_Status
             $value   = $exists
                 ? sprintf(
                     /* translators: 1: row count, 2: stored schema version */
-                    __('%1$d rows · schema v%2$s', 'wpbean-menu-extender'),
+                    __('%1$d rows · schema v%2$s', 'wpb-accordion-menu-or-category'),
                     self::count_rows($table),
                     '' !== $stored ? $stored : '?'
                 )
-                : __('Not created (created when the feature is first enabled)', 'wpbean-menu-extender');
+                : __('Not created (created when the feature is first enabled)', 'wpb-accordion-menu-or-category');
             $status  = ! $exists ? 'warning' : (($expected && $stored && version_compare($stored, $expected, '<')) ? 'warning' : 'ok');
 
             $rows[] = self::row($table, $value, $status);
         }
 
-        return self::section('database', __('Plugin Database', 'wpbean-menu-extender'), $rows);
+        return self::section('database', __('Plugin Database', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     private static function section_theme(): array
@@ -280,16 +280,16 @@ class WPBean_ME_System_Status
         $assigned  = get_nav_menu_locations();
         foreach (get_registered_nav_menus() as $slug => $label) {
             $menu        = ! empty($assigned[$slug]) ? wp_get_nav_menu_object($assigned[$slug]) : null;
-            $locations[] = $slug . ' → ' . ($menu ? $menu->name . ' (#' . $menu->term_id . ')' : __('none', 'wpbean-menu-extender'));
+            $locations[] = $slug . ' → ' . ($menu ? $menu->name . ' (#' . $menu->term_id . ')' : __('none', 'wpb-accordion-menu-or-category'));
         }
 
-        return self::section('theme', __('Theme', 'wpbean-menu-extender'), [
-            self::row(__('Name', 'wpbean-menu-extender'), $theme->get('Name')),
-            self::row(__('Version', 'wpbean-menu-extender'), $theme->get('Version')),
-            self::row(__('Author URL', 'wpbean-menu-extender'), $theme->get('AuthorURI')),
-            self::row(__('Child Theme', 'wpbean-menu-extender'), $parent ? sprintf('%s (%s %s)', __('Yes', 'wpbean-menu-extender'), $parent->get('Name'), $parent->get('Version')) : __('No', 'wpbean-menu-extender')),
-            self::row(__('Block (FSE) Theme', 'wpbean-menu-extender'), self::yes_no(function_exists('wp_is_block_theme') && wp_is_block_theme())),
-            self::row(__('Menu Locations', 'wpbean-menu-extender'), $locations ? implode("\n", $locations) : __('None registered', 'wpbean-menu-extender')),
+        return self::section('theme', __('Theme', 'wpb-accordion-menu-or-category'), [
+            self::row(__('Name', 'wpb-accordion-menu-or-category'), $theme->get('Name')),
+            self::row(__('Version', 'wpb-accordion-menu-or-category'), $theme->get('Version')),
+            self::row(__('Author URL', 'wpb-accordion-menu-or-category'), $theme->get('AuthorURI')),
+            self::row(__('Child Theme', 'wpb-accordion-menu-or-category'), $parent ? sprintf('%s (%s %s)', __('Yes', 'wpb-accordion-menu-or-category'), $parent->get('Name'), $parent->get('Version')) : __('No', 'wpb-accordion-menu-or-category')),
+            self::row(__('Block (FSE) Theme', 'wpb-accordion-menu-or-category'), self::yes_no(function_exists('wp_is_block_theme') && wp_is_block_theme())),
+            self::row(__('Menu Locations', 'wpb-accordion-menu-or-category'), $locations ? implode("\n", $locations) : __('None registered', 'wpb-accordion-menu-or-category')),
         ]);
     }
 
@@ -315,7 +315,7 @@ class WPBean_ME_System_Status
                 wp_strip_all_tags($data['Name']),
                 sprintf(
                     /* translators: 1: version, 2: author */
-                    __('v%1$s by %2$s', 'wpbean-menu-extender'),
+                    __('v%1$s by %2$s', 'wpb-accordion-menu-or-category'),
                     $data['Version'],
                     wp_strip_all_tags($data['AuthorName'] ?? $data['Author'])
                 )
@@ -327,10 +327,10 @@ class WPBean_ME_System_Status
         }
 
         foreach (array_keys(get_dropins()) as $dropin) {
-            $rows[] = self::row('[Drop-in] ' . $dropin, __('Installed', 'wpbean-menu-extender'));
+            $rows[] = self::row('[Drop-in] ' . $dropin, __('Installed', 'wpb-accordion-menu-or-category'));
         }
 
-        return self::section('plugins', __('Active Plugins', 'wpbean-menu-extender'), $rows);
+        return self::section('plugins', __('Active Plugins', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     private static function section_nav_menus(): array
@@ -341,18 +341,18 @@ class WPBean_ME_System_Status
         foreach ($menus as $menu) {
             $rows[] = self::row($menu->name . ' (#' . $menu->term_id . ')', sprintf(
                 /* translators: %d: item count */
-                _n('%d item', '%d items', (int) $menu->count, 'wpbean-menu-extender'),
+                _n('%d item', '%d items', (int) $menu->count, 'wpb-accordion-menu-or-category'),
                 (int) $menu->count
             ));
         }
 
-        $rows[] = self::row(__('Items with Icons', 'wpbean-menu-extender'), (string) self::count_meta('menu-item-icon'));
-        $rows[] = self::row(__('Items with Image Icons', 'wpbean-menu-extender'), (string) self::count_meta('menu-item-png-icon'));
-        $rows[] = self::row(__('Items with Conditions', 'wpbean-menu-extender'), (string) self::count_meta('_wpbean_me_item_conditions'));
-        $rows[] = self::row(__('Login/Logout Items', 'wpbean-menu-extender'), (string) self::count_meta('_wpbean_me_login_logout_type'));
-        $rows[] = self::row(__('Keep-Open Items', 'wpbean-menu-extender'), (string) self::count_meta('menu-item-keep-open'));
+        $rows[] = self::row(__('Items with Icons', 'wpb-accordion-menu-or-category'), (string) self::count_meta('menu-item-icon'));
+        $rows[] = self::row(__('Items with Image Icons', 'wpb-accordion-menu-or-category'), (string) self::count_meta('menu-item-png-icon'));
+        $rows[] = self::row(__('Items with Conditions', 'wpb-accordion-menu-or-category'), (string) self::count_meta('_wpbean_me_item_conditions'));
+        $rows[] = self::row(__('Login/Logout Items', 'wpb-accordion-menu-or-category'), (string) self::count_meta('_wpbean_me_login_logout_type'));
+        $rows[] = self::row(__('Keep-Open Items', 'wpb-accordion-menu-or-category'), (string) self::count_meta('menu-item-keep-open'));
 
-        return self::section('nav_menus', __('Navigation Menus', 'wpbean-menu-extender'), $rows);
+        return self::section('nav_menus', __('Navigation Menus', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     /**
@@ -393,7 +393,7 @@ class WPBean_ME_System_Status
         $rows = [];
         foreach ((array) $posts as $post) {
             $rows[] = self::row(
-                sprintf('%s #%d "%s" (%s)', $post->post_type, $post->ID, wp_strip_all_tags($post->post_title ?: __('(no title)', 'wpbean-menu-extender')), $post->post_status),
+                sprintf('%s #%d "%s" (%s)', $post->post_type, $post->ID, wp_strip_all_tags($post->post_title ?: __('(no title)', 'wpb-accordion-menu-or-category')), $post->post_status),
                 implode("\n", self::extract_usages($post->post_content, $needles))
             );
         }
@@ -417,14 +417,14 @@ class WPBean_ME_System_Status
         }
 
         $sidebars = get_option('sidebars_widgets', []);
-        $rows[]   = self::row(__('Widgets', 'wpbean-menu-extender'), $widget_hits ? implode("\n", $widget_hits) : __('None', 'wpbean-menu-extender'));
-        $rows[]   = self::row(__('Sidebars', 'wpbean-menu-extender'), (string) count(array_diff(array_keys((array) $sidebars), ['wp_inactive_widgets', 'array_version'])));
+        $rows[]   = self::row(__('Widgets', 'wpb-accordion-menu-or-category'), $widget_hits ? implode("\n", $widget_hits) : __('None', 'wpb-accordion-menu-or-category'));
+        $rows[]   = self::row(__('Sidebars', 'wpb-accordion-menu-or-category'), (string) count(array_diff(array_keys((array) $sidebars), ['wp_inactive_widgets', 'array_version'])));
 
         if (count($rows) === 2 && empty($posts)) {
-            array_unshift($rows, self::row(__('Posts / Pages', 'wpbean-menu-extender'), __('No shortcode or block usage found in content.', 'wpbean-menu-extender')));
+            array_unshift($rows, self::row(__('Posts / Pages', 'wpb-accordion-menu-or-category'), __('No shortcode or block usage found in content.', 'wpb-accordion-menu-or-category')));
         }
 
-        return self::section('usage', __('Shortcode & Block Usage', 'wpbean-menu-extender'), $rows);
+        return self::section('usage', __('Shortcode & Block Usage', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     private static function section_feature_settings(): array
@@ -445,11 +445,11 @@ class WPBean_ME_System_Status
         foreach ($options as $option) {
             $value = get_option($option, null);
             $rows[] = null === $value || '' === $value || [] === $value
-                ? self::row($option, __('Not saved (defaults)', 'wpbean-menu-extender'))
+                ? self::row($option, __('Not saved (defaults)', 'wpb-accordion-menu-or-category'))
                 : self::json_row($option, $value);
         }
 
-        return self::section('settings', __('Settings', 'wpbean-menu-extender'), $rows);
+        return self::section('settings', __('Settings', 'wpb-accordion-menu-or-category'), $rows);
     }
 
     /**
@@ -462,14 +462,14 @@ class WPBean_ME_System_Status
 
         $table = self::table($suffix);
         if (! self::table_exists($table)) {
-            return self::section($id, $title, [self::row(__('Status', 'wpbean-menu-extender'), __('Table not created', 'wpbean-menu-extender'))]);
+            return self::section($id, $title, [self::row(__('Status', 'wpb-accordion-menu-or-category'), __('Table not created', 'wpb-accordion-menu-or-category'))]);
         }
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,PluginCheck.Security.DirectDB.UnescapedDBParameter -- read-only diagnostic, table name is our own constant
         $records = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$table} ORDER BY id ASC LIMIT %d", self::ROW_LIMIT), ARRAY_A);
 
         if (empty($records)) {
-            return self::section($id, $title, [self::row(__('Records', 'wpbean-menu-extender'), __('None', 'wpbean-menu-extender'))]);
+            return self::section($id, $title, [self::row(__('Records', 'wpb-accordion-menu-or-category'), __('None', 'wpb-accordion-menu-or-category'))]);
         }
 
         $rows = [];
@@ -477,7 +477,7 @@ class WPBean_ME_System_Status
             $config = json_decode((string) ($record['config'] ?? ''), true);
             $config = is_array($config) ? $config : [];
             $name   = trim((string) ($record['title'] ?? ''));
-            $label  = sprintf('#%d %s', $record['id'], '' !== $name ? $name : __('(untitled)', 'wpbean-menu-extender'));
+            $label  = sprintf('#%d %s', $record['id'], '' !== $name ? $name : __('(untitled)', 'wpb-accordion-menu-or-category'));
             $meta   = array_filter([
                 'status'  => $record['status'] ?? '',
                 'summary' => call_user_func($summarize, $config, $record),
@@ -610,7 +610,7 @@ class WPBean_ME_System_Status
                 }
             }
         }
-        return $found ? implode("\n", $found) : __('None', 'wpbean-menu-extender');
+        return $found ? implode("\n", $found) : __('None', 'wpb-accordion-menu-or-category');
     }
 
     private static function table(string $suffix): string
@@ -645,7 +645,7 @@ class WPBean_ME_System_Status
 
     private static function yes_no(bool $value): string
     {
-        return $value ? __('Yes', 'wpbean-menu-extender') : __('No', 'wpbean-menu-extender');
+        return $value ? __('Yes', 'wpb-accordion-menu-or-category') : __('No', 'wpb-accordion-menu-or-category');
     }
 
     private static function to_bytes(string $size): int

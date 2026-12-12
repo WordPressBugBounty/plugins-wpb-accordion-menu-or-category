@@ -61,7 +61,7 @@
 		registerBlockType(name, {
 			apiVersion: 2,
 			title: opts.title,
-			description: __('Block from the old WPB Accordion Menu or Category plugin. It keeps working; convert it to the new block any time.', 'wpbean-menu-extender'),
+			description: __('Block from the old WPB Accordion Menu or Category plugin. It keeps working; convert it to the new block any time.', 'wpb-accordion-menu-or-category'),
 			category: 'widgets',
 			icon: 'list-view',
 			attributes: attributes,
@@ -105,12 +105,12 @@
 						{ style: { margin: '6px 0 10px' } },
 						resolved.id
 							? (title ? title + ' ' : '') + '(#' + resolved.id + ')'
-							: __('No accordion selected.', 'wpbean-menu-extender')
+							: __('No accordion selected.', 'wpb-accordion-menu-or-category')
 					),
 					el(
 						'p',
 						{ style: { margin: '0 0 10px', color: '#50575e' } },
-						__('This block was added with the old WPB Accordion Menu or Category plugin and still works on your site.', 'wpbean-menu-extender')
+						__('This block was added with the old WPB Accordion Menu or Category plugin and still works on your site.', 'wpb-accordion-menu-or-category')
 					),
 					canConvert &&
 						el(
@@ -123,7 +123,7 @@
 										.replaceBlocks(props.clientId, createBlock(opts.newBlock, { accordionId: parseInt(resolved.id, 10) || 0 }));
 								},
 							},
-							__('Convert to the new block', 'wpbean-menu-extender')
+							__('Convert to the new block', 'wpb-accordion-menu-or-category')
 						)
 				);
 			},
@@ -137,14 +137,14 @@
 	}
 
 	makeLegacyBlock('wpb-accordion-menu-or-category-pro/wpb-wmca-shortcode-selector', {
-		title: __('WPB Accordion (Legacy)', 'wpbean-menu-extender'),
+		title: __('WPB Accordion (Legacy)', 'wpb-accordion-menu-or-category'),
 		shortcode: 'wpb_wmca_accordion_pro',
 		listGlobal: 'wpbwmca',
 		newBlock: NEW_ACCORDION_BLOCK,
 	});
 
 	makeLegacyBlock('wpb-accordion-menu-or-category-pro/wpb-wmca-offcanvas-trigger-shortcode-selector', {
-		title: __('WPB Off-Canvas Trigger (Legacy)', 'wpbean-menu-extender'),
+		title: __('WPB Off-Canvas Trigger (Legacy)', 'wpb-accordion-menu-or-category'),
 		shortcode: 'wpb_wmca_offcanvas_button',
 		listGlobal: 'wpbwmcaoffcanvastrigger',
 		newBlock: NEW_OFFCANVAS_BLOCK,

@@ -18,8 +18,11 @@
         "includes",
         "languages",
         "vendor",
-        "wpbean-menu-extender.php",
-        "readme.txt"
+        "main.php",
+        "readme.txt",
+        "!**/*.map",
+        "!**/.DS_Store",
+        "!includes/admin/assets/build/accordion-menu"
     ],
     "devDependencies": {
         "@wordpress/scripts": "^30.6.0",

@@ -26,12 +26,12 @@ class WPBean_ME_Svg_Sanitizer
         $svg = trim($svg);
 
         if ($svg === '') {
-            return new WP_Error('wpbean_me_svg_empty', __('The SVG file is empty.', 'wpbean-menu-extender'));
+            return new WP_Error('wpbean_me_svg_empty', __('The SVG file is empty.', 'wpb-accordion-menu-or-category'));
         }
 
         // Icons never need a DTD; refusing one blocks entity-expansion (XXE / "billion laughs") payloads outright.
         if (preg_match('/<!(DOCTYPE|ENTITY)/i', $svg)) {
-            return new WP_Error('wpbean_me_svg_invalid', __('This does not look like a valid SVG file.', 'wpbean-menu-extender'));
+            return new WP_Error('wpbean_me_svg_invalid', __('This does not look like a valid SVG file.', 'wpb-accordion-menu-or-category'));
         }
 
         if (PHP_VERSION_ID < 80000 && function_exists('libxml_disable_entity_loader')) {
@@ -45,7 +45,7 @@ class WPBean_ME_Svg_Sanitizer
         libxml_use_internal_errors($previous_state);
 
         if (! $loaded || ! $dom->documentElement || strtolower($dom->documentElement->localName) !== 'svg') {
-            return new WP_Error('wpbean_me_svg_invalid', __('This does not look like a valid SVG file.', 'wpbean-menu-extender'));
+            return new WP_Error('wpbean_me_svg_invalid', __('This does not look like a valid SVG file.', 'wpb-accordion-menu-or-category'));
         }
 
         self::strip_attributes($dom->documentElement);

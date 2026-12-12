@@ -76,14 +76,14 @@ class WPBean_ME_REST_Menu_Duplicator_Controller extends WP_REST_Controller
         $menu    = wp_get_nav_menu_object($menu_id);
 
         if (! $menu) {
-            return new WP_Error('invalid_menu', __('That menu could not be found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('invalid_menu', __('That menu could not be found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $requested_name = trim((string) $request->get_param('name'));
         $base_name      = '' !== $requested_name
             ? $requested_name
             /* translators: %s: original menu name */
-            : sprintf(__('%s (Copy)', 'wpbean-menu-extender'), $menu->name);
+            : sprintf(__('%s (Copy)', 'wpb-accordion-menu-or-category'), $menu->name);
 
         $final_name = $this->unique_menu_name($base_name);
 
@@ -166,12 +166,12 @@ class WPBean_ME_REST_Menu_Duplicator_Controller extends WP_REST_Controller
         $item    = get_post($item_id);
 
         if (! $item || 'nav_menu_item' !== $item->post_type) {
-            return new WP_Error('invalid_item', __('That menu item could not be found.', 'wpbean-menu-extender'), ['status' => 404]);
+            return new WP_Error('invalid_item', __('That menu item could not be found.', 'wpb-accordion-menu-or-category'), ['status' => 404]);
         }
 
         $menu_terms = wp_get_object_terms($item_id, 'nav_menu');
         if (is_wp_error($menu_terms) || empty($menu_terms)) {
-            return new WP_Error('item_has_no_menu', __('That menu item is not attached to a menu.', 'wpbean-menu-extender'), ['status' => 400]);
+            return new WP_Error('item_has_no_menu', __('That menu item is not attached to a menu.', 'wpb-accordion-menu-or-category'), ['status' => 400]);
         }
 
         $menu_id = (int) $menu_terms[0]->term_id;
@@ -191,7 +191,7 @@ class WPBean_ME_REST_Menu_Duplicator_Controller extends WP_REST_Controller
             }
         }
 
-        $title_suffix = ' ' . __('(Copy)', 'wpbean-menu-extender');
+        $title_suffix = ' ' . __('(Copy)', 'wpb-accordion-menu-or-category');
         $new_item_id  = $this->create_duplicate_item(
             $menu_id,
             $setup,
@@ -213,7 +213,7 @@ class WPBean_ME_REST_Menu_Duplicator_Controller extends WP_REST_Controller
 
         $new_post  = get_post($new_item_id);
         $menu_item = wp_setup_nav_menu_item($new_post);
-        $menu_item->title = '' === $menu_item->title ? __('Menu Item', 'wpbean-menu-extender') : $menu_item->title;
+        $menu_item->title = '' === $menu_item->title ? __('Menu Item', 'wpb-accordion-menu-or-category') : $menu_item->title;
         $menu_item->label = $menu_item->title;
 
         /** This filter is documented in wp-admin/includes/nav-menu.php */
