@@ -253,6 +253,12 @@ if (! function_exists('wpbean_me_get_menu_icons_display_settings')) {
             'hide_label'     => false,
         );
 
+        // Every display option is Pro-only: a free licence renders with the
+        // defaults (saved values stay in the DB and apply again on Pro).
+        if (! wpbean_me_is_pro()) {
+            return $defaults;
+        }
+
         $opts = get_option('wpbean_me_menu_icons_settings', array());
 
         return is_array($opts) ? wp_parse_args($opts, $defaults) : $defaults;
@@ -276,6 +282,12 @@ if (! function_exists('wpbean_me_get_categories_icon_display_settings')) {
             'vertical_align' => 'middle',
             'hide_label'     => false,
         );
+
+        // Every display option is Pro-only: a free licence renders with the
+        // defaults (saved values stay in the DB and apply again on Pro).
+        if (! wpbean_me_is_pro()) {
+            return $defaults;
+        }
 
         $opts = get_option('wpbean_me_categories_icon_settings', array());
 

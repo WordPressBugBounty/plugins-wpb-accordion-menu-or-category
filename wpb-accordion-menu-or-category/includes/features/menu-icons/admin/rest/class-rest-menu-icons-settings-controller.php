@@ -29,6 +29,23 @@ class WPBean_ME_REST_Menu_Icons_Settings_Controller extends WP_REST_Controller
         'hide_label'     => false,
     ];
 
+    /**
+     * Every field in the Menu Icons Settings modal — the Icon Display Mode and its
+     * display options. On a free licence a save keeps their stored values
+     * (so they apply again once Pro is active) and
+     * wpbean_me_get_*_display_settings() renders with the defaults.
+     */
+    private const PRO_ONLY_KEYS = [
+        'display_mode',
+        'position',
+        'size',
+        'size_unit',
+        'gap',
+        'gap_unit',
+        'vertical_align',
+        'hide_label',
+    ];
+
     public function register_routes()
     {
         register_rest_route($this->namespace, '/' . $this->rest_base, [
@@ -75,7 +92,16 @@ class WPBean_ME_REST_Menu_Icons_Settings_Controller extends WP_REST_Controller
             );
         }
 
-        update_option(self::OPTION_KEY, $this->sanitize($body), false);
+        $clean = $this->sanitize($body);
+
+        if (! wpbean_me_is_pro()) {
+            $current = $this->get_settings()->get_data();
+            foreach (self::PRO_ONLY_KEYS as $key) {
+                $clean[$key] = $current[$key];
+            }
+        }
+
+        update_option(self::OPTION_KEY, $clean, false);
 
         return $this->get_settings();
     }

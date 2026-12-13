@@ -156,7 +156,7 @@ class WPBean_ME_Taxonomy_Icon_Fields
             array(
                 'restUrl'    => esc_url_raw(rest_url('wpbean-menu-extender/v1/term-icon/svg')),
                 'nonce'      => wp_create_nonce('wp_rest'),
-                'is_premium' => wpbean_me_fs()->is_paying_or_trial(),
+                'is_premium' => wpbean_me_is_pro(),
                 'upgradeUrl' => 'https://wpbean.com/wpbean-menu-extender/?utm_content=WPB+Menu+Extender&utm_campaign=adminlink&utm_medium=svg-icon-editor&utm_source=FreeVersion',
             )
         );

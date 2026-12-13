@@ -4,7 +4,7 @@ Tags: accordion menu, sticky menu, conditional menus, menu icons, mobile-menu
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.0.1
+Stable tag: 5.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,11 +53,13 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 
 **Menu Cart for WooCommerce:** Add a WooCommerce menu cart to your header or mobile menu, with a cart icon and live item count. Requires WooCommerce. Pro adds extra skins, styling, dropdown cart preview, live updates, custom icon and text.
 
-**Menu Icons and Categories Icon (Pro):** Add font icons, SVGs or images to menu items and icons or images to taxonomy terms, including WooCommerce product categories.
+**Menu Icons and Categories Icon:** Add font icons, SVG icons or images to menu items and taxonomy terms, including WooCommerce product categories. Choose which taxonomies get an icon picker. Icons are added to menus and category lists automatically. Pro adds the SVG icon editor (recolor and resize), icon display settings (automatic or manual display, position, size, gap, vertical alignment and icon-only labels).
 
 **Menu Duplicator:** Duplicate a complete WordPress menu or an individual menu item from **Appearance → Menus**.
 
 **Bulk Custom Links:** Add multiple links at once, one per line in `Label | URL` format. Start a line with `-` to make it a sub-item.
+
+Rewrite these feature details, and include the "mega menu" keyword here. This import/export feature can be used an existing menu menu with all the menu custom meta data.
 
 **Import Export Menu:** Move menus between sites with menu import and export. Export menus, import them on another site, preview changes, create manual backups, restore backups and undo imports. Pro adds automatic backups before menu deletion, image-icon transfer, other plugins' menu item data, Conditional Menus rule transfer and old-domain URL replacement.
 
@@ -65,9 +67,9 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 
 = Free and Pro =
 
-Free features include Accordion Menu, Conditional Menus, Sticky Menu, Floating Menu, Login Logout Menu, Menu Cart, Menu Duplicator, Bulk Custom Links, Import Export Menu and Taxonomy Order, with their available free options.
+Free features include Accordion Menu, Conditional Menus, Sticky Menu, Floating Menu, Menu Icons, Categories Icon, Login Logout Menu, Menu Cart, Menu Duplicator, Bulk Custom Links, Import Export Menu and Taxonomy Order, with their available free options.
 
-Pro adds Menu Icons, Categories Icon and the additional Accordion Menu, Sticky Menu, Floating Menu, Login Logout Menu, Menu Cart and Import Export Menu options described above. A Pro licence is not required to use the free features.
+Pro adds the additional Accordion Menu, Sticky Menu, Floating Menu, Menu Icons, Categories Icon, Login Logout Menu, Menu Cart and Import Export Menu options described above. A Pro licence is not required to use the free features.
 
 = From WPB Accordion Menu to WPBean Menu Extender =
 
@@ -110,7 +112,7 @@ See the [WPBean Menu Extender documentation](https://docs.wpbean.com/docs/wpbean
 A WordPress menu plugin for accordion menus, conditional menus, sticky and floating navigation, login/logout links, WooCommerce cart integration and menu management. It was previously named WPB Accordion Menu.
 
 = Is the plugin free? =
-Yes. Free features are included; Pro is optional and adds menu/category icons and advanced options.
+Yes. Free features are included; Pro is optional and adds advanced options.
 
 = Can I create a WooCommerce category accordion or collapsible sidebar? =
 Yes. Accordion Menu displays WooCommerce product categories, custom taxonomies, WordPress menus or hierarchical posts in a collapsible, multi-level layout. Place it in a sidebar or use it as a vertical menu.
@@ -134,7 +136,7 @@ Yes. Sticky Menu targets an element with a CSS selector. Floating Menu adds a fl
 Yes. Login Logout Menu adds Log In, Log Out, Register and Profile links in **Appearance → Menus**. Each link shows or hides based on whether the visitor is logged in.
 
 = Can I add icons to menu items or product categories? =
-Yes, with Pro. Menu Icons adds icons to menu items; Categories Icon adds icons or images to taxonomy terms, including product categories.
+Yes, for free. Menu Icons adds font icons, SVG icons or images to menu items; Categories Icon adds them to taxonomy terms, including product categories. Pro adds the SVG icon editor and icon display settings such as position, size and gap.
 
 = Does Menu Cart require WooCommerce? =
 Yes. It displays a cart icon with a live item count in a menu.
@@ -182,6 +184,10 @@ The plugin makes no other external requests.
 
 == Changelog ==
 
+= 5.0.2 =
+* Improved: Menu Icons and Categories Icon are now free. Add font icons, SVG icons or images to menu items and taxonomy terms, and choose which taxonomies get an icon picker.
+* Pro: SVG icon editor (recolor and resize) and icon display settings (display mode, position, size, gap, vertical alignment and icon-only labels). Saved Pro settings are kept and apply again when Pro is active.
+
 = 5.0.1 =
 * Fixed: Plugin deactivated after upgrading because the main plugin file was renamed. The main file is main.php again.
 
@@ -195,6 +201,9 @@ The plugin makes no other external requests.
 * Improved: Icon fonts load only when used.
 
 == Upgrade Notice ==
+
+= 5.0.2 =
+Menu Icons and Categories Icon are now available in the free version.
 
 = 5.0.1 =
 Fixes the plugin being deactivated after updating. Update recommended.

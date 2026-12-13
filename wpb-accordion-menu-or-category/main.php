@@ -3,7 +3,7 @@
 /**
  * Plugin Name: WPBean Menu Extender
  * Description: A powerful tool for extending and customizing WordPress menus with advanced features and options.
- * Version: 5.0.1
+ * Version: 5.0.2
  * Author: WPBean
  * Author URI: https://wpbean.com
  * Text Domain: wpb-accordion-menu-or-category
@@ -43,7 +43,7 @@ if (function_exists('wpbean_me_fs')) {
              *
              * @var string
              */
-            const version = '5.0.1';
+            const version = '5.0.2';
 
             /**
              * Class construcotr

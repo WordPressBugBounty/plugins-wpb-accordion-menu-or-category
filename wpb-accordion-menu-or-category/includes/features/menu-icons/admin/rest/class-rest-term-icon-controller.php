@@ -40,6 +40,12 @@ class WPBean_ME_REST_Term_Icon_Controller extends WP_REST_Controller
 
     public function save_svg(WP_REST_Request $request)
     {
+        // Editing (recolor/resize) an SVG icon is Pro-only; free users can
+        // still upload and use an SVG icon as is.
+        if (! wpbean_me_is_pro()) {
+            return new WP_Error('wpbean_me_pro_only', __('Editing SVG icons is available in the Pro version.', 'wpb-accordion-menu-or-category'), array('status' => 403));
+        }
+
         $svg      = (string) $request->get_param('svg');
         $filename = sanitize_file_name((string) $request->get_param('filename'));
 
