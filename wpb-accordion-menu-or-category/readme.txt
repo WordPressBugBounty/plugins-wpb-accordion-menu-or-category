@@ -4,7 +4,7 @@ Tags: accordion menu, sticky menu, conditional menus, menu icons, mobile-menu
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.0.2
+Stable tag: 5.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,11 +43,11 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 * Gutenberg blocks for Accordion Menu, Hamburger Button and Off-Canvas Button, plus a classic widget and shortcodes.
 * Pro adds taxonomy filtering, animation speed and open on hover, indicator icons, custom colors, typography and spacing, hamburger button styling, off-canvas header, close icon, custom content and trigger button styling, Show More / Less height limit, content before/after the accordion and global accordion settings.
 
-**Conditional Menus:** Show different menus in a theme location by page, user role, login status, device or schedule. Manage rules in **Appearance → Menus → Manage Locations**.
+**Conditional Menus:** Display different navigation menus in the same theme menu location based on the current page, post type, user role, login status, device, WooCommerce page, or date and time schedule. Create flexible **Menu Visibility Control** rules to show the right navigation menu to the right visitors. For example, display a members-only menu to logged-in users, a shop menu on WooCommerce pages, or a different menu for mobile visitors. Set multiple conditions using **All** or **Any** matching rules and arrange their priority to control which menu appears first. Manage everything directly from **Appearance → Menus → Manage Locations**, without requiring a separate settings page. Similar to **Nav Menu Roles**, it also includes Pro-level item visibility controls, allowing you to show or hide individual menu items based on visitor conditions.
 
-**Sticky Menu:** Keep a menu, header, sidebar, accordion or other element visible while scrolling. Target it with a CSS selector. Pro adds device targeting, opacity, scroll range, screen-width limits, push-up and reveal effects, styles, custom classes and include/exclude conditions.
+**Sticky Menu:** Keep any menu or page element visible while scrolling, including Sticky Header, Sticky Sidebar, Sticky Icons, Sticky Button, accordion menus and other custom elements. Simply target the element using a CSS selector to make it sticky. Pro adds device targeting, opacity controls, scroll range settings, screen-width limits, push-up and reveal effects, custom styles, CSS classes, and include/exclude display conditions.
 
-**Floating Menu:** Add a floating menu (float menu) of action buttons that stays on screen while visitors scroll. Build it from an existing menu or custom buttons with icons, links and colors. Pro adds device visibility, test mode, triggers, animations, scroll/display conditions, scheduling and the Sidebar skin.
+**Floating Menu:** Create a customizable floating menu (float menu) with action buttons that stay visible on the screen while visitors scroll. Use an existing WordPress menu or create custom floating buttons with icons, links and colors. Build a Floating Chat Button, Floating Contact Button, floating cart or other floating buttons to improve accessibility and user engagement. Pro adds device visibility controls, test mode, display triggers, animations, scroll and display conditions, scheduling options and the Sidebar skin.
 
 **Login Logout Menu:** Add a Login Logout Menu to any WordPress menu with Log In, Log Out, Log In | Log Out, Register and Profile links that adapt to visitor login status. Pro adds redirects, a custom account page and CSS classes per link.
 
@@ -184,6 +184,9 @@ The plugin makes no other external requests.
 
 == Changelog ==
 
+= 5.0.3 =
+* Fixed: Sites updating from WPB Accordion Menu or Category no longer get the opt-in screen, which blocked the plugin's admin pages until someone answered it. The opt-in is skipped automatically, so automatic updates work out of the box. New installs still see it.
+
 = 5.0.2 =
 * Improved: Menu Icons and Categories Icon are now free. Add font icons, SVG icons or images to menu items and taxonomy terms, and choose which taxonomies get an icon picker.
 * Pro: SVG icon editor (recolor and resize) and icon display settings (display mode, position, size, gap, vertical alignment and icon-only labels). Saved Pro settings are kept and apply again when Pro is active.
@@ -201,6 +204,9 @@ The plugin makes no other external requests.
 * Improved: Icon fonts load only when used.
 
 == Upgrade Notice ==
+
+= 5.0.3 =
+Updating from WPB Accordion Menu or Category no longer stops at the opt-in screen. Update recommended.
 
 = 5.0.2 =
 Menu Icons and Categories Icon are now available in the free version.
