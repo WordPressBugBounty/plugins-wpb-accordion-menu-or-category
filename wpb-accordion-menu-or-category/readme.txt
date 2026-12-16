@@ -4,7 +4,7 @@ Tags: accordion menu, sticky menu, conditional menus, menu icons, mobile-menu
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.0.3
+Stable tag: 5.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -184,6 +184,9 @@ The plugin makes no other external requests.
 
 == Changelog ==
 
+= 5.0.4 =
+* Fixed: Category counts in the Transparent skin line up in one column again, whether or not the item has sub-categories.
+
 = 5.0.3 =
 * Fixed: Sites updating from WPB Accordion Menu or Category no longer get the opt-in screen, which blocked the plugin's admin pages until someone answered it. The opt-in is skipped automatically, so automatic updates work out of the box. New installs still see it.
 
@@ -204,6 +207,9 @@ The plugin makes no other external requests.
 * Improved: Icon fonts load only when used.
 
 == Upgrade Notice ==
+
+= 5.0.4 =
+Aligns category counts in the Transparent skin.
 
 = 5.0.3 =
 Updating from WPB Accordion Menu or Category no longer stops at the opt-in screen. Update recommended.

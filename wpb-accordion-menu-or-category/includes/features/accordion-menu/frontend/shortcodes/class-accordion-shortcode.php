@@ -99,7 +99,7 @@ class WPBean_ME_Accordions_ShortCode
 
 		// Accordion → Indicator Icon.
 		'indicatorIconType'            => null,
-		'indicatorIcon'                => 'chevron',
+		'indicatorIcon'                => 'plus-bold',
 		'indicatorRotate'              => 45,
 		'indicatorPosition'            => null,
 		'indicatorIconSize'            => 14,
@@ -360,7 +360,7 @@ class WPBean_ME_Accordions_ShortCode
 			'hoverTrigger'  => (bool) ($config['hoverTrigger'] ?? false),
 			'triggerDelay'  => (int) ($config['hoverTriggerDelay'] ?? 300) ?: 300,
 			'hoverCloseOnLeave' => (bool) ($config['hoverCloseOnLeave'] ?? true),
-			'indicatorIcon' => wpbean_me_get_indicator_icon_html($config['indicatorIcon'] ?? 'chevron'),
+			'indicatorIcon' => wpbean_me_get_indicator_icon_html($config['indicatorIcon'] ?? 'plus-bold'),
 			'keyboardA11y'  => $keyboard_a11y,
 			'openMode'      => $open_mode,
 			'clickEffect'   => '1' === $click_effect,
