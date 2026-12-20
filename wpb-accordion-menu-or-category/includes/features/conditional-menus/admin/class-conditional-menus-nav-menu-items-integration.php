@@ -8,12 +8,13 @@ if (! defined('ABSPATH')) exit;
  * inside a menu item's row (see Walker_Nav_Menu_Edit::start_el() in core),
  * so the React app mounted here does its own DOM work — it watches
  * #menu-to-edit for menu items (present on load and appended via the
- * "Add to Menu" ajax action) and injects a hover-reveal trigger button plus
- * a "has conditions" badge into each one. See
- * src/features/conditional-menus/admin/navMenuItems/App.jsx.
+ * "Add to Menu" ajax action) and injects a "Visibility Conditions" card into
+ * each item's settings, plus a conditions pill and a hover-reveal shortcut
+ * into its header. See src/features/conditional-menus/admin/navMenuItems/App.jsx.
  *
- * Pro-gated: this entire integration (enqueue + REST permission) is a no-op
- * on non-premium sites — see is_available().
+ * Pro: free sites get the same card, locked with an upgrade link (no pill,
+ * no shortcut, no saved conditions sent); the REST route itself is gated in
+ * WPBean_ME_REST_Menu_Item_Conditions_Controller::permissions_check().
  */
 class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
 {
@@ -21,24 +22,11 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
     {
         add_action('admin_enqueue_scripts', [$this, 'maybe_enqueue']);
         add_action('admin_footer', [$this, 'maybe_print_mount_point']);
-        add_action('admin_notices', [$this, 'maybe_render_pro_notice']);
     }
 
     private function is_available(): bool
     {
         return function_exists('wpbean_me_fs') && wpbean_me_fs()->is_paying_or_trial();
-    }
-
-    /**
-     * Whether the free-version upsell notice below should render. Normally
-     * that's just "not a paying/trial site", but WPBean_ME_Admin_Notices::DEBUG_MODE
-     * also forces it on (in addition to the real Pro UI, which keeps mounting
-     * as normal) so it can be previewed on a Pro/trial test site too.
-     */
-    private function should_show_pro_notice(): bool
-    {
-        return $this->is_edit_menus_screen()
-            && (WPBean_ME_Admin_Notices::DEBUG_MODE || ! $this->is_available());
     }
 
     /**
@@ -58,16 +46,6 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
             return;
         }
 
-        if ($this->should_show_pro_notice()) {
-            WPBean_ME_Admin_Notices::enqueue_notice_assets();
-        }
-
-        if (! $this->is_available()) {
-            // Free version: no per-item conditions UI to mount, just the
-            // upsell notice above — reuse the shared notice styles.
-            return;
-        }
-
         $build_path = WPBean_ME_PATH . '/includes/features/conditional-menus/admin/assets/build/';
         $build_url  = WPBean_ME_URL . '/includes/features/conditional-menus/admin/assets/build/';
         $asset_file = $build_path . 'navMenuItems.asset.php';
@@ -76,8 +54,9 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
             return;
         }
 
-        $asset  = include $asset_file;
-        $handle = 'wpbean-me-conditionalMenuItems';
+        $asset      = include $asset_file;
+        $handle     = 'wpbean-me-conditionalMenuItems';
+        $is_premium = $this->is_available();
 
         wp_enqueue_script(
             $handle,
@@ -94,8 +73,9 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
             'postTypes'          => WPBean_ME_Conditional_Menu_Admin_Options::post_types(),
             'userRoles'          => WPBean_ME_Conditional_Menu_Admin_Options::user_roles(),
             'wooCommerceActive'  => WPBean_ME_Conditional_Menu_Admin_Options::woocommerce_active(),
-            'is_premium'         => true,
-            'menuItemConditions' => $this->get_all_item_conditions(),
+            'is_premium'         => $is_premium,
+            'upgradeUrl'         => 'https://wpbean.com/wpbean-menu-extender/?utm_content=WPB+Menu+Extender&utm_campaign=conditional-menu-items&utm_medium=nav-menus-item-panel&utm_source=FreeVersion',
+            'menuItemConditions' => $is_premium ? $this->get_all_item_conditions() : [],
         ]);
 
         wp_set_script_translations($handle, 'wpb-accordion-menu-or-category', WPBean_ME_PATH . '/languages');
@@ -115,7 +95,7 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
 
     public function maybe_print_mount_point(): void
     {
-        if (! $this->is_edit_menus_screen() || ! $this->is_available()) {
+        if (! $this->is_edit_menus_screen()) {
             return;
         }
 
@@ -125,38 +105,6 @@ class WPBean_ME_Conditional_Menus_Nav_Menu_Items_Integration
         }
 
         echo '<div id="wpbean-me-conditional-menu-items-root"></div>';
-    }
-
-    /**
-     * Free-version upsell: item-level conditions are entirely Pro (see
-     * is_available()), so free sites get no UI from this integration today —
-     * show a notice pointing at the capability instead.
-     */
-    public function maybe_render_pro_notice(): void
-    {
-        if (! $this->should_show_pro_notice()) {
-            return;
-        }
-
-        $screen = get_current_screen();
-        if (! $screen || 'nav-menus' !== $screen->id) {
-            return;
-        }
-
-        $upgrade_url = 'https://wpbean.com/wpbean-menu-extender/?utm_content=WPB+Menu+Extender&utm_campaign=conditional-menu-items&utm_medium=nav-menus-notice&utm_source=FreeVersion';
-        ?>
-        <div class="notice notice-info is-dismissible wpbean-me-notice wpbean-me-conditional-items-notice">
-            <div class="wpbean-me-notice__body">
-                <p class="wpbean-me-notice__title"><?php esc_html_e('Conditional Menus Pro: control every menu item individually', 'wpb-accordion-menu-or-category'); ?></p>
-                <p><?php esc_html_e('Go further than whole-menu conditions — Pro lets you set conditions (page, user role, login status, device, or schedule) on each individual menu item, right here on this screen.', 'wpb-accordion-menu-or-category'); ?></p>
-                <p class="wpbean-me-notice__actions">
-                    <a href="<?php echo esc_url($upgrade_url); ?>" class="button button-primary" target="_blank" rel="noopener noreferrer">
-                        <?php esc_html_e('Upgrade to Pro', 'wpb-accordion-menu-or-category'); ?>
-                    </a>
-                </p>
-            </div>
-        </div>
-        <?php
     }
 
     /**

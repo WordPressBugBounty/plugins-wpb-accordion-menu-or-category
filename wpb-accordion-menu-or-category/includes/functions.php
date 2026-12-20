@@ -381,21 +381,40 @@ if (! function_exists('wpbean_me_get_menu_item_icon_html')) {
             return '';
         }
 
-        $icon_type = wpbean_me_resolve_menu_item_icon_type($item_id);
+        return wpbean_me_build_icon_html(
+            wpbean_me_resolve_menu_item_icon_type($item_id),
+            (string) get_post_meta($item_id, 'menu-item-icon', true),
+            absint(get_post_meta($item_id, 'menu-item-png-icon', true))
+        );
+    }
+}
 
+if (! function_exists('wpbean_me_build_icon_html')) {
+    /**
+     * Icon markup for an already-resolved icon type: an `<i>` for a font
+     * class (enqueuing the font it needs) or an `<img>` for a PNG/SVG
+     * attachment. Returns '' when the chosen type has no value. Shared by
+     * classic menu items (post meta) and Navigation block items (block
+     * attributes) so both render identical markup.
+     *
+     * @param string $icon_type     'font' or 'png'.
+     * @param string $font          Icon font class(es).
+     * @param int    $attachment_id PNG/SVG attachment ID.
+     */
+    function wpbean_me_build_icon_html(string $icon_type, string $font, int $attachment_id): string
+    {
         if ('font' === $icon_type) {
-            $font = get_post_meta($item_id, 'menu-item-icon', true);
-            if (! $font) {
+            if ('' === $font) {
                 return '';
             }
-            wpbean_me_enqueue_icon_font_for_class((string) $font);
+            wpbean_me_enqueue_icon_font_for_class($font);
             return '<i class="' . esc_attr($font) . '" aria-hidden="true"></i>';
         }
 
-        if ('png' === $icon_type) {
-            $attachment_id = absint(get_post_meta($item_id, 'menu-item-png-icon', true));
-            return $attachment_id
-                ? '<img src="' . esc_url(wp_get_attachment_thumb_url($attachment_id)) . '" alt="" style="width:1em;height:1em;vertical-align:text-bottom;display:inline-block;" />'
+        if ('png' === $icon_type && $attachment_id) {
+            $url = wp_get_attachment_thumb_url($attachment_id);
+            return $url
+                ? '<img src="' . esc_url($url) . '" alt="" style="width:1em;height:1em;vertical-align:text-bottom;display:inline-block;" />'
                 : '';
         }
 

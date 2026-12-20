@@ -184,10 +184,9 @@ class WPBean_ME_REST_Conditional_Menus_Controller extends WP_REST_Controller
         }
 
         if (! $partial || array_key_exists('status', $body)) {
-            // Default 'publish', not 'draft': the only admin UI for this
-            // feature (Manage Locations) saves every change live and has no
-            // concept of drafts, so a rule created without an explicit
-            // status here would otherwise be silently invisible to
+            // Default 'publish', not 'draft': a rule created without an
+            // explicit status should go live. 'draft' = paused (the
+            // Conditional Menus tab's Active switch); drafts are skipped by
             // WPBean_ME_Conditional_Menus_Repository::get_active_rules().
             $fields['status'] = sanitize_key($body['status'] ?? 'publish');
         }

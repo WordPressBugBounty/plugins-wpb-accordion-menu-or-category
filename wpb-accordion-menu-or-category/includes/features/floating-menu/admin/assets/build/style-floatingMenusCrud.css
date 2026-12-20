@@ -1095,9 +1095,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   width: min(680px, 90vw);
 }.wpbean-me-wrapper .w-auto {
   width: auto;
-}.wpbean-me-wrapper .w-fit {
-  width: -moz-fit-content;
-  width: fit-content;
 }.wpbean-me-wrapper .w-full {
   width: 100%;
 }.wpbean-me-wrapper .w-px {
@@ -1560,9 +1557,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.wpbean-me-wrapper .\!border-gray-200 {
   --tw-border-opacity: 1 !important;
   border-color: rgb(229 231 235 / var(--tw-border-opacity, 1)) !important;
-}.wpbean-me-wrapper .border-\[\#c3c4c7\] {
-  --tw-border-opacity: 1;
-  border-color: rgb(195 196 199 / var(--tw-border-opacity, 1));
 }.wpbean-me-wrapper .border-accent {
   --tw-border-opacity: 1;
   border-color: rgb(91 106 240 / var(--tw-border-opacity, 1));
@@ -2106,8 +2100,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   padding-inline-end: 2.25rem;
 }.wpbean-me-wrapper .pl-1 {
   padding-left: 0.25rem;
-}.wpbean-me-wrapper .pl-2 {
-  padding-left: 0.5rem;
 }.wpbean-me-wrapper .pl-2\.5 {
   padding-left: 0.625rem;
 }.wpbean-me-wrapper .pl-7 {
@@ -2120,8 +2112,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   padding-left: 9px;
 }.wpbean-me-wrapper .pr-10 {
   padding-right: 2.5rem;
-}.wpbean-me-wrapper .pr-2 {
-  padding-right: 0.5rem;
 }.wpbean-me-wrapper .pr-3 {
   padding-right: 0.75rem;
 }.wpbean-me-wrapper .pr-4 {
@@ -2995,9 +2985,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 }.wpbean-me-wrapper .hover\:text-red-500:hover {
   --tw-text-opacity: 1;
   color: rgb(239 68 68 / var(--tw-text-opacity, 1));
-}.wpbean-me-wrapper .hover\:text-red-600:hover {
-  --tw-text-opacity: 1;
-  color: rgb(220 38 38 / var(--tw-text-opacity, 1));
 }.wpbean-me-wrapper .hover\:text-violet-800:hover {
   --tw-text-opacity: 1;
   color: rgb(91 33 182 / var(--tw-text-opacity, 1));

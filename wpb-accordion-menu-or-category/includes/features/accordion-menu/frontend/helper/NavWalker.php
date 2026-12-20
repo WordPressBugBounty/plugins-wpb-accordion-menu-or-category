@@ -70,7 +70,10 @@ class WPBean_ME_NavWalker extends Walker_Nav_Menu
 		$the_menu_icon     = '';
 		$show_menu_icon      = isset($args->show_menu_icon) ? $args->show_menu_icon : 'no';
 
-		if ('yes' === $show_menu_icon && WPBean_ME_Feature_Registry::is_enabled('menu_icons')) {
+		if ('yes' === $show_menu_icon && isset($item->wpbean_me_icon_html)) {
+			// Navigation block item: icon already resolved from its block attributes.
+			$the_menu_icon = (string) $item->wpbean_me_icon_html;
+		} elseif ('yes' === $show_menu_icon && WPBean_ME_Feature_Registry::is_enabled('menu_icons')) {
 			$item_icon_type = wpbean_me_resolve_menu_item_icon_type($item->ID);
 
 			if ('font' === $item_icon_type) {

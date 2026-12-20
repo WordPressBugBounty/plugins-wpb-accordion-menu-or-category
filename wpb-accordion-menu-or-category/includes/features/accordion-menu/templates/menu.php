@@ -71,7 +71,20 @@ if ($css_class) {
 		$nav_args['walker'] = '';
 	}
 
-	wp_nav_menu(apply_filters('wpb_wcma_wp_nav_menu_args', $nav_args));
+	if (isset($wpbean_me_nav_items) && is_array($wpbean_me_nav_items)) {
+		// Items from a core Navigation block (WPBean_ME_Navigation_Block_Accordion):
+		// walked with the same walker/args, no classic menu involved.
+		$nav_args['item_spacing'] = 'preserve';
+		$nav_args                 = apply_filters('wpb_wcma_wp_nav_menu_args', $nav_args);
+		printf(
+			'<ul id="%1$s" class="%2$s">%3$s</ul>',
+			esc_attr($wpbean_me_nav_list_id ?? ''),
+			esc_attr($nav_args['menu_class']),
+			walk_nav_menu_tree($wpbean_me_nav_items, (int) $nav_args['depth'], (object) $nav_args) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		);
+	} else {
+		wp_nav_menu(apply_filters('wpb_wcma_wp_nav_menu_args', $nav_args));
+	}
 	?>
 </div>
 <?php

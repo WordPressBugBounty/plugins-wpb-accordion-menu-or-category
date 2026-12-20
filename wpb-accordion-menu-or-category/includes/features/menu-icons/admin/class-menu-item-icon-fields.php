@@ -18,6 +18,16 @@ if (! defined('ABSPATH')) {
  */
 class WPBean_ME_Menu_Item_Icon_Fields
 {
+    /**
+     * True once the picker assets were enqueued for this request — on
+     * nav-menus.php, or on a block editor screen via
+     * WPBean_ME_Navigation_Block_Icons. Gates the footer markup (icon grid,
+     * SVG editor mount) so it is only printed where the picker runs.
+     *
+     * @var bool
+     */
+    private $picker_loaded = false;
+
     public function __construct()
     {
         add_action('wp_nav_menu_item_custom_fields', array($this, 'add_custom_fields'), 10, 2);
@@ -34,6 +44,24 @@ class WPBean_ME_Menu_Item_Icon_Fields
      */
     public function admin_enqueue_assets()
     {
+        $this->register_assets();
+
+        if ($this->is_nav_menus_screen()) {
+            $this->enqueue_picker_assets();
+        }
+    }
+
+    /**
+     * Registers the picker scripts/styles (idempotent). Separate from
+     * admin_enqueue_assets() because enqueue_block_editor_assets fires
+     * before admin_enqueue_scripts on the block editor screens.
+     */
+    private function register_assets()
+    {
+        if (wp_script_is('wpbean_me_iconpicker_init', 'registered')) {
+            return;
+        }
+
         $base_url  = WPBean_ME_URL . '/includes/features/menu-icons/admin/assets/vendor/icon-picker';
         $base_path = WPBean_ME_PATH . '/includes/features/menu-icons/admin/assets/vendor/icon-picker';
 
@@ -66,10 +94,19 @@ class WPBean_ME_Menu_Item_Icon_Fields
             array(),
             filemtime($base_path . '/taxonomy-icon-fields.css')
         );
+    }
 
-        if (! $this->is_nav_menus_screen()) {
-            return;
-        }
+    /**
+     * Enqueues the shared icon picker (Font Awesome/Themify grid), the media
+     * uploader and the SVG icon editor, and flags the footer markup for
+     * printing. Public so the Navigation block integration
+     * (WPBean_ME_Navigation_Block_Icons) loads the exact same picker.
+     */
+    public function enqueue_picker_assets()
+    {
+        $this->register_assets();
+        wpbean_me_register_icon_fonts();
+        $this->picker_loaded = true;
 
         wp_enqueue_media();
         wp_enqueue_script('wpbean_me_iconpicker_script');
@@ -146,7 +183,7 @@ class WPBean_ME_Menu_Item_Icon_Fields
      */
     public function print_svg_editor_root()
     {
-        if (! $this->is_nav_menus_screen()) {
+        if (! $this->picker_loaded) {
             return;
         }
 
@@ -308,7 +345,7 @@ class WPBean_ME_Menu_Item_Icon_Fields
      */
     public function print_icon_picker_markup()
     {
-        if (! $this->is_nav_menus_screen()) {
+        if (! $this->picker_loaded) {
             return;
         }
 ?>

@@ -1,0 +1,286 @@
+{
+    "dataSource": "menu",
+    "menuId": "",
+    "menuDepth": 0,
+    "taxonomy": "",
+    "taxOrderby": "name",
+    "taxOrder": "ASC",
+    "taxShowCount": false,
+    "taxHideEmpty": false,
+    "taxHideOutOfStock": false,
+    "taxHierarchical": true,
+    "taxNumber": 0,
+    "taxDepth": 0,
+    "taxShowIcon": false,
+    "taxShowPosts": false,
+    "taxPostType": "",
+    "taxNumberposts": 3,
+    "taxPostOrderby": "date",
+    "taxPostOrder": "DESC",
+    "taxShowWcPrice": false,
+    "taxOnlyTopCatsWithPosts": false,
+    "taxOnlyActiveChild": false,
+    "taxOnlyCurrentPostCategories": false,
+    "taxShowActiveParents": false,
+    "taxShowActiveSiblings": false,
+    "taxShowActiveParentsBackIcon": false,
+    "taxShowIncludedChilds": false,
+    "taxExclude": "",
+    "taxInclude": "",
+    "taxChildOf": "",
+    "postsPostType": "",
+    "postsDepth": 0,
+    "postsOrderby": "post_title",
+    "postsOnlyActiveChild": false,
+    "postsExclude": "",
+    "postsInclude": "",
+    "postsChildOf": "",
+    "indicatorIconType": "svg",
+    "indicatorIcon": "plus-bold",
+    "indicatorIconSize": 14,
+    "indicatorZoneWidth": 47,
+    "indicatorPosition": "right",
+    "indicatorRotate": 45,
+    "keyboardAccessibility": false,
+    "escClose": false,
+    "depthSpacing": true,
+    "collapsePrevious": true,
+    "expandAll": false,
+    "expandAllText": "Expand All",
+    "collapseAllText": "Collapse All",
+    "saveExpanded": true,
+    "accordionDuration": 400,
+    "hoverTrigger": false,
+    "hoverTriggerDelay": 300,
+    "hoverCloseOnLeave": true,
+    "cssClass": "",
+    "skin": "dark",
+    "bgColors": {
+        "parent_bg_color": "",
+        "parent_bg_hover": "",
+        "child_bg_color": "",
+        "child_bg_hover_color": "",
+        "current_bg_color": "",
+        "current_child_bg_color": "",
+        "current_parent_bg_color": ""
+    },
+    "textColors": {
+        "text_color": "",
+        "text_color_hover": "",
+        "child_text_color": "",
+        "child_text_hover_color": "",
+        "current_color": "",
+        "current_child_color": "",
+        "current_parent_color": ""
+    },
+    "borderColors": {
+        "border_color": "",
+        "border_color_hover": "",
+        "child_border_color": "",
+        "child_border_color_hover": "",
+        "current_border_color": "",
+        "current_child_border_color": ""
+    },
+    "textTransform": "",
+    "fontSize": {
+        "width": "",
+        "unit": "px"
+    },
+    "lineHeight": {
+        "width": "",
+        "unit": "px"
+    },
+    "fontWeight": "",
+    "letterSpacing": {
+        "width": "",
+        "unit": "px"
+    },
+    "wordSpacing": {
+        "width": "",
+        "unit": "px"
+    },
+    "iconFontSize": {
+        "width": 24,
+        "unit": "px"
+    },
+    "spacing": {
+        "top": "",
+        "right": "",
+        "bottom": "",
+        "left": "",
+        "unit": "px"
+    },
+    "childSpacing": {
+        "top": "",
+        "right": "",
+        "bottom": "",
+        "left": "",
+        "unit": "px"
+    },
+    "hamburger": false,
+    "hamburgerMobileOnly": false,
+    "hamburgerMobileBreakpoint": 767,
+    "hamburgerType": "accordion_top",
+    "hamburgerAnimation": "slide_top",
+    "hamburgerPosition": "unset",
+    "hamburgerAbsoluteWidth": {
+        "width": "100",
+        "unit": "%"
+    },
+    "hamburgerDefaultState": "expanded",
+    "hamburgerDefaultStateMobileScreen": "collapsed",
+    "hamburgerBtnType": "icon_only",
+    "hamburgerBtnAlign": "left",
+    "hamburgerTitle": "Hamburger",
+    "hamburgerSpeed": 200,
+    "hamburgerSlideWidth": {
+        "width": "300",
+        "unit": "px"
+    },
+    "hamburgerBtnBg": {
+        "color": "#f5f5f9",
+        "hover": "#f5f5f9"
+    },
+    "hamburgerBtnColor": {
+        "color": "#444444",
+        "hover": "#444444"
+    },
+    "hamburgerBtnRadius": 0,
+    "hamburgerBtnIconSize": 25,
+    "hamburgerBtnSpacing": {
+        "top": "20",
+        "right": "15",
+        "bottom": "20",
+        "left": "15",
+        "unit": "px"
+    },
+    "hamburgerBtnMargin": {
+        "top": "",
+        "right": "",
+        "bottom": "",
+        "left": "",
+        "unit": "px"
+    },
+    "hamburgerBtnZindex": 999,
+    "hamburgerSlideBg": "#f5f5f5",
+    "hamburgerSlideCloseIcon": "#444444",
+    "hamburgerSlideSpacing": {
+        "top": "20",
+        "right": "20",
+        "bottom": "20",
+        "left": "20",
+        "unit": "px"
+    },
+    "hamburgerSlideZindex": 99999,
+    "offCanvas": false,
+    "offCanvasType": "left",
+    "offCanvasFullwidthInnerWidth": "fullwidth",
+    "offCanvasFullwidthAlign": "center",
+    "offCanvasInnerWidth": {
+        "width": "360",
+        "unit": "px"
+    },
+    "offCanvasSidebarWidth": {
+        "width": "360",
+        "unit": "px"
+    },
+    "offCanvasSidebarSpacing": {
+        "top": "30",
+        "right": "25",
+        "bottom": "30",
+        "left": "25",
+        "unit": "px"
+    },
+    "offCanvasBg": "#ffffff",
+    "offCanvasHeader": true,
+    "offCanvasHeaderLogoType": "image",
+    "offCanvasHeaderSitelogo": {},
+    "offCanvasHeaderLogoWidth": {
+        "width": "150",
+        "unit": "px"
+    },
+    "offCanvasHeaderLogoGap": 10,
+    "offCanvasHeaderText": "",
+    "offCanvasHeaderTextColor": "",
+    "offCanvasHeaderTextSize": 18,
+    "offCanvasHeaderSpacing": {
+        "top": "20",
+        "right": "25",
+        "bottom": "20",
+        "left": "25",
+        "unit": "px"
+    },
+    "offCanvasBtnVisibility": [
+        "mobile",
+        "tab",
+        "desktop"
+    ],
+    "offCanvasBtnType": "icon_only",
+    "offCanvasBtnTitle": "Menu",
+    "offCanvasBtnBg": {
+        "color": "#F1F3F5",
+        "hover": "#E9ECEF"
+    },
+    "offCanvasBtnColor": {
+        "color": "#444444",
+        "hover": "#444444"
+    },
+    "offCanvasBtnSpacing": {
+        "top": "5",
+        "right": "15",
+        "bottom": "5",
+        "left": "15",
+        "unit": "px"
+    },
+    "offCanvasBtnHeight": {
+        "width": "40",
+        "unit": "px"
+    },
+    "offCanvasBtnWidth": "auto",
+    "offCanvasBtnIconPosition": "left",
+    "offCanvasBtnGap": 15,
+    "offCanvasBtnFontSize": "",
+    "offCanvasBtnFontWeight": "",
+    "offCanvasBtnBorderWidth": 0,
+    "offCanvasBtnBorderColor": "",
+    "offCanvasBtnBorderRadius": 8,
+    "offCanvasNeedHookSettings": false,
+    "offCanvasBtnHookSettings": {
+        "wpbean_me_off_canvas_btn_hooks": []
+    },
+    "offCanvasNeedMenuSettings": false,
+    "offCanvasBtnMenuLocations": [],
+    "offCanvasBtnMenuPosition": "last",
+    "offCanvasNeedCssClassSettings": false,
+    "offCanvasBtnCssClassSettings": {
+        "wpbean_me_off_canvas_btn_classes": []
+    },
+    "offCanvasNeedIdSettings": false,
+    "offCanvasBtnIdSettings": {
+        "wpbean_me_off_canvas_btn_ids": []
+    },
+    "offCanvasAddCustomContent": false,
+    "offCanvasCustomContentBefore": "",
+    "offCanvasCustomContentAfter": "",
+    "offCanvasCloseAlign": "right",
+    "offCanvasCloseBg": {
+        "color": "#f1f3f5",
+        "hover": "#e9ecef"
+    },
+    "offCanvasCloseIconColor": {
+        "color": "#000000",
+        "hover": "#000000"
+    },
+    "offCanvasCloseIconSize": 12,
+    "offCanvasCloseSize": 30,
+    "offCanvasCloseBorderWidth": 0,
+    "offCanvasCloseBorderColor": "",
+    "offCanvasCloseBorderRadius": 8,
+    "controlMaxHeight": false,
+    "accordionMaxHeight": 300,
+    "accordionFullHeightExpandText": "Show More",
+    "accordionFullHeightLessText": "Show Less",
+    "accordionFullHeightExpandIcon": "chevron",
+    "beforeAccordion": "",
+    "afterAccordion": ""
+}

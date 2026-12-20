@@ -4,7 +4,7 @@ Tags: accordion menu, sticky menu, conditional menus, menu icons, mobile-menu
 Requires at least: 5.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 5.0.4
+Stable tag: 5.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,7 +53,7 @@ Build multi-level collapsible navigation from a WordPress menu, taxonomy (includ
 
 **Menu Cart for WooCommerce:** Add a WooCommerce menu cart to your header or mobile menu, with a cart icon and live item count. Requires WooCommerce. Pro adds extra skins, styling, dropdown cart preview, live updates, custom icon and text.
 
-**Menu Icons and Categories Icon:** Add font icons, SVG icons or images to menu items and taxonomy terms, including WooCommerce product categories. Choose which taxonomies get an icon picker. Icons are added to menus and category lists automatically. Pro adds the SVG icon editor (recolor and resize), icon display settings (automatic or manual display, position, size, gap, vertical alignment and icon-only labels).
+**Menu Icons and Categories Icon:** Add Font Awesome icons, SVG icons, or images to WordPress menu items, Navigation block items, and taxonomy terms, including WooCommerce product categories. Add font and SVG icons directly to Navigation block menu items in the WordPress block editor. Choose which taxonomies get an icon picker, and display icons automatically in menus and category lists. Pro adds the SVG icon editor to recolor and resize uploaded SVG icons, plus icon display settings (automatic or manual display, position, size, gap, vertical alignment, and icon-only labels).
 
 **Menu Duplicator:** Duplicate a complete WordPress menu or an individual menu item from **Appearance → Menus**.
 
@@ -164,12 +164,13 @@ Go to **Menu Extender → System Status** and click **Copy for support**. Includ
 1. Features screen with individual feature toggles.
 2. Accordion editor with desktop, tablet and mobile preview.
 3. Responsive accordion with hamburger button.
-4. Conditional Menus rules in Manage Locations.
+4. Conditional Menus rules
 5. Sticky Menu settings.
 6. Floating Menu editor.
 7. Login Logout Menu and Bulk Custom Links.
 8. Taxonomy Order drag-and-drop screen.
 9. Import Export Menu interface.
+10. Navigation block introduction.
 
 == Third-party services ==
 
@@ -183,6 +184,16 @@ Nothing is sent to Freemius unless you opt in after activation or activate a Pro
 The plugin makes no other external requests.
 
 == Changelog ==
+
+= 5.1.0 =
+* New: Navigation block "Accordion Menu" option. Turn any core Navigation block into an accordion that uses one of your saved accordions' settings, with an Edit / Preview switch in the editor.
+* New: Navigation block Menu Icons. Add font icons, SVG icons or images to Navigation links and submenus from the block sidebar.
+* Pro: Icon display settings per Navigation block and per item (position, size, gap, vertical alignment and icon-only labels).
+* New: Navigation block Conditional Menus. Show a different navigation menu depending on conditions, with an "Otherwise" fallback.
+* Pro: Visibility conditions for individual Navigation items (links, submenus, page list, login/out, search, social links and more).
+* New: Conditional Menus tab in Appearance → Menus for managing location rules, with quick-start templates, reordering, duplicating and pausing rules.
+* New: Terms List block "Display as accordion" option, plus Categories Icon support in the Terms List block.
+* New: Page List block "Display as accordion" option.
 
 = 5.0.4 =
 * Fixed: Category counts in the Transparent skin line up in one column again, whether or not the item has sub-categories.
@@ -207,6 +218,9 @@ The plugin makes no other external requests.
 * Improved: Icon fonts load only when used.
 
 == Upgrade Notice ==
+
+= 5.1.0 =
+Adds accordion, icon and conditional menu support for the Navigation block, plus accordion display for the Terms List and Page List blocks.
 
 = 5.0.4 =
 Aligns category counts in the Transparent skin.

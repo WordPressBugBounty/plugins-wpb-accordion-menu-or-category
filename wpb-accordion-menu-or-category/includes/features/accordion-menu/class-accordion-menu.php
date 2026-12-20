@@ -43,6 +43,9 @@ class WPBean_ME_Accordion_Menu
         include_once $base . '/blocks/class-accordion-block.php';
         include_once $base . '/blocks/class-hamburger-button-block.php';
         include_once $base . '/blocks/class-offcanvas-button-block.php';
+        include_once $base . '/blocks/class-navigation-block-accordion.php';
+        include_once $base . '/blocks/class-terms-list-block-accordion.php';
+        include_once $base . '/blocks/class-page-list-block-accordion.php';
 
         // Classic widget
         include_once $base . '/widgets/class-accordion-widget.php';
@@ -79,6 +82,9 @@ class WPBean_ME_Accordion_Menu
         new WPBean_ME_Accordion_Block($accordion_shortcode, $this);
         new WPBean_ME_Hamburger_Button_Block($accordion_shortcode);
         new WPBean_ME_OffCanvas_Button_Block($offcanvas_shortcode);
+        new WPBean_ME_Navigation_Block_Accordion($accordion_shortcode);
+        new WPBean_ME_Terms_List_Block_Accordion($accordion_shortcode);
+        new WPBean_ME_Page_List_Block_Accordion($accordion_shortcode);
         WPBean_ME_Accordion_Widget::register($accordion_shortcode);
 
         add_action('wp_enqueue_scripts', array($this, 'register_assets'));

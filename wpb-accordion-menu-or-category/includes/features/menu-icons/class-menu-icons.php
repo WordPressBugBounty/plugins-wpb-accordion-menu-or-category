@@ -23,11 +23,13 @@ class WPBean_ME_Menu_Icons
         include_once $base . '/admin/rest/class-rest-term-icon-controller.php';
         include_once $base . '/admin/rest/class-rest-menu-icons-settings-controller.php';
         include_once $base . '/frontend/class-menu-icons-auto-render.php';
+        include_once $base . '/blocks/class-navigation-block-icons.php';
     }
 
     private function classes_initializer()
     {
-        new WPBean_ME_Menu_Item_Icon_Fields();
+        $icon_fields = new WPBean_ME_Menu_Item_Icon_Fields();
+        new WPBean_ME_Navigation_Block_Icons($icon_fields);
         new WPBean_ME_Menu_Icons_Auto_Render();
 
         add_action('rest_api_init', function () {

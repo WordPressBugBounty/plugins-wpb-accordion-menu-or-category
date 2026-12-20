@@ -34,10 +34,9 @@ class WPBean_ME_Feature_Registry
             'admin_pages_class' => 'WPBean_ME_Sticky_Admin_Pages',
             'admin_pages_path'  => 'includes/features/sticky-menu/admin/class-sticky-admin-pages.php',
         ],
-        // Conditional Menus has no admin page of its own — its UI is embedded
-        // directly into Appearance > Menus > Manage Locations (see
-        // includes/features/conditional-menus/admin/class-conditional-menus-nav-menus-integration.php),
-        // which is wired up from the feature's own bootstrap, not from here.
+        // Conditional Menus' admin UI is a tab of Appearance > Menus (see
+        // includes/features/conditional-menus/admin/class-conditional-menus-tab.php),
+        // registered from the feature's own bootstrap, not from here.
         'conditional_menus' => [
             'bootstrap_class'   => 'WPBean_ME_Conditional_Menus',
             'bootstrap_path'    => 'includes/features/conditional-menus/class-conditional-menus.php',

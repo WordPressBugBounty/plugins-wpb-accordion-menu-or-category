@@ -324,4 +324,20 @@
 
         wpbeanMePngIconUpload(".menu-png-icon-upload-wrap");
     });
+
+    /**
+     * Lets code outside this file (the Navigation block "Menu Icon" panel,
+     * src/features/menu-icons/admin/navBlockIcons/) attach the very same
+     * picker, with the same icon sets, to a `.wpb-icon-picker` element it
+     * creates later.
+     */
+    window.wpbeanMeIconPicker = {
+        sets: iconSetLabels,
+        init: function (element) {
+            $(element).qlIconPicker({
+                save: "class",
+                iconSets: iconSetLabels,
+            });
+        },
+    };
 })(jQuery);
